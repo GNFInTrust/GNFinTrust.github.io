@@ -74,6 +74,22 @@ var GN_LANG = "ru"
 try { GN_LANG = localStorage.getItem("gn_lang") || "ru" } catch (e) {}
 
 var KY_DICT = {
+	"Обучение для предпринимателей": "Ишкерлер үчүн окуу",
+	"Налоги и учёт": "Салыктар жана эсеп",
+	"для бизнеса": "бизнес үчүн",
+	"На вебинарах и курсах разбираем, как вести учёт и сдавать отчётность. Перед покупкой посмотрите бесплатный анонс.": "Вебинарларда жана курстарда эсеп жүргүзүүнү жана отчет тапшырууну үйрөтөбүз. Сатып алардан мурун акысыз анонсту көрүңүз.",
+	"Разобрать одну тему на примерах из практики.": "Бир теманы практикалык мисалдар менен талдоо.",
+	"Пройти несколько уроков по одной программе.": "Бир программа боюнча бир нече сабак өтүү.",
+	"Консультация": "Кеңеш алуу",
+	"Обсудить с экспертом вопрос по вашему бизнесу.": "Бизнесиңизге байланыштуу суроону эксперт менен талкуулоо.",
+	"Видео за подписку в Instagram": "Instagram баракчасына катталганыңыз үчүн видео",
+	"Не удалось загрузить каталог": "Каталог жүктөлгөн жок",
+	"Показана сохранённая копия каталога.": "Каталогдун сакталган көчүрмөсү көрсөтүлдү.",
+	"Попробовать снова": "Кайра аракет кылуу",
+	"Выберите материал в каталоге": "Каталогдон материал тандаңыз",
+	"Откройте WhatsApp и отправьте сообщение.": "WhatsApp тиркемесин ачып, билдирүү жөнөтүңүз.",
+	"Не удалось отправить заявку. Обновите страницу и проверьте цену.": "Өтүнмө жөнөтүлгөн жок. Баракты жаңыртып, бааны текшериңиз.",
+	"Отправляем…": "Жөнөтүлүүдө…",
 	"Каталог": "Каталог",
 	"Вебинары и курсы": "Вебинарлар жана курстар",
 	"Вход": "Кирүү",
@@ -409,6 +425,7 @@ function gnTranslate(root) {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+	document.documentElement.lang = GN_LANG
 	gnTranslate(document.body)
 	if (GN_LANG === "ky" && window.MutationObserver) {
 		new MutationObserver(function (muts) {
@@ -421,6 +438,15 @@ document.addEventListener("DOMContentLoaded", function () {
 	var slider = document.getElementById("langSlider")
 	var knob = document.getElementById("langKnob")
 	if (slider && knob) {
+		slider.tabIndex = 0
+		slider.setAttribute("role", "button")
+		slider.setAttribute("aria-label", GN_LANG === "ky" ? "Русский" : "Кыргызча")
+		slider.addEventListener("keydown", function (e) {
+			if (e.key === "Enter" || e.key === " ") {
+				e.preventDefault()
+				if (!e.repeat) toggleLang()
+			}
+		})
 		var maxRight = 32 // ход ползунка: дорожка 68px, ползунок 32px, отступы по 2px
 		knob.textContent = GN_LANG === "ky" ? "KG" : "RU"
 		if (GN_LANG === "ky") knob.style.transform = "translateX(" + maxRight + "px)"
@@ -502,6 +528,13 @@ document.addEventListener("DOMContentLoaded", function () {
 		var nav = document.getElementById("siteNav")
 		if (toggle && nav && !toggle.dataset.bound) {
 			toggle.dataset.bound = "1"
+			document.addEventListener("keydown", function (e) {
+				if (e.key === "Escape" && nav.classList.contains("open")) {
+					nav.classList.remove("open")
+					toggle.setAttribute("aria-expanded", "false")
+					toggle.focus()
+				}
+			})
 			toggle.addEventListener("click", function () {
 				var open = nav.classList.toggle("open")
 				toggle.setAttribute("aria-expanded", open ? "true" : "false")

@@ -79,6 +79,19 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Сверяем реквизиты заявки с текущим каталогом, а не с кэшем браузера.
+    function matchesProduct(order) {
+      let product = get(/databases/$(database)/documents/products/$(order.itemId)).data;
+      return order.itemTitle == product.title && order.price == product.price;
+    }
+
+    function validCourseOrder(order) {
+      return order.itemId.matches('[^/]+')
+        && order.method in ['WhatsApp', 'Telegram', 'Email']
+        && order.createdAt.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{3}Z')
+        && matchesProduct(order);
+    }
+
     // Заявки: любой посетитель может оставить новую, видит и меняет их только админ.
     match /orders/{id} {
       allow read, update, delete: if isAdmin();
@@ -96,7 +109,13 @@ service cloud.firestore {
         && shortString(request.resource.data.get('buyer', ''), 200)
         && shortString(request.resource.data.get('email', ''), 200)
         && shortString(request.resource.data.get('createdAt', ''), 40)
-        && request.resource.data.get('price', 0) is number;
+        && request.resource.data.price is number
+        && request.resource.data.price >= 0
+        && request.resource.data.contact.matches('.*[^[:space:]].*')
+        && request.resource.data.itemTitle.size() > 0
+        && (request.resource.data.get('type', 'course') == 'gntools'
+          ? request.resource.data.contact.matches('[^@[:space:]]+@[^@[:space:]]+')
+          : validCourseOrder(request.resource.data));
     }
 
     // Запись на встречу (meet.html): любой посетитель может записаться,
