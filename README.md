@@ -48,6 +48,14 @@ Project settings → General → Your apps → Web app → скопируйте 
 - сам себе пользователь может только привязать Instagram для акции и тратить свои
   токены GN Tools; выдать покупку, токены или права админа может только админ.
 
+Для заявок на обучение Firestore сверяет название и цену с документом в
+`products`. Для GN Tools нужен контактный email. Заявка не подтверждает оплату.
+Проверка правил локально (Node.js и Java, без обращения к рабочей базе):
+
+```sh
+npx firebase-tools emulators:exec --project demo-gnfintrust --only firestore "node tests/orders.mjs"
+```
+
 После каждой правки `firestore.rules` публикуйте его заново.
 
 ### 4. Первый админ

@@ -231,6 +231,9 @@
 
   <section class="results" id="results">
     <div class="wrap">
+      <div id="offline" role="status" hidden>
+        <span></span> <button type="button" class="btn btn-ghost btn-sm">Попробовать снова</button>
+      </div>
       <p class="found" id="found" aria-live="polite"></p>
       <div class="grid" id="grid"></div>
     </div>
@@ -400,6 +403,10 @@ function renderCatalog() {
 		return addedAt(b) - addedAt(a)
 	})
 
+	if (CAT.offline && !all.length) {
+		found.textContent = ""
+		return
+	}
 	if (!items.length) {
 		found.textContent = ""
 		var none = document.createElement("div")
@@ -625,9 +632,14 @@ document.addEventListener("click", function (e) {
     showProducts(products)
     try { localStorage.setItem("gn_products_cache", JSON.stringify(products)) } catch (e) { /* нет места — не страшно */ }
   } catch (e) {
-    // База недоступна: убираем скелет, показываем кэш или честное «пока пусто»
+    CAT.offline = true
     var cached = []
     try { cached = JSON.parse(localStorage.getItem("gn_products_cache") || "[]") || [] } catch (x) {}
+    if (!Array.isArray(cached)) cached = []
+    const notice = document.getElementById("offline")
+    notice.querySelector("span").textContent = cached.length ? "Показана сохранённая копия каталога." : "Не удалось загрузить каталог"
+    notice.querySelector("button").onclick = () => location.reload()
+    notice.hidden = false
     showProducts(cached)
   }
 </script>
