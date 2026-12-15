@@ -1,13 +1,8 @@
-/* GN FinTrust — shared visual system
-   Clean and quiet, in the spirit of Apple's sites. Inter Tight for headings, Inter for text — both close to Apple's
-   SF Pro and both cover Cyrillic incl. Kyrgyz ң ө ү, so every device sees the same type.
-   Corner sizes: --radius-xs 4px (badges), --radius-sm 6px (inputs, picks), --radius 20px (cards, panels, sheets);
-   buttons are pills, like on apple.com; round only for round things (dots, avatars, the chat button).
-   Black marks what is selected; GN red is kept for the main action on a page, --grad for a few highlight words. */
+@font-face{font-family:"Golos Text";src:url("fonts/golos-text.woff2") format("woff2");font-weight:400 900;font-display:swap}
 :root{
   --ink:#1D1D1F;
   --ink-deep:#000000;
-  --slate:#6E6E73;
+  --slate:#58585e;
   --muted:#86868B;
   --paper:#F5F5F7;
   --snow:#F5F5F7;
@@ -33,8 +28,8 @@
   --shadow-md:0 4px 24px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.04);
   --shadow-lg:0 20px 60px rgba(0,0,0,.12),0 2px 8px rgba(0,0,0,.05);
   --grad:linear-gradient(100deg,#FF375F 0%,#D70F2E 45%,#FF7A2F 100%);
-  --head:"Inter Tight","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-  --body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --head:var(--body);
+  --body:"Golos Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
   --cat:var(--body);
   /* Labels, numbers and prices use the text font with even-width digits; --code is for real code */
   --mono:var(--body);
@@ -45,7 +40,7 @@
   --ease:cubic-bezier(.25,.1,.25,1);
   /* Long, soft settle used for reveals and hovers — the "Apple feel" */
   --spring:cubic-bezier(.16,1,.3,1);
-  --header-h:60px;
+  --header-h:72px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -57,7 +52,7 @@ body{
   font-size:17px;
   line-height:1.55;
   font-variant-numeric:tabular-nums;
-  letter-spacing:-.011em;
+  letter-spacing:normal;
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
   -webkit-tap-highlight-color:transparent;
@@ -83,7 +78,7 @@ input::placeholder,textarea::placeholder{color:#A1A1A6}
 
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  border-radius:980px;padding:12px 24px;font-size:16px;font-weight:600;letter-spacing:-.01em;
+  border-radius:12px;padding:14px 28px;font-size:16px;font-weight:600;letter-spacing:-.01em;
   cursor:pointer;border:1px solid transparent;min-height:46px;font-family:var(--body);
   transition:background-color .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease),transform .35s var(--spring),box-shadow .35s var(--spring)
 }
@@ -255,7 +250,7 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 20px)}
   .site-footer-slim{padding:26px 0 24px}
 }
 @media (max-width:560px){
-  .wrap,.wrap-wide{padding:0 16px}
+  .wrap,.wrap-wide{padding:0 22px}
   .promo-bar{font-size:13px}
   .promo-in{justify-content:flex-start;gap:10px;padding:9px 40px 9px 16px}
   .promo-txt{line-height:1.35}
@@ -285,7 +280,7 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 20px)}
 @media (min-width:1180px){
   .nav-links{position:absolute;left:50%;transform:translateX(-50%);flex:none}
 }
-@media (min-width:1440px){
+@media (min-width:1080px){
   .site-header .wrap.nav,.site-footer .wrap.foot{max-width:1200px}
 }
 
