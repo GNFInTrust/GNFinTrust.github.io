@@ -3,18 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://*.google.com; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://drive.google.com https://docs.google.com https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'self' mailto:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https: data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://*.google.com; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://drive.google.com https://docs.google.com https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'self' mailto:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#15202B">
 <link rel="icon" href="favicon.ico" type="image/x-icon">
 <link rel="icon" href="favicon.png" type="image/png" sizes="256x256">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preconnect" href="https://www.gstatic.com">
 <link rel="preconnect" href="https://firestore.googleapis.com">
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" href="/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <title>GN FinTrust — вебинары, семинары и курсы</title>
 <meta name="description" content="GN FinTrust: вебинары, семинары и курсы по финансам без воды. Смотрите анонс, оставляйте заявку — логин пришлём в WhatsApp, на почту или в Telegram.">
 <link rel="canonical" href="https://fintrust.dev/">
@@ -32,49 +31,58 @@
 <style>
   main .wrap{max-width:1200px}
   .hero{background:#faf8f4;overflow:hidden}
-  .intro{display:grid;grid-template-columns:1.35fr 1fr;gap:6%;align-items:center;padding-block:clamp(44px,6vw,88px)}
-  .eyebrow{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600}
-  .eyebrow:before{content:"";width:32px;height:2px;background:var(--red)}
-  h1{margin:22px 0;font-size:clamp(44px,5.5vw,76px);line-height:1.02;letter-spacing:-.045em;text-wrap:initial}
+  .intro{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(56px,7vw,104px);align-items:center;padding-block:clamp(80px,8vw,120px)}
+  h1{margin:0 0 32px;font-size:clamp(42px,5.35vw,74px);line-height:1.08;letter-spacing:-.035em;text-wrap:initial}
   h1 span{display:block;color:var(--red)}
   .intro p{max-width:480px;color:#555456;font-size:clamp(17px,1.5vw,20px)}
-  .actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;margin-top:30px}
+  .actions{display:flex;align-items:center;flex-wrap:wrap;gap:20px 36px;margin-top:40px}
   .actions a:last-child{font-size:16px;font-weight:600;color:var(--ink);padding-block:10px;text-decoration:underline;text-underline-offset:5px}
   .portrait{position:relative;isolation:isolate}
-  .dots{position:absolute;inset:-12%;width:124%;height:124%;color:#bc8c85;pointer-events:none;z-index:-1;mask-image:linear-gradient(55deg,transparent 24%,black)}
+  .dots{position:absolute;inset:-12%;width:124%;height:124%;color:#d6b4ae;pointer-events:none;z-index:-1;mask-image:linear-gradient(55deg,transparent 24%,black)}
   .portrait img{display:block;width:100%;height:auto;border-radius:22px}
   figcaption{position:absolute;inset:auto 0 0;padding:20% 7% 6%;background:linear-gradient(transparent,#130b12ec);color:white;font-size:21px;font-weight:600;border-radius:0 0 22px 22px}
   figcaption small{display:block;font-size:15px;font-weight:400}
-  .paths,.team{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
-  .paths{padding-block:44px 60px}
-  .paths a{border-top:1px solid #ccc;padding:20px 0;color:var(--ink)}
+  .paths,.team{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(40px,5vw,72px)}
+  .paths{padding-block:clamp(76px,7vw,108px)}
+  .paths a{border-top:1px solid #ccc;padding:28px 0 0;color:var(--ink)}
   .paths h2{display:flex;justify-content:space-between;align-items:center;font-size:clamp(23px,2vw,30px)}
   .paths h2:after{content:"↗";color:var(--red);font-weight:400}
   .paths a:hover h2{color:var(--red)}
-  .paths p,.team p{color:#595960;font-size:16px;margin-top:10px}
-  #team{background:var(--paper);padding-block:56px 72px}
-  #team h2{font-size:clamp(32px,4vw,48px);margin-bottom:32px}
-  .team img{display:block;width:78px;height:78px;border-radius:50%;margin-bottom:16px}
-  .team h3{font-size:21px;margin-bottom:4px}
+  .paths p,.team p{color:#595960;font-size:16px;margin-top:18px;line-height:1.65}
+  #team{background:var(--paper);padding-block:clamp(80px,8vw,120px)}
+  #team h2{font-size:clamp(32px,4vw,48px);margin-bottom:56px}
+  .team img{display:block;width:96px;height:96px;border-radius:50%;margin-bottom:24px}
+  .team h3{font-size:21px;margin-bottom:8px}
   .trole{font-size:14px;color:var(--red-dark)}
   @media(min-width:390px) and (max-width:560px){
     .nav .brand{font-size:16px;gap:6px}
     .nav{gap:6px}
   }
   @media(max-width:800px){
-    .intro{grid-template-columns:1fr;gap:36px;padding-block:38px}
+    .intro{grid-template-columns:1fr;gap:56px;padding-block:64px}
     .portrait{width:min(100%,400px);justify-self:center}
     .dots{inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px)}
-    h1{font-size:clamp(35px,9.7vw,58px);margin:16px 0}
-    .actions{margin-top:20px}
-    .paths,.team{grid-template-columns:1fr;gap:0}
-    .paths{padding-block:12px 28px}
-    .paths a:first-child{border:0}
-    #team{padding-block:36px}
-    .team article+article{margin-top:28px}
-    .team img{float:left;width:56px;height:56px;margin:0 14px 12px 0}
+    h1{font-size:clamp(34px,11vw,60px);margin-bottom:24px}
+    .actions{margin-top:32px}
+    .paths,.team{grid-template-columns:1fr;gap:36px}
+    .paths{padding-block:56px 64px}
+    .paths a:first-child{border:0;padding-top:0}
+    #team{padding-block:64px}
+    .team{gap:48px}
+    .team img{float:left;width:64px;height:64px;margin:0 20px 16px 0}
     .team p{clear:both}
   }
+  @media(max-width:560px){
+    .actions{flex-direction:column;align-items:stretch;text-align:center}
+    .paths h2{font-size:25px}
+    #team h2{margin-bottom:40px}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .portrait{animation:portrait-in .55s cubic-bezier(.22,1,.36,1)}
+    .paths h2,.paths h2:after{transition:color .2s,transform .25s var(--ease)}
+    .paths a:is(:hover,:focus-visible) h2:after{transform:translate(3px,-3px)}
+  }
+  @keyframes portrait-in{from{opacity:.65;transform:translateY(14px)}}
 </style>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js">
@@ -124,7 +132,6 @@
   <div class="hero">
     <div class="wrap intro">
       <div>
-        <div class="eyebrow">Обучение для предпринимателей</div>
         <h1>Налоги и учёт <span>для бизнеса</span></h1>
         <p>На вебинарах и курсах разбираем, как вести учёт и сдавать отчётность. Перед покупкой посмотрите бесплатный анонс.</p>
         <div class="actions">
