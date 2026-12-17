@@ -31,7 +31,7 @@
   .page{padding-top:var(--mast);background:linear-gradient(var(--ice) 340px,transparent 340px)}
   .page .wrap{max-width:1000px}
   .page-head{margin-bottom:clamp(28px,3vw,46px)}
-  .page .help-links{margin-top:56px}
+  .page .help-links{justify-content:center;border:0;padding-block:24px var(--group)}
   .book{box-shadow:var(--ledger-shadow);--radius:10px;--radius-sm:6px;--radius-xs:3px;--paper:#f3f4f6;scroll-margin-top:calc(var(--header-h) + 24px);margin:0 auto;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
   .step{padding:32px 36px}
   .step h2{font-size:24px;margin:0 0 22px;outline:none}
@@ -187,8 +187,6 @@
     .seg .pick{flex:1 1 auto;min-height:42px}
     .summary{flex-direction:column;gap:2px}
   }
-  .note{margin-bottom:112px}
-  @media (max-width:640px){ .note{margin-bottom:72px} }
 </style>
 <script defer src="ui.js"></script>
 </head>
@@ -313,7 +311,7 @@
   </div>
 
   <div class="wrap"><div class="help-links">
-        <a class="link-more" href="https://wa.me/996500797441" target="_blank" rel="noopener">Есть вопрос? Напишите в WhatsApp</a>
+        <a class="link-more" href="https://wa.me/996500797441" target="_blank" rel="noopener">Написать в WhatsApp</a>
       </div></div>
 </main>
 

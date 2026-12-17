@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 340" fill="none">
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 16V0H16" stroke="#c0d1e4"/>
+    </pattern>
+    <filter id="lift" x="-20%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="3" dy="9" stdDeviation="8" flood-color="#263b60" flood-opacity=".22"/>
+    </filter>
+    <linearGradient id="screen" x2="1" y2="1">
+      <stop stop-color="#354664"/><stop offset="1" stop-color="#172238"/>
+    </linearGradient>
+    <linearGradient id="flap" x2=".5" y2="1">
+      <stop stop-color="#ff5563"/><stop offset="1" stop-color="#ce263f"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(170 14) rotate(9)" filter="url(#lift)">
+    <rect width="232" height="264" rx="10" fill="#416ca6"/>
+    <rect width="228" height="258" rx="9" fill="#fffdf7"/>
+    <path fill="url(#grid)" d="M0 8h228v242H0z"/>
+    <path stroke="#e78387" d="M190 0v258"/>
+    <path stroke="#486ca7" stroke-width="3" stroke-linecap="round" d="m25 33 7 7 13-17m13 11h94m22 171 9 9 19-23m-27 44h26"/>
+  </g>
+  <g transform="translate(21 92) rotate(-6)" filter="url(#lift)">
+    <rect width="295" height="202" rx="14" fill="url(#screen)"/>
+    <path d="M6 4 136-66Q148-73 160-66L289 4 148 140Z" fill="#85203a"/>
+    <g transform="translate(27 -33)">
+      <rect width="241" height="200" rx="9" fill="white"/>
+      <path stroke="#354664" stroke-width="7" d="M23 29h94"/>
+      <path stroke="#c0d1e4" stroke-width="5" d="M23 54h195M23 72h156M23 90h182"/>
+      <path fill="#ce263f" d="M206 15a10 10 0 0 0-10 10v7l-4 6h28l-4-6v-7a10 10 0 0 0-10-10m-4 26a4 4 0 0 0 8 0Z"/>
+    </g>
+    <path d="M0 12 143 118 295 12v176q0 14-14 14H14q-14 0-14-14Z" fill="#bc1e3c"/>
+    <path d="M4 198 134 105q13-10 27 0l130 93q-4 4-10 4H14q-6 0-10-4" fill="url(#flap)"/>
+  </g>
+</svg>
