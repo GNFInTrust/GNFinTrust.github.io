@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 150" preserveAspectRatio="none" fill="none" stroke="#ffdfb5" stroke-width=".85">
+  <defs>
+    <path id="thread" vector-effect="non-scaling-stroke" d="M-120 152C160-132 287 235 593 100S975 240 1238 77Q1410-27 1580 108"/>
+    <g id="strand">
+      <use href="#thread"/>
+      <use href="#thread" transform="translate(4 4)"/>
+      <use href="#thread" transform="translate(8 8)"/>
+      <use href="#thread" transform="translate(12 12)"/>
+    </g>
+    <g id="ribbon">
+      <use href="#strand"/>
+      <use href="#strand" transform="translate(16 16)"/>
+      <use href="#strand" transform="translate(32 32)"/>
+      <use href="#strand" transform="translate(48 48)"/>
+      <use href="#strand" transform="translate(64 64)"/>
+      <use href="#strand" transform="translate(80 80)"/>
+      <use href="#strand" transform="translate(96 96)"/>
+    </g>
+  </defs>
+  <use href="#ribbon" opacity=".55"/>
+  <use href="#ribbon" transform="translate(1440 -14) scale(-1 1)" opacity=".4"/>
+</svg>

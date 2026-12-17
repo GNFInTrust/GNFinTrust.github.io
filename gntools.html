@@ -37,24 +37,23 @@
   .gt-hero{padding:var(--section) 0}
   .gt-hero .wrap{max-width:1200px;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:56px}
   .gt-hero .copy{min-width:0}
-  .gt-hero h1{font-size:clamp(52px,6.35vw,94px)}
+  .gt-hero h1{font-size:var(--title);color:var(--wine)}
   .gt-hero .badge{margin-left:8px}
   .cta-meta a{display:inline-block;padding:8px 0;margin-left:12px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
   .badge{display:inline-block;font-size:12px;font-weight:600;line-height:1;padding:5px 8px;border-radius:var(--radius-xs);background:var(--paper);color:var(--slate)}
   .badge.green{background:var(--green-soft);color:var(--green)}
-  .lede{color:var(--slate);font-size:clamp(16px,1.35vw,18px);line-height:1.6;margin:0 0 36px}
+  .lede{color:var(--slate);font-size:var(--lead);line-height:1.6;margin:0 0 36px}
   .cta{display:flex;align-items:center;gap:20px 28px;flex-wrap:wrap}
   .btn-dl{padding:14px 26px;font-size:17px;min-height:52px}
   .btn-dl svg{width:19px;height:19px}
-  .cta-meta{display:block;margin-top:22px;font-size:13px;color:var(--slate)}
+  .cta-meta{display:block;margin-top:22px;font-size:var(--caption);color:var(--slate)}
 
   .export{min-width:0;border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;background:white}
-  .export figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 24px;font-size:14px;font-weight:500}
-  .export figcaption{background:var(--paper);color:var(--ink);justify-content:flex-start}
-  .export figcaption small{margin-left:auto;color:var(--slate);font-weight:450;font-size:13px}
+  .export figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 24px;font-size:1rem;font-weight:550;background:var(--wine);color:white}
+  .export figcaption small{margin-left:auto;color:#fff4eb;font-weight:450;font-size:var(--caption)}
   .export table{border-collapse:collapse;width:100%;font-size:15px;text-align:left}
   .export :is(th,td){padding:16px 24px;border-top:1px solid var(--line)}
-  .export th{font-size:13px;color:var(--slate);font-weight:500;background:#f9f9f8}
+  .export th{font-size:var(--caption);color:var(--slate);font-weight:500;background:#f9f9f8}
   .export tr{transition:background .22s}
   .export tbody tr:hover{background:var(--paper)}
   .export td:last-child{color:var(--green);font-size:14px}
@@ -84,7 +83,7 @@
   .sec-head{max-width:680px;margin-bottom:var(--group)}
   .sec h2{font-size:var(--section-title);letter-spacing:-.05em;margin-bottom:24px;text-wrap:balance}
   .sec .sub{text-wrap:balance}
-  .sec .sub{color:var(--slate);font-size:clamp(16px,1.35vw,18px);line-height:1.4}
+  .sec .sub{color:var(--slate);font-size:var(--lead);line-height:1.4}
 
   /* Four tools */
   #features{background:white}
@@ -92,8 +91,8 @@
   .feat{border-top:1px solid var(--line-strong);padding-top:28px}
   .feat .ico{width:24px;height:24px;color:var(--red-dark);display:flex;align-items:center;justify-content:center;margin-bottom:22px}
   .feat .ico svg{width:24px;height:24px}
-  .feat h3{font-size:22px;margin-bottom:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .feat p{font-size:16px;color:var(--slate)}
+  .feat h3{font-size:var(--subhead);margin-bottom:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .feat p{font-size:var(--copy);color:var(--slate)}
 
   /* How to start: three columns of short numbered steps */
   #install{padding-top:0}
@@ -102,16 +101,16 @@
   .how .note{grid-column:2;margin:0;padding:0;font-size:14px;color:var(--slate)}
   .card{background:var(--paper);border-radius:var(--radius);padding:30px}
   .sec.soft .card{background:#fff}
-  .card h3{font-size:21px;margin-bottom:18px}
+  .card h3{font-size:var(--subhead);margin-bottom:18px}
   .steps{list-style:none;display:grid;gap:24px;counter-reset:s}
   .steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.5}
   .steps li::before{content:counter(s);flex:none;width:24px;height:24px;margin-top:1px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
-  .note{background:#fff;border-radius:var(--radius-sm);padding:14px 16px;font-size:14.5px;color:var(--slate);margin-top:20px}
+  .note{background:#fff;border-radius:var(--radius-sm);padding:14px 16px;font-size:var(--label);color:var(--slate);margin-top:20px}
   .sec.soft .note{background:var(--paper)}
   .verify{margin-top:var(--group);background:var(--paper);padding:24px;border-radius:var(--radius-sm)}
   .verify summary{cursor:pointer;font-size:16px;font-weight:500}
   .verify p{margin-top:16px;color:var(--slate);font-size:15px}
-  .hashline{font-size:13.5px;color:var(--muted);margin-top:12px}
+  .hashline{font-size:var(--caption);color:var(--muted);margin-top:12px}
   code.hash{font-family:var(--code);font-size:12px;word-break:break-all;background:#fff;padding:2px 6px;border-radius:4px;color:var(--slate)}
 
   /* Prices */
@@ -124,7 +123,7 @@
   .access{display:grid;gap:18px}
   .access div{display:flex;gap:14px;align-items:flex-start;font-size:16px;color:var(--slate)}
   .access strong{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
-  .access .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+  .access .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:var(--caption);font-weight:600;display:flex;align-items:center;justify-content:center}
   .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:4px 0 18px}
   .chip{border-radius:var(--radius-sm);padding:18px 16px;background:var(--paper);text-align:left}
   .chip .t{font-size:16px;font-weight:600;display:block}
@@ -136,11 +135,11 @@
   #faq .wrap{display:grid;grid-template-columns:1fr 1.55fr;gap:var(--group)}
   .faq{border-top:1px solid var(--line-strong)}
   .faq details{border-bottom:1px solid var(--line-strong)}
-  .faq summary{list-style:none;padding:22px 4px;cursor:pointer;font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+  .faq summary{list-style:none;padding:22px 4px;cursor:pointer;font-weight:500;font-size:var(--question);line-height:1.35;display:flex;justify-content:space-between;gap:16px;align-items:center}
   .faq summary::-webkit-details-marker{display:none}
   .faq summary::after{content:"";flex:none;width:12px;height:12px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-3px) rotate(45deg);transition:transform .3s cubic-bezier(.16,1,.3,1)}
   .faq details[open] summary::after{transform:translateY(3px) rotate(-135deg)}
-  .faq .ans{padding:0 4px 22px;font-size:16px;color:var(--slate);max-width:660px}
+  .faq .ans{padding:0 4px 22px;font-size:var(--copy);color:var(--slate);max-width:660px}
   .faq details[open] .ans{animation:row-in .52s var(--spring) both}
 
   @media (max-width:980px){
@@ -156,7 +155,7 @@
     .ln-links{margin:0;width:100%;justify-content:space-between;flex-wrap:wrap;gap:0}
     .ln{height:auto;min-height:52px}
     section[id]{scroll-margin-top:calc(var(--header-h) + 100px)}
-    .ln-links a{padding:12px 1px;font-size:clamp(11px,3.3vw,14px)}
+    .ln-links a{padding:12px 1px;font-size:clamp(12px,3.5vw,14px)}
     #faq .wrap,.feats,.split{grid-template-columns:1fr}
     .sec{padding:80px 0}
   }
@@ -164,10 +163,10 @@
     .card{padding:24px 20px}
     .chips{grid-template-columns:1fr 1fr}
     .cta{flex-direction:column;gap:22px}
-    .btn-dl{width:100%;max-width:340px}
+    .btn-dl{width:100%;max-width:340px;padding-inline:12px;font-size:1rem}
     .gt-hero .wrap{gap:44px}
-    .export figcaption{padding:14px 10px;font-size:13px;gap:6px}
-    .export table,.export td:last-child,.export figcaption small{font-size:12px}
+    .export figcaption{padding:14px 10px;font-size:var(--caption);gap:6px}
+    .export table,.export td:last-child,.export figcaption small{font-size:clamp(13px,3.6vw,14px)}
     .export :is(th,td){padding:14px 10px}
     .cta-meta{text-align:center}
     .cta-meta a{margin:0 6px}

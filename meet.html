@@ -34,10 +34,10 @@
   .page .help-links{margin-top:56px}
   .book{scroll-margin-top:calc(var(--header-h) + 24px);margin:0 auto;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
   .step{padding:32px 36px}
-  .step h2{font-size:24px;margin:0 0 32px;outline:none}
+  .step h2{font-size:clamp(1.5rem,1.2rem + .7vw,1.875rem);margin:0 0 32px;outline:none}
 
   /* Wizard: one step at a time; the next one slides in over the previous */
-  .wiz-head{display:flex;align-items:center;gap:12px;padding:22px 24px;border-bottom:1px solid var(--line)}
+  .wiz-head{background:var(--paper);display:flex;align-items:center;gap:12px;padding:22px 24px;border-bottom:1px solid var(--line)}
   .wiz-back{flex:none;border:0;background:transparent;font:inherit;font-size:15px;font-weight:500;color:var(--ink);padding:8px 10px;border-radius:var(--radius-xs);cursor:pointer}
   .wiz-back:hover{background:var(--paper)}
   .wiz-bar{flex:1;display:flex;gap:6px;list-style:none;min-width:0}
@@ -45,13 +45,13 @@
   .wiz-bar button{width:100%;display:flex;align-items:center;gap:10px;border:0;background:transparent;font:inherit;text-align:left;padding:6px 10px;border-radius:var(--radius-sm);color:var(--muted);cursor:default}
   .wiz-bar .n{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;transition:background-color .3s ease,color .3s ease,border-color .3s ease}
   .wiz-bar .t{display:flex;flex-direction:column;min-width:0;line-height:1.25}
-  .wiz-bar b{font-size:14px;font-weight:600}
-  .wiz-bar small{font-size:12.5px;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wiz-bar b{font-size:var(--label);font-weight:600}
+  .wiz-bar small{font-size:var(--caption);color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .wiz-bar small:empty{display:none}
   .wiz-bar li.cur button{color:var(--ink)}
-  .wiz-bar li.cur .n{background:var(--ink);border-color:var(--ink);color:#fff}
+  .wiz-bar li.cur .n{background:var(--wine);border-color:var(--wine);color:#fff}
   .wiz-bar li.is-done button,.wiz-bar li.reach button{color:var(--ink);cursor:pointer}
-  .wiz-bar li.is-done button:hover,.wiz-bar li.reach button:hover{background:var(--paper)}
+  .wiz-bar li.is-done button:hover,.wiz-bar li.reach button:hover{background:white}
   .wiz-bar li.is-done .n{background:var(--green-soft);border-color:var(--green-soft);color:var(--green);font-size:0}
   .wiz-bar li.is-done .n::after{content:"";width:10px;height:6px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-1px) rotate(-45deg)}
   .pane{display:none}
@@ -80,8 +80,8 @@
   .pick:disabled{cursor:not-allowed}
 
   .kinds .pick{display:grid;grid-template-columns:1fr 1.8fr auto;gap:20px;align-items:center;width:100%;padding:26px 0;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0}
-  .kinds strong{font-size:20px;font-weight:550;letter-spacing:-.025em}
-  .kinds span{font-size:16px;line-height:1.45;color:var(--slate)}
+  .kinds strong{font-size:var(--subhead);font-weight:550;letter-spacing:-.025em}
+  .kinds span{font-size:var(--copy);line-height:1.45;color:var(--slate)}
   .kinds .pick::after{content:"→";font-size:24px;transition:transform .5s var(--spring)}
   .kinds .pick:is(:hover,:focus-visible,.on){background:white;color:var(--red)}
   .kinds .pick:is(:hover,:focus-visible)::after{transform:translateX(4px)}
@@ -159,13 +159,13 @@
     .pane-top .seg{width:100%}
     .pane-top .seg .pick{padding-inline:6px}
     .step{padding:32px 18px 26px}
-    .step h2{font-size:21px;margin-bottom:24px}
+    .step h2{font-size:1.375rem;margin-bottom:24px}
     .book-foot{margin:24px -18px -26px;padding:20px 18px 24px}
     .wiz-head{padding:16px 8px}
     .wiz-bar{gap:2px}
     .wiz-bar button{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:6px 2px}
     .wiz-bar .t{align-items:center}
-    .wiz-bar b{font-size:12.5px}
+    .wiz-bar b{font-size:var(--caption)}
     .wiz-bar small{display:none}
     #selectedKind{display:block;font-size:14px;font-weight:500;color:var(--slate);margin-bottom:12px}
     .wiz-back{padding:8px 6px;font-size:14px}
