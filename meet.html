@@ -10,7 +10,8 @@
 <link rel="icon" href="favicon.png" type="image/png" sizes="256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.png">
-<link rel="preload" href="/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/faces.css">
+<link rel="stylesheet" href="fonts/active.css">
 <title>Запись на встречу — GN FinTrust</title>
 <meta name="description" content="Семинары, вебинары и консультации GN FinTrust — онлайн и очно. Выберите формат, день и время — мы подтвердим встречу в WhatsApp, Telegram или по почте.">
 <link rel="canonical" href="https://fintrust.dev/meet.html">
@@ -28,15 +29,15 @@
 <style>
   body{background:var(--snow)}
   .page{padding-top:var(--section)}
-  .page .wrap{max-width:940px}
-  .page-head{margin-bottom:48px}
+  .page .wrap{max-width:1112px}
+  .page-head{margin-bottom:var(--group)}
   .page .help-links{margin-top:56px}
-  .book{margin:0 auto;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+  .book{scroll-margin-top:calc(var(--header-h) + 24px);margin:0 auto;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
   .step{padding:32px 36px}
-  .step h2{font-size:24px;margin:0 0 22px;outline:none}
+  .step h2{font-size:24px;margin:0 0 32px;outline:none}
 
   /* Wizard: one step at a time; the next one slides in over the previous */
-  .wiz-head{display:flex;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid var(--line)}
+  .wiz-head{display:flex;align-items:center;gap:12px;padding:22px 24px;border-bottom:1px solid var(--line)}
   .wiz-back{flex:none;border:0;background:transparent;font:inherit;font-size:15px;font-weight:500;color:var(--ink);padding:8px 10px;border-radius:var(--radius-xs);cursor:pointer}
   .wiz-back:hover{background:var(--paper)}
   .wiz-bar{flex:1;display:flex;gap:6px;list-style:none;min-width:0}
@@ -54,12 +55,13 @@
   .wiz-bar li.is-done .n{background:var(--green-soft);border-color:var(--green-soft);color:var(--green);font-size:0}
   .wiz-bar li.is-done .n::after{content:"";width:10px;height:6px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-1px) rotate(-45deg)}
   .pane{display:none}
-  .pane.active{display:block;animation:paneIn .45s cubic-bezier(.16,1,.3,1) both}
+  .pane.active{display:block;animation:paneIn .32s var(--spring) both}
   .pane.active.from-left{animation-name:paneInBack}
-  @keyframes paneIn{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
-  @keyframes paneInBack{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}
+  @keyframes paneIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+  @keyframes paneInBack{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
   .pane-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
   .pane-top h2{margin:0}
+  #selectedKind{display:none}
   .pane-top .seg{margin-top:0}
   .other-day{display:none;border:0;background:transparent;font:inherit;font-size:15px;font-weight:500;color:var(--ink);padding:6px 0;margin-bottom:6px;cursor:pointer}
   .step h2 .n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex:none}
@@ -101,24 +103,28 @@
   .hint{font-size:14px;color:var(--muted);margin-top:16px}
 
   /* День и время: месяц слева, свободные часы выбранного дня справа (как в Cal.com) */
-  .cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:36px;align-items:start}
-  .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-  .cal-head strong{font-family:var(--head);font-size:17px;font-weight:600;text-transform:capitalize}
-  .cal-nav{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--ink);font-size:20px;line-height:1;cursor:pointer;transition:background-color .2s ease}
+  .cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(222px,24vw,288px);gap:clamp(28px,4vw,56px);align-items:start}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .cal-head strong{font-family:var(--head);font-size:clamp(20px,2vw,24px);font-weight:520;letter-spacing:-.035em;text-transform:capitalize}
+  .cal-nav{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:white;color:var(--ink);font-size:26px;line-height:1;cursor:pointer;transition:background-color .2s ease}
   .cal-nav:hover:not(:disabled){background:var(--paper)}
   .cal-nav:disabled{color:#C7C7CC;cursor:default}
-  .cal-wd,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-  .cal-wd span{text-align:center;font-size:12px;font-weight:500;color:var(--muted);padding:4px 0}
-  .cal-grid .pick{height:46px;font-size:16px;font-weight:600;padding:0;position:relative;background:var(--paper);border-color:transparent}
-  .cal-grid .pick:hover:not(:disabled){border-color:var(--ink)}
-  .cal-grid .pick:disabled{background:transparent;color:#C7C7CC;font-weight:400}
+  .cal-wd,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+  .cal-wd span{text-align:center;font-size:14px;font-weight:500;color:var(--muted);padding:8px 0 16px}
+  .cal-grid .pick{height:clamp(54px,5vw,68px);font-size:20px;font-weight:510;padding:0;position:relative;background:var(--paper);border-color:transparent}
+  .cal-grid .pick:hover:not(:disabled):not(.on){background:var(--red-soft);border-color:var(--red);color:var(--red-dark)}
+  .cal-grid .pick:disabled{background:transparent;color:#93939b;font-weight:400}
   .cal-grid .pick.today::after{content:"";position:absolute;left:50%;bottom:7px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor}
-  .cal-grid .pick.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .cal-grid .pick.on{background:var(--red);border-color:var(--red);color:#fff}
   .slots{scroll-margin-top:calc(var(--header-h) + 16px)}
-  .slots-title{font-size:17px;font-weight:600;margin:0 0 12px;line-height:36px}
+  .slots-title{font-size:20px;font-weight:520;margin:0 0 16px;line-height:48px}
   .times{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .times .pick{height:46px;font-size:16px;font-weight:600}
-  .times-empty{font-size:15px;color:var(--muted);line-height:1.45}
+  .times .pick{height:54px;font-size:17px;font-weight:500}
+  @media(prefers-reduced-motion:no-preference){
+    .cal-grid .pick:not(:disabled),.times button{animation:slot-in .28s var(--spring)}
+    @keyframes slot-in{from{opacity:.4;transform:translateY(5px)}}
+  }
+  .times-empty{grid-column:1/-1;font-size:15px;color:var(--muted);line-height:1.45}
   .add-cal{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 
@@ -144,31 +150,44 @@
   .book.sent .wiz-head,.book.sent .pane{display:none}
   .book.sent .done{display:block}
   .note{margin-top:18px;text-align:center;color:var(--muted);font-size:14px}
+  @media (max-width:820px){
+    .cal-wrap{grid-template-columns:1fr;gap:24px}
+    .times{grid-template-columns:repeat(3,1fr)}
+    .kinds{grid-template-columns:1fr}
+    .kinds .pick{padding-block:18px;min-height:0}
+    .kinds .kico{float:left;margin:0 18px 0 0}
+  }
   @media (max-width:640px){
-    .page{padding:48px 0 0}
-    .page-head{margin-bottom:36px}
-    .step{padding:24px 18px 26px}
-    .step h2{font-size:21px;margin-bottom:18px}
+    .book{margin-inline:-22px;border-inline:0;border-radius:0}
+    .pane[data-step="2"]{padding-inline:clamp(8px,3vw,18px)}
+    .pane-top{padding-inline:8px;gap:16px;margin-bottom:28px}
+    .pane-top .seg{width:100%}
+    .pane-top .seg .pick{padding-inline:6px}
+    .step{padding:32px 18px 26px}
+    .step h2{font-size:21px;margin-bottom:24px}
     .book-foot{margin:24px -18px -26px;padding:20px 18px 24px}
-    .wiz-head{padding:10px 8px}
+    .wiz-head{padding:16px 8px}
     .wiz-bar{gap:2px}
     .wiz-bar button{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:6px 2px}
     .wiz-bar .t{align-items:center}
     .wiz-bar b{font-size:12.5px}
     .wiz-bar small{display:none}
+    #selectedKind{display:block;font-size:14px;font-weight:500;color:var(--slate);margin-bottom:12px}
     .wiz-back{padding:8px 6px;font-size:14px}
     /* Phones: calendar first; after a day is picked its times replace the calendar */
     #calWrap.has-day .cal{display:none}
     #calWrap.has-day .other-day{display:inline-block}
     #calWrap:not(.has-day) .slots{display:none}
-    .kinds .pick{min-height:0;padding:16px 44px 16px 16px;display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-items:center}
+    .kinds .pick{min-height:0;padding:20px 32px 20px 14px;display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-items:center}
     .kinds .kico{grid-row:span 2;margin:0}
-    .kinds{grid-template-columns:1fr;gap:16px}
+    .kinds{grid-template-columns:1fr;gap:20px}
     .kinds .pick.on::after{top:50%;margin-top:-10px}
-    .cal-wrap{grid-template-columns:1fr;gap:24px}
-    .cal-wd,.cal-grid{gap:4px}
-    .cal-grid .pick{height:44px}
-    .times{grid-template-columns:repeat(3,1fr)}
+    .cal-wd,.cal-grid{gap:clamp(2px,1vw,6px)}
+    .cal-grid .pick{height:clamp(50px,14vw,64px);font-size:18px}
+    .cal-head,.pane[data-step="2"] .hint{margin-inline:8px}
+    .step .pane-top h2{margin:0}
+
+    .slots .other-day{min-height:44px}
     .two{grid-template-columns:1fr}
     .seg{display:flex}
     .seg .pick{flex:1 1 auto;min-height:42px}
@@ -238,7 +257,7 @@
       </section>
       <section class="step pane" data-step="2">
         <div class="pane-top">
-          <h2 tabindex="-1">Выберите день и время</h2>
+          <h2 tabindex="-1"><span id="selectedKind"></span>Выберите день и время</h2>
           <div class="seg" data-group="place">
             <button class="pick on" data-v="online" type="button" aria-pressed="true">Онлайн</button>
             <button class="pick" data-v="offline" type="button" aria-pressed="false">Очно в Бишкеке</button>
@@ -475,13 +494,14 @@
 			li.classList.toggle("reach", n === 3 && step !== 3 && reached >= 3 && !!(M.kind && M.date && M.time))
 			li.querySelector("button").setAttribute("aria-current", n === step ? "step" : "false")
 		})
+		document.getElementById("selectedKind").textContent = M.kind ? t(KIND_RU[M.kind]) : ""
 		document.getElementById("wv1").textContent = M.kind ? t(KIND_RU[M.kind]) + " · " + t(PLACE_RU[M.place]).toLowerCase() : ""
 		document.getElementById("wv2").textContent = M.date && M.time ? nice(M.date) + " · " + M.time : ""
 	}
 	document.getElementById("wBack").addEventListener("click", function () {
 		// На телефоне «назад» со списка времени сначала возвращает к календарю
 		if (step === 2 && calWrap.classList.contains("has-day") && window.matchMedia("(max-width:640px)").matches) {
-			calWrap.classList.remove("has-day")
+			showDays()
 			return
 		}
 		go(step - 1)
@@ -490,7 +510,12 @@
 		var li = e.target.closest("li")
 		if (li && (li.classList.contains("is-done") || li.classList.contains("reach"))) go(+li.getAttribute("data-s"))
 	})
-	document.getElementById("otherDay").addEventListener("click", function () { calWrap.classList.remove("has-day") })
+	function showDays() {
+		calWrap.classList.remove("has-day")
+		var current = days.querySelector(".on") || days.querySelector("button:enabled")
+		if (current) current.focus()
+	}
+	document.getElementById("otherDay").addEventListener("click", showDays)
 
 	function summary() {
 		if (typeof paintBar === "function") paintBar()
@@ -512,10 +537,15 @@
 			renderTimes()
 			// На телефоне время показывается вместо календаря — без прокрутки вниз
 			calWrap.classList.add("has-day")
+			if (window.matchMedia("(max-width:820px)").matches) {
+				var slot = times.querySelector("button")
+				if (slot) slot.focus({preventScroll:true})
+				calWrap.querySelector(".slots").scrollIntoView({block:"nearest"})
+			}
 		}
 		// Выбор формата и времени сразу открывает следующий шаг — даём глазу увидеть отметку
-		if (group === "kind") setTimeout(function () { go(2) }, 260)
-		if (group === "time") setTimeout(function () { go(3) }, 260)
+		if (group === "kind") setTimeout(function () { go(2) }, 160)
+		if (group === "time") setTimeout(function () { go(3) }, 160)
 		if (group === "kind") {
 			// Вебинар проходит только онлайн
 			var offline = document.querySelector('[data-group="place"] [data-v="offline"]')
@@ -665,6 +695,10 @@
 	renderMonth()
 	renderTimes()
 	document.querySelector('.pane[data-step="1"]').classList.add("active")
+	if (new URLSearchParams(location.search).get("kind") === "consult") {
+		select("kind", "consult")
+		go(2)
+	}
 	summary()
 })()
 </script>

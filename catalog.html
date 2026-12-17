@@ -12,7 +12,8 @@
 <link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preconnect" href="https://www.gstatic.com">
 <link rel="preconnect" href="https://firestore.googleapis.com">
-<link rel="preload" href="/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/faces.css">
+<link rel="stylesheet" href="fonts/active.css">
 <title>Каталог — GN FinTrust</title>
 <meta name="description" content="Все вебинары и курсы GN FinTrust по налогам, учёту и деньгам в бизнесе. У каждого материала бесплатный видео-анонс.">
 <link rel="canonical" href="https://fintrust.dev/catalog.html">
@@ -29,7 +30,7 @@
 <link rel="stylesheet" href="theme.css">
 <style>
   /* Page head */
-  .cat-head{padding:var(--section) 0 48px}
+  .cat-head{padding:var(--section) 0 var(--group)}
   main .wrap{max-width:1200px}
 
   /* Toolbar: type tabs, search, sort. Sticks under the header while scrolling the grid */
@@ -55,7 +56,7 @@
   .found{color:var(--slate);font-size:15px;margin-bottom:18px;min-height:22px}
 
   /* Product grid */
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 32px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 40px}
   .pcard{display:flex;flex-direction:column;background:#fff;border-radius:var(--radius);overflow:hidden;cursor:pointer;box-shadow:var(--shadow-sm),0 0 0 1px rgba(0,0,0,.04);transition:box-shadow .5s var(--spring),transform .5s var(--spring);animation:cardIn .24s ease-out backwards}
   @keyframes cardIn{from{opacity:.65;transform:translateY(6px)}}
   /* Hover: the whole card grows a little (like the team cards on the home page); the picture stays put */
@@ -94,7 +95,7 @@
   .soon-actions{display:flex;align-items:center;flex-wrap:wrap;gap:24px 32px}
   .soon{grid-column:1/-1;padding:clamp(28px,4vw,56px);background:var(--paper);border-radius:var(--radius);overflow:hidden}
   .soon h2{font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-.03em;margin-bottom:12px}
-  .soon p{color:var(--slate);font-size:18px;line-height:1.45;max-width:560px;margin:16px 0 32px}
+  .soon p{color:var(--slate);font-size:18px;line-height:1.45;max-width:560px;margin:24px 0 40px}
   .soon .btn{font-size:17px;padding:14px 28px;min-height:52px}
 
   /* Nothing found */
@@ -108,24 +109,22 @@
   .toolbar[hidden]{display:none}
   .toolbar.no-tabs .tabs,.toolbar.short .search,.toolbar.short .sort{display:none}
   @media (max-width:1000px){ .grid{grid-template-columns:repeat(2,1fr)} }
-  @media (max-width:900px){ .brand{font-size:16px;gap:8px;white-space:nowrap} }
   @media (max-width:640px){
     .watch-modal{padding:0;align-items:flex-end}
     .watch-sheet{width:100%;max-height:92vh;border-radius:var(--radius) var(--radius) 0 0}
     .wvideo{position:sticky;top:0;z-index:1}
   }
   @media (max-width:560px){
-    .cat-head{padding:56px 0 24px}
     .tb{gap:10px}
     .tabs{width:100%}
     .tab{flex:1;justify-content:center;padding:7px 8px}
     .sort{flex:1}
-    .grid{grid-template-columns:1fr;gap:28px}
+    .grid{grid-template-columns:1fr;gap:40px}
     .pbody{padding:24px}
     .soon{padding:32px 22px;border-radius:var(--radius)}
     .soon p{font-size:16px}
     .soon .btn{width:100%;font-size:16px;padding:14px 18px}
-    .results{padding:20px 0 80px}
+    .results{padding:32px 0 88px}
     .wbody h3{font-size:22px}
   }
   @media (min-width:1440px){ .wrap{max-width:1200px} }
@@ -213,7 +212,7 @@
   </section>
 
   <div class="wrap"><div class="help-links">
-        <a class="btn btn-primary" href="meet.html">Записаться на консультацию</a>
+        <a class="btn btn-primary" href="meet.html?kind=consult#book">Записаться на консультацию</a>
         <a class="link-more" href="https://wa.me/996500797441" target="_blank" rel="noopener">Написать в WhatsApp</a>
       </div></div>
 </main>
@@ -385,7 +384,7 @@ function renderCatalog() {
 				: "Здравствуйте! Напишите мне, пожалуйста, когда в каталоге появятся первые вебинары и курсы."
 			none.innerHTML = '<h2>Готовим первые занятия</h2>' +
 				'<p>Напишите нам в WhatsApp, и мы сообщим, когда откроется запись.</p>' +
-				'<div class="soon-actions"><a class="btn btn-primary" href="https://wa.me/996500797441?text=' + encodeURIComponent(waText) + '" target="_blank" rel="noopener">Узнать о старте в WhatsApp</a><a class="link-more" href="meet.html">Записаться на консультацию</a></div>'
+				'<div class="soon-actions"><a class="btn btn-primary" href="https://wa.me/996500797441?text=' + encodeURIComponent(waText) + '" target="_blank" rel="noopener">Узнать о старте в WhatsApp</a><a class="link-more" href="meet.html?kind=consult#book">Записаться на консультацию</a></div>'
 		} else {
 			none.innerHTML = '<h2>Ничего не нашли</h2><p>Попробуйте другое слово или посмотрите все материалы.</p><button class="btn btn-ghost" type="button" id="resetAll">Показать все</button>'
 		}

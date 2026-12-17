@@ -13,38 +13,38 @@
 <link rel="preconnect" href="https://www.gstatic.com">
 <link rel="preconnect" href="https://firestore.googleapis.com">
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com">
-<link rel="preload" href="/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/faces.css">
+<link rel="stylesheet" href="fonts/active.css">
 <title>Админ — GN FinTrust</title>
 <meta name="robots" content="noindex">
 <style>
-@font-face{font-family:"Golos Text";src:url("fonts/golos-text.woff2") format("woff2");font-weight:400 900;font-display:swap}
 
   :root{
     --red:#D70F2E; --red-dark:#B50C26; --red-soft:#FDEEF0; --red-border:#F5C2CA;
     --text:#1D1D1F; --text2:#6E6E73; --soft:#F5F5F7; --border:#E5E5EA;
     --green:#1E7B4E; --green-soft:#E8F5EE; --amber:#A15C00; --amber-soft:#FFF4E5; --err:#C4271B; --err-soft:#FDEDEB;
     --head:var(--body);
-    --body:"Golos Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
     --radius:20px; --radius-sm:6px; --radius-xs:4px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:var(--body);color:var(--text);background:var(--soft);font-size:15px;line-height:1.55;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
   h1,h2,h3{font-family:var(--head);font-weight:600;letter-spacing:-.02em}
+  h1{font-family:var(--display);font-weight:var(--display-weight)}
   a{color:var(--red);text-decoration:none}
   a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
   ::selection{background:rgba(215,15,46,.18)}
   header{border-bottom:1px solid rgba(0,0,0,.08);background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);position:sticky;top:0;z-index:20}
   .nav{max-width:1160px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:72px}
-  .brand{display:flex;align-items:center;gap:10px;color:var(--text);font-family:var(--head);font-weight:600;font-size:17px;letter-spacing:-.03em;cursor:pointer;transition:opacity .18s ease}
-  .brand:hover{opacity:.82}
-  .brand:hover .brand-mark{transform:translateY(-1px)}
-  .brand:active .brand-mark{transform:translateY(0)}
-  .brand-mark{width:30px;height:30px;border-radius:var(--radius-xs);background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:var(--head);overflow:hidden;background-size:cover;background-position:center;flex:none;transition:transform .18s ease,box-shadow .18s ease}
+.brand{display:inline-flex;align-items:center;gap:.32em;color:var(--text);font:350 21px/1 "Inter",sans-serif;letter-spacing:.045em;white-space:nowrap;transform:scaleX(1.08);transform-origin:left;margin-right:10px}
+.brand-mark{color:var(--red);font-weight:570;letter-spacing:-.05em;transition:letter-spacing .4s ease}
+.brand-mark:empty{width:30px;height:30px;background-size:contain;background-position:center;background-repeat:no-repeat}
+.brand:hover .brand-mark{letter-spacing:0}
+@media(max-width:600px){.brand{font-size:15px;transform:none}}
   .navr{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--text2)}
   .navr button{border:1px solid var(--border);background:#fff;border-radius:var(--radius-sm);padding:8px 14px;font-size:13px;font-family:var(--body);cursor:pointer}
   .navr button:hover{border-color:var(--red);color:var(--red)}
 
-  main{flex:1;width:100%;max-width:1160px;margin:0 auto;padding:28px 24px 80px}
+  main{flex:1;width:100%;max-width:1160px;margin:0 auto;padding:48px 24px 80px}
   .gatebox{max-width:460px;margin:60px auto;text-align:center;background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:40px 32px}
   .gatebox h1{font-size:23px;margin-bottom:10px}
   .gatebox p{color:var(--text2);font-size:14.5px;margin-bottom:22px}

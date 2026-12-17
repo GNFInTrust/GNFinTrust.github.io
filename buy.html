@@ -13,7 +13,8 @@
 <link rel="preconnect" href="https://www.gstatic.com">
 <link rel="preconnect" href="https://firestore.googleapis.com">
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com">
-<link rel="preload" href="/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/faces.css">
+<link rel="stylesheet" href="fonts/active.css">
 <title>Заявка на покупку — GN FinTrust</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="theme.css">
@@ -22,9 +23,9 @@
   body{min-height:100vh;display:flex;flex-direction:column;background:var(--paper)}
   main{flex:1;width:100%;max-width:720px;margin:0 auto;padding:var(--section) 24px 96px}
   .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:36px;margin-bottom:32px;box-shadow:var(--shadow-sm)}
-  main>h1{font-size:clamp(32px,4vw,48px);margin-bottom:10px}
+  main>h1{font-size:clamp(36px,4.6vw,62px);margin-bottom:20px}
   .lede{color:var(--slate);font-size:15px}
-  main>.lede{font-size:16px}
+  main>.lede{font-size:17px;margin-bottom:var(--group)}
   .item{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:22px}
   .item h2{font-size:20px}
   .item .kind{display:inline-block;font-size:12px;font-weight:600;color:var(--slate);background:var(--paper);border:0;border-radius:var(--radius-xs);padding:4px 8px;margin-left:8px;vertical-align:middle;line-height:1}
@@ -38,13 +39,13 @@
   /* Desktop: what you buy on the left, the request form on the right */
   @media (min-width:960px){
     main{max-width:1080px}
-    .buy-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+    .buy-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
     .buy-grid>.card{margin-bottom:0}
   }
   @media (min-width:1440px){main{max-width:1200px}}
   .hint{font-size:13px;color:var(--slate);margin-top:10px}
-  label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
-  input[type=text],input[type=email]{width:100%;border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;font-size:15px;font-family:var(--body);background:#fff;transition:border-color .18s ease,box-shadow .18s ease}
+  label{display:block;font-size:14px;font-weight:600;margin:24px 0 8px}
+  input[type=text],input[type=email]{width:100%;border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;font-size:16px;font-family:var(--body);background:#fff;transition:border-color .18s ease,box-shadow .18s ease}
   input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(0,0,0,.08)}
   .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .chip{
@@ -102,7 +103,7 @@
 
 <main>
   <h1>Заявка на покупку</h1>
-  <p class="lede" style="margin-bottom:22px">Без подписок: заплатили один раз — доступ ваш навсегда.</p>
+  <p class="lede">Без подписок: заплатили один раз — доступ ваш навсегда.</p>
 
   <div class="buy-grid">
   <div class="card">
