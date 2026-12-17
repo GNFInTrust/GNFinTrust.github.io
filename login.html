@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://www.gstatic.com">
 <link rel="preconnect" href="https://firestore.googleapis.com">
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com">
-<link rel="preload" href="/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <title>Вход — GN FinTrust</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="theme.css">
@@ -21,7 +21,7 @@
   body{min-height:100vh;display:flex;flex-direction:column;background:var(--paper)}
   main{flex:1;display:flex;align-items:center;justify-content:center;padding:64px 20px}
   .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:44px 36px;width:100%;max-width:490px;box-shadow:none;position:relative;overflow:hidden}
-  h1{font-size:32px;text-align:center;margin-bottom:8px}
+  h1{font-size:32px;text-align:center;margin-bottom:16px}
   .lede{color:var(--slate);font-size:16px;text-align:center;margin-bottom:32px}
   .gbtn{
     display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:1px solid var(--line);
@@ -33,12 +33,12 @@
   .gbtn:active{transform:translateY(0) scale(.99)}
   .gbtn:disabled{opacity:.6;cursor:wait;transform:none}
   .hint{font-size:12.5px;color:var(--slate);text-align:center;margin-top:8px}
-  .div{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin:20px 0;font-family:var(--mono);letter-spacing:.04em}
+  .div{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin:28px 0;font-family:var(--mono);letter-spacing:.04em}
   .div::before,.div::after{content:"";flex:1;height:1px;background:var(--line)}
-  label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+  label{display:block;font-size:14px;font-weight:600;margin:24px 0 8px}
   input{width:100%;border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;font-size:15px;font-family:var(--body);background:#fff;transition:border-color .18s ease,box-shadow .18s ease}
   input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(0,0,0,.08)}
-  .row{display:flex;gap:16px;margin-top:30px}
+  .row{display:flex;gap:16px;margin-top:36px}
   .row .btn{flex:1}
   .msg{display:none;border-radius:var(--radius-sm);padding:12px 14px;margin-top:18px;font-size:14px}
   .msg.err{background:var(--err-soft);border:1px solid var(--err-border);color:var(--err)}
@@ -46,7 +46,7 @@
   .note{font-size:12.5px;color:var(--slate);text-align:center;margin-top:18px}
   @media (max-width:480px), (max-height:560px) and (orientation:landscape){
     main{padding:40px 16px}
-    .card{padding:32px 20px}
+    .card{padding:40px 20px}
     .row{flex-direction:column}
     input{font-size:16px}
     button{min-height:44px}

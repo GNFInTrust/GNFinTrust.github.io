@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://www.gstatic.com">
 <link rel="preconnect" href="https://firestore.googleapis.com">
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com">
-<link rel="preload" href="/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <title>GN Tools — GN FinTrust</title>
 <meta name="description" content="GN Tools выгружает переписки WhatsApp, Instagram и Telegram в Excel, собирает документы на отгрузку и конвертирует таблицы. Бесплатные пробные токены при входе.">
 <link rel="canonical" href="https://fintrust.dev/gntools.html">
@@ -77,15 +77,15 @@
   section[id]{scroll-margin-top:calc(var(--header-h) + 72px)}
 
   /* Sections */
-  .sec{padding:112px 0}
+  .sec{padding:var(--section) 0}
   .sec.soft{background:var(--paper)}
-  .sec-head{max-width:680px;margin-bottom:48px}
-  .sec h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.03em;margin-bottom:12px;text-wrap:balance}
+  .sec-head{max-width:680px;margin-bottom:var(--group)}
+  .sec h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.03em;margin-bottom:24px;text-wrap:balance}
   .sec .sub{text-wrap:balance}
   .sec .sub{color:var(--slate);font-size:clamp(17px,1.4vw,21px);line-height:1.4}
 
   /* Four tools */
-  .feats{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
+  .feats{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--group)}
   .feat{background:#fff;border-radius:var(--radius);padding:32px}
   .feat .ico{width:48px;height:48px;border-radius:var(--radius-sm);background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center;margin-bottom:22px}
   .feat .ico svg{width:24px;height:24px}
@@ -93,11 +93,11 @@
   .feat p{font-size:16px;color:var(--slate)}
 
   /* How to start: three columns of short numbered steps */
-  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;align-items:start}
   .card{background:var(--paper);border-radius:var(--radius);padding:30px}
   .sec.soft .card{background:#fff}
   .card h3{font-size:21px;margin-bottom:18px}
-  .steps{list-style:none;display:grid;gap:16px;counter-reset:s}
+  .steps{list-style:none;display:grid;gap:24px;counter-reset:s}
   .steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.5}
   .steps li::before{content:counter(s);flex:none;width:24px;height:24px;margin-top:1px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
   .note{background:#fff;border-radius:var(--radius-sm);padding:14px 16px;font-size:14.5px;color:var(--slate);margin-top:20px}
@@ -112,7 +112,7 @@
   code.hash{font-family:var(--code);font-size:12px;word-break:break-all;background:#fff;padding:2px 6px;border-radius:4px;color:var(--slate)}
 
   /* Prices */
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
   .prices{width:100%;border-collapse:collapse;font-size:16px}
   .prices td{padding:13px 0;border-bottom:1px solid var(--line)}
   .prices tr:last-child td{border-bottom:0}
@@ -145,7 +145,6 @@
     .chips{grid-template-columns:repeat(3,1fr)}
   }
   @media (max-width:760px){
-    .gt-hero{padding:56px 0}
     .ln strong{display:none}
     .ln{gap:8px}
     .ln .btn{display:none}
@@ -155,7 +154,6 @@
     .ln-links a{padding:12px 2px;font-size:13px}
     .feats,.split{grid-template-columns:1fr}
     .sec{padding:80px 0}
-    .sec-head{margin-bottom:36px}
     .mock-body{grid-template-columns:1fr}
     .mock-side{display:none}
     .mock-row .sk:nth-child(2){display:none}

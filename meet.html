@@ -10,7 +10,7 @@
 <link rel="icon" href="favicon.png" type="image/png" sizes="256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.png">
-<link rel="preload" href="/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <title>Запись на встречу — GN FinTrust</title>
 <meta name="description" content="Семинары, вебинары и консультации GN FinTrust — онлайн и очно. Выберите формат, день и время — мы подтвердим встречу в WhatsApp, Telegram или по почте.">
 <link rel="canonical" href="https://fintrust.dev/meet.html">
@@ -29,14 +29,14 @@
   body{background:var(--snow)}
   .page{padding-top:var(--section)}
   .page .wrap{max-width:940px}
-  .page-head{margin-bottom:48px}
+  .page-head{margin-bottom:var(--group)}
   .page .help-links{margin-top:56px}
-  .book{margin:0 auto;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+  .book{scroll-margin-top:calc(var(--header-h) + 24px);margin:0 auto;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
   .step{padding:32px 36px}
-  .step h2{font-size:24px;margin:0 0 22px;outline:none}
+  .step h2{font-size:24px;margin:0 0 32px;outline:none}
 
   /* Wizard: one step at a time; the next one slides in over the previous */
-  .wiz-head{display:flex;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid var(--line)}
+  .wiz-head{display:flex;align-items:center;gap:12px;padding:22px 24px;border-bottom:1px solid var(--line)}
   .wiz-back{flex:none;border:0;background:transparent;font:inherit;font-size:15px;font-weight:500;color:var(--ink);padding:8px 10px;border-radius:var(--radius-xs);cursor:pointer}
   .wiz-back:hover{background:var(--paper)}
   .wiz-bar{flex:1;display:flex;gap:6px;list-style:none;min-width:0}
@@ -60,6 +60,7 @@
   @keyframes paneInBack{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}
   .pane-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
   .pane-top h2{margin:0}
+  #selectedKind{display:none}
   .pane-top .seg{margin-top:0}
   .other-day{display:none;border:0;background:transparent;font:inherit;font-size:15px;font-weight:500;color:var(--ink);padding:6px 0;margin-bottom:6px;cursor:pointer}
   .step h2 .n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex:none}
@@ -145,25 +146,24 @@
   .book.sent .done{display:block}
   .note{margin-top:18px;text-align:center;color:var(--muted);font-size:14px}
   @media (max-width:640px){
-    .page{padding:48px 0 0}
-    .page-head{margin-bottom:36px}
-    .step{padding:24px 18px 26px}
-    .step h2{font-size:21px;margin-bottom:18px}
+    .step{padding:32px 18px 26px}
+    .step h2{font-size:21px;margin-bottom:24px}
     .book-foot{margin:24px -18px -26px;padding:20px 18px 24px}
-    .wiz-head{padding:10px 8px}
+    .wiz-head{padding:16px 8px}
     .wiz-bar{gap:2px}
     .wiz-bar button{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:6px 2px}
     .wiz-bar .t{align-items:center}
     .wiz-bar b{font-size:12.5px}
     .wiz-bar small{display:none}
+    #selectedKind{display:block;font-size:14px;font-weight:500;color:var(--slate);margin-bottom:12px}
     .wiz-back{padding:8px 6px;font-size:14px}
     /* Phones: calendar first; after a day is picked its times replace the calendar */
     #calWrap.has-day .cal{display:none}
     #calWrap.has-day .other-day{display:inline-block}
     #calWrap:not(.has-day) .slots{display:none}
-    .kinds .pick{min-height:0;padding:16px 44px 16px 16px;display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-items:center}
+    .kinds .pick{min-height:0;padding:20px 32px 20px 14px;display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-items:center}
     .kinds .kico{grid-row:span 2;margin:0}
-    .kinds{grid-template-columns:1fr;gap:16px}
+    .kinds{grid-template-columns:1fr;gap:20px}
     .kinds .pick.on::after{top:50%;margin-top:-10px}
     .cal-wrap{grid-template-columns:1fr;gap:24px}
     .cal-wd,.cal-grid{gap:4px}
@@ -238,7 +238,7 @@
       </section>
       <section class="step pane" data-step="2">
         <div class="pane-top">
-          <h2 tabindex="-1">Выберите день и время</h2>
+          <h2 tabindex="-1"><span id="selectedKind"></span>Выберите день и время</h2>
           <div class="seg" data-group="place">
             <button class="pick on" data-v="online" type="button" aria-pressed="true">Онлайн</button>
             <button class="pick" data-v="offline" type="button" aria-pressed="false">Очно в Бишкеке</button>
@@ -475,6 +475,7 @@
 			li.classList.toggle("reach", n === 3 && step !== 3 && reached >= 3 && !!(M.kind && M.date && M.time))
 			li.querySelector("button").setAttribute("aria-current", n === step ? "step" : "false")
 		})
+		document.getElementById("selectedKind").textContent = M.kind ? t(KIND_RU[M.kind]) : ""
 		document.getElementById("wv1").textContent = M.kind ? t(KIND_RU[M.kind]) + " · " + t(PLACE_RU[M.place]).toLowerCase() : ""
 		document.getElementById("wv2").textContent = M.date && M.time ? nice(M.date) + " · " + M.time : ""
 	}
@@ -665,6 +666,10 @@
 	renderMonth()
 	renderTimes()
 	document.querySelector('.pane[data-step="1"]').classList.add("active")
+	if (new URLSearchParams(location.search).get("kind") === "consult") {
+		select("kind", "consult")
+		go(2)
+	}
 	summary()
 })()
 </script>

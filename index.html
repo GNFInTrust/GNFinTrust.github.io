@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://www.gstatic.com">
 <link rel="preconnect" href="https://firestore.googleapis.com">
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com">
-<link rel="preload" href="/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <title>GN FinTrust — вебинары, семинары и курсы</title>
 <meta name="description" content="GN FinTrust: вебинары, семинары и курсы по финансам без воды. Смотрите анонс, оставляйте заявку — логин пришлём в WhatsApp, на почту или в Telegram.">
 <link rel="canonical" href="https://fintrust.dev/">
@@ -31,45 +31,47 @@
 <style>
   main .wrap{max-width:1200px}
   .hero{background:var(--paper);overflow:hidden}
-  .intro{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(56px,7vw,104px);align-items:center;padding-block:clamp(80px,8vw,120px)}
-  h1{margin:0 0 32px;font-size:clamp(42px,5.1vw,72px);line-height:1.08;letter-spacing:-.035em;text-wrap:initial}
+  .intro{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(56px,7vw,104px);align-items:center;padding-block:var(--section)}
+  h1{margin:0 0 32px;font-size:clamp(42px,5.7vw,82px);line-height:1.04;letter-spacing:-.04em;text-wrap:initial}
+  h1:lang(ky){font-size:min(5.6vw,70px)}
   h1 span{display:block}
-  .intro p{max-width:480px;color:#555456;font-size:clamp(17px,1.5vw,20px)}
-  .actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px 28px;margin-top:40px}
-  .actions a:last-child{font-size:16px;font-weight:600;color:var(--ink);padding-block:10px;text-decoration:underline;text-underline-offset:5px}
+  .intro p{max-width:460px;text-wrap:pretty;color:#555456;font-size:clamp(17px,1.5vw,20px)}
+  .actions{display:flex;align-items:center;flex-wrap:wrap;gap:24px 36px;margin-top:48px}
+  .actions a:last-child{font-size:16px;font-weight:600;color:var(--ink);padding-block:10px;display:inline-flex;align-items:center;justify-content:center;gap:12px}
+  .actions a:last-child::after{content:"→";color:var(--red);font-size:20px}
+  .actions a:last-child:hover{color:var(--red-dark)}
   .portrait{position:relative;isolation:isolate}
   .portrait img{display:block;width:100%;height:auto;border-radius:var(--radius)}
   figcaption{position:absolute;inset:auto 0 0;padding:20% 7% 6%;background:linear-gradient(transparent,#130b12ec);color:white;font-size:21px;font-weight:600;border-radius:0 0 var(--radius) var(--radius)}
   figcaption small{display:block;font-size:15px;font-weight:400}
   .paths,.team{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(40px,5vw,72px)}
-  .paths{padding-block:clamp(76px,7vw,108px)}
-  .paths a{border-top:1px solid #ccc;padding:28px 0 0;color:var(--ink)}
+  .paths{padding-block:var(--section)}
+  .paths a{border-top:1px solid #ccc;padding:36px 0 0;color:var(--ink)}
   .paths h2{display:flex;justify-content:space-between;align-items:center;font-size:clamp(23px,2vw,30px)}
   .paths h2:after{content:"";width:10px;height:10px;border:solid var(--red);border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:4px}
   .paths a:hover h2{color:var(--red)}
   .paths p,.team p{color:#595960;font-size:16px;margin-top:18px;line-height:1.65}
-  #team{background:var(--paper);padding-block:clamp(80px,8vw,120px)}
-  #team h2{font-size:clamp(32px,4vw,48px);margin-bottom:56px}
+  #team{background:var(--paper);padding-block:var(--section)}
+  #team h2{font-size:clamp(32px,4vw,48px);margin-bottom:var(--group)}
   .team img{display:block;width:100%;aspect-ratio:1.08;object-fit:cover;object-position:center top;border-radius:var(--radius);margin-bottom:24px}
   .team h3{font-size:21px;margin-bottom:8px}
   .trole{font-size:14px;color:var(--red-dark)}
   @media(max-width:800px){
-    .intro{grid-template-columns:1fr;gap:56px;padding-block:64px}
+    .intro{grid-template-columns:1fr;gap:64px}
     .portrait{width:min(100%,400px);justify-self:center}
-    h1{font-size:clamp(34px,11vw,60px);margin-bottom:24px}
-    .actions{margin-top:32px}
-    .paths,.team{grid-template-columns:1fr;gap:36px}
-    .paths{padding-block:56px 64px}
+    h1{font-size:clamp(36px,11.5vw,64px);margin-bottom:32px}
+    h1:lang(ky){font-size:min(9.5vw,64px)}
+    .actions{margin-top:40px}
+    .paths,.team{grid-template-columns:1fr;gap:48px}
     .paths a:first-child{border:0;padding-top:0}
-    #team{padding-block:64px}
-    .team{gap:48px}
+    .team{gap:64px}
     .team img{float:left;width:76px;height:76px;margin:0 20px 16px 0}
     .team p{clear:both}
   }
   @media(max-width:560px){
     .actions{flex-direction:column;align-items:stretch;text-align:center}
+    .actions .btn{padding-inline:12px}
     .paths h2{font-size:25px}
-    #team h2{margin-bottom:40px}
   }
   @media(prefers-reduced-motion:no-preference){
     .portrait{animation:portrait-in .55s cubic-bezier(.22,1,.36,1)}
@@ -128,10 +130,10 @@
     <div class="wrap intro">
       <div>
         <h1>Налоги и учёт <span>для бизнеса</span></h1>
-        <p>На вебинарах и курсах разбираем, как вести учёт и сдавать отчётность.</p>
+        <p>Обсудите свой вопрос с экспертом или изучайте налоги и отчётность на курсах.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="catalog.html">Смотреть каталог</a>
-          <a href="meet.html">Записаться на консультацию</a>
+          <a class="btn btn-primary" href="meet.html?kind=consult#book">Записаться на консультацию</a>
+          <a href="catalog.html">Вебинары и курсы</a>
         </div>
       </div>
       <figure class="portrait">
@@ -147,7 +149,7 @@
     <a href="catalog.html?type=course">
       <h2>Курсы</h2><p>Пройти несколько уроков по одной программе.</p>
     </a>
-    <a href="meet.html">
+    <a href="meet.html?kind=consult#book">
       <h2>Консультация</h2><p>Обсудить с экспертом вопрос по вашему бизнесу.</p>
     </a>
   </div>
