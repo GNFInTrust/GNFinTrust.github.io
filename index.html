@@ -31,19 +31,24 @@
 <link rel="stylesheet" href="theme.css">
 <style>
   main .wrap{max-width:1200px}
-  .intro{display:grid;grid-template-columns:1.55fr 1fr;gap:5%;align-items:center;padding-block:clamp(70px,7.4vw,112px)}
+  .intro{
+    display:grid;grid-template-columns:1.55fr minmax(320px,1fr);
+    align-items:center;align-content:center;gap:clamp(28px,4vw,44px) 5%;
+    min-height:clamp(360px,55svh,560px);
+    padding-block:clamp(56px,4vw + 3svh,100px) clamp(80px,5vw + 4svh,128px)
+  }
   h1{font-size:min(6.65vw,91px);line-height:1.02;letter-spacing:-.06em;text-wrap:initial}
   h1 span{display:block}
   h1:lang(ky){font-size:min(5.75vw,78px);text-wrap:balance}
   h1:lang(ky) span{display:inline}
   .intro p{max-width:39ch;font-size:clamp(17px,1.45vw,20px);line-height:1.48;color:var(--slate);text-wrap:pretty}
-  .actions{margin-top:30px}
-  .actions a{gap:32px}
-  .actions a::after{content:"";width:18px;height:16px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='white' stroke-width='1.6' viewBox='0 0 20 16'%3E%3Cpath d='M0 8h18M11 1l7 7-7 7'/%3E%3C/svg%3E")}
+  .actions{margin-top:clamp(26px,2.8vw,40px)}
+  .actions a{gap:clamp(14px,2vw,32px);padding-inline:clamp(14px,1.75vw,24px);font-size:clamp(14px,4.1vw,16px)}
+  .actions a::after{content:"";flex:none;width:18px;height:16px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='white' stroke-width='1.6' viewBox='0 0 20 16'%3E%3Cpath d='M0 8h18M11 1l7 7-7 7'/%3E%3C/svg%3E")}
   #team{padding-bottom:var(--section)}
-  #team h2{font:560 24px/1.35 var(--body);letter-spacing:-.04em;margin-bottom:26px}
-  .team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,30px)}
-  .photo{overflow:hidden;aspect-ratio:1.08;background:var(--paper);margin-bottom:24px}
+  #team h2{font:560 clamp(26px,2.3vw,34px)/1.25 var(--body);letter-spacing:-.04em;border-top:1px solid var(--line);padding-top:clamp(32px,4vw,56px);margin-bottom:clamp(28px,3vw,44px)}
+  .team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.5vw,36px)}
+  .photo{overflow:hidden;aspect-ratio:1.08;background:var(--paper);margin-bottom:clamp(18px,2vw,28px)}
   .photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;filter:saturate(.76)}
   .team h3{font-size:clamp(19px,1.65vw,23px);margin-bottom:8px}
   .team p{max-width:36ch;color:var(--slate);font-size:16px;margin-top:16px;line-height:1.55}
@@ -55,31 +60,27 @@
   .questions .link-more{display:inline-flex;margin-top:24px;min-height:44px;align-items:center}
   .questions details{border-block-start:1px solid var(--line-strong)}
   .questions details:last-child{border-block-end:1px solid var(--line-strong)}
-  .questions summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0;cursor:pointer;font-size:clamp(18px,1.6vw,22px);font-weight:500;line-height:1.35;list-style:none}
+  .questions summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(22px,2.3vw,32px) 0;cursor:pointer;font-size:clamp(18px,1.6vw,22px);font-weight:500;line-height:1.35;list-style:none}
   .questions summary::-webkit-details-marker{display:none}
   .questions summary::after{content:"+";font:400 28px/1 var(--body);color:var(--red-dark)}
   .questions details[open] summary::after{transform:rotate(45deg)}
   .questions p{max-width:56ch;padding:0 28px 28px 0;color:var(--slate)}
   @media(max-width:900px){
-    .intro,.questions .wrap{grid-template-columns:1fr;gap:28px}
-    .intro{padding-block:56px 64px}
-    h1{font-size:min(12vw,82px)}
-    h1:lang(ky){font-size:min(10.6vw,72px)}
+    .intro,.questions .wrap{grid-template-columns:1fr}
+    h1{font-size:min(12vw,66px)}
+    h1:lang(ky){font-size:min(10.6vw,58px)}
     .intro p{max-width:42ch}
     .team h3{font-size:18px}
     .team p{font-size:15px}
   }
   @media(max-width:660px){
-    .team{grid-template-columns:1fr;gap:44px}
-    .tcard{display:grid;grid-template-columns:min(33vw,155px) 1fr;gap:0 20px;align-items:center}
+    .team{grid-template-columns:1fr;gap:clamp(40px,9vw,56px)}
+    .tcard{display:grid;grid-template-columns:min(33vw,155px) 1fr;gap:0 clamp(16px,5vw,28px);align-items:center}
     .tinfo{display:contents}
     .photo{grid-row:span 2;aspect-ratio:1;margin:0}
     .team h3{align-self:end;overflow-wrap:anywhere}
     .trole{align-self:start;line-height:1.4}
     .team p{grid-column:1/-1}
-    .actions a{padding-inline:14px;gap:14px;font-size:clamp(14px,4.1vw,16px)}
-    .actions a::after{flex:none}
-    #team h2{font-size:26px;letter-spacing:-.04em;border-top:1px solid var(--line);padding-top:36px;margin-bottom:28px}
   }
   @media(prefers-reduced-motion:no-preference){
     .photo img{transition:filter .85s ease,transform 1.2s var(--spring)}
