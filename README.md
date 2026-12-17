@@ -91,3 +91,13 @@ npx firebase-tools emulators:exec --project demo-gnfintrust --only firestore "no
 3. Обновите SHA-256 в `GNTools.exe.sha256` и в `gntools.html` (`certutil -hashfile GNTools.exe SHA256`).
 
 Большие файлы (`.exe`, `.zip`) в репозиторий не коммитьте — только в релиз.
+
+### Шрифт сайта
+
+Из корня проекта запустите `./font` в Bash. Можно сразу выбрать вариант:
+`./font a` — Source Serif 4 и Inter, `./font b` — Inter, `./font c` — Manrope
+(для недостающих кыргызских букв используется Inter). Сравнение: [A / B / C](docs/typography.png).
+
+Для локального просмотра запустите `python3 -m http.server 8394 --bind 127.0.0.1`,
+откройте `http://127.0.0.1:8394` и обновляйте страницу после выбора в другом терминале.
+Команда меняет только `fonts/active.css`. Для публикации добавьте этот файл в коммит.

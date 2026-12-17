@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Change the site's typography locally. No installs, network or Git writes.
+set -eu
+cd "$(dirname "$0")"
+file=fonts/active.css
+choice=${1:-}
+if [[ -z "$choice" ]]; then
+  head -1 "$file"
+  printf 'A  Source Serif 4 + Inter\nB  Inter\nC  Manrope + Inter fallback\n'
+  read -rp 'Choose A, B or C (Enter to cancel): ' choice
+  [[ -n "$choice" ]] || exit 0
+fi
+body='"Inter",system-ui,sans-serif'
+case "${choice,,}" in
+  a|serif) name="Source Serif 4 + Inter"; display='"Source Serif 4",Georgia,serif'; weight=540 ;;
+  b|inter) name=Inter; display='var(--body)'; weight=610 ;;
+  c|manrope) name=Manrope; body='"Manrope",'"$body"; display='var(--body)'; weight=700 ;;
+  *) echo "Usage: ./font [a|b|c|serif|inter|manrope]" >&2; exit 2 ;;
+esac
+cat > "$file" <<CSS
+/* Current font: $name */
+:root{
+  --body:$body;
+  --display:$display;
+  --display-weight:$weight;
+}
+CSS
+echo "$name selected. Refresh the local site. To publish, commit $file."
