@@ -1,8 +1,8 @@
 :root{
   --title:clamp(36px,4.8vw,66px);
   --section-title:clamp(34px,4.2vw,58px);
-  --section:clamp(72px,9vw,128px);
-  --group:clamp(40px,5vw,64px);
+  --section:clamp(72px,48px + 6vw,144px);
+  --group:clamp(40px,28px + 3vw,72px);
   --ink:#1c1b19;
   --ink-deep:#000000;
   --slate:#565654;
