@@ -6,8 +6,8 @@ file=fonts/active.css
 choice=${1:-}
 if [[ -z "$choice" ]]; then
   head -1 "$file"
-  printf 'A  Source Serif 4 + Inter\nB  Inter\nC  Manrope + Inter fallback\n'
-  read -rp 'Choose A, B or C (Enter to cancel): ' choice
+  printf 'A  Source Serif 4 + Inter\nB  Inter\nC  Manrope + Inter fallback\nD  Unbounded + Inter (за минуту)\n'
+  read -rp 'Choose A, B, C or D (Enter to cancel): ' choice
   [[ -n "$choice" ]] || exit 0
 fi
 body='"Inter",system-ui,sans-serif'
@@ -15,7 +15,8 @@ case "${choice,,}" in
   a|serif) name="Source Serif 4 + Inter"; display='"Source Serif 4",Georgia,serif'; weight=540 ;;
   b|inter) name=Inter; display='var(--body)'; weight=570 ;;
   c|manrope) name=Manrope; body='"Manrope",'"$body"; display='var(--body)'; weight=700 ;;
-  *) echo "Usage: ./font [a|b|c|serif|inter|manrope]" >&2; exit 2 ;;
+  d|unbounded) name="Unbounded + Inter"; display='"Unbounded",var(--body)'; weight=700 ;;
+  *) echo "Usage: ./font [a|b|c|d|serif|inter|manrope|unbounded]" >&2; exit 2 ;;
 esac
 cat > "$file" <<CSS
 /* Current font: $name */
@@ -25,4 +26,8 @@ cat > "$file" <<CSS
   --display-weight:$weight;
 }
 CSS
+# Unbounded lacks Kyrgyz letters. Keep the whole heading in one typeface.
+if [[ "$name" == "Unbounded + Inter" ]]; then
+  echo ':root:lang(ky){--display:var(--body);--display-weight:570}' >> "$file"
+fi
 echo "$name selected. Refresh the local site. To publish, commit $file."

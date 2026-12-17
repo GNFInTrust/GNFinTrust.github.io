@@ -38,19 +38,19 @@
     min-height:clamp(360px,55svh,560px);
     padding-block:clamp(56px,4vw + 3svh,100px) clamp(100px,11vw,172px)
   }
-  h1{color:white;font-size:min(6.6vw,5.625rem);line-height:1.05;letter-spacing:-.043em;text-wrap:initial}
+  h1{color:white;font-size:min(6.6vw,5.625rem);line-height:1.05;letter-spacing:-.038em;text-wrap:initial}
   h1 span{display:block}
   h1:lang(ky){font-size:min(5.75vw,4.875rem);text-wrap:balance}
   h1:lang(ky) span{display:inline}
-  .intro p{max-width:39ch;font-size:var(--lead);line-height:1.52;color:#fff4eb;text-wrap:pretty}
+  .intro p{max-width:39ch;font-size:var(--lead);line-height:1.52;color:#fffcfa;text-wrap:pretty}
   .actions{margin-top:clamp(26px,2.8vw,40px)}
   .actions a{gap:clamp(14px,2vw,32px);padding-inline:clamp(14px,1.75vw,24px);font-size:clamp(.875rem,4.1vw,1rem)}
-  .actions .btn-primary{background:#fff4e1;color:var(--wine)}
+  .actions .btn-primary{background:var(--paper);color:var(--wine)}
   .actions .btn-primary:hover{background:white}
   .actions a:focus-visible{outline-color:white;outline-offset:5px}
-  .actions a::after{content:"";flex:none;width:18px;height:16px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23711930' stroke-width='1.6' viewBox='0 0 20 16'%3E%3Cpath d='M0 8h18M11 1l7 7-7 7'/%3E%3C/svg%3E")}
+  .actions a::after{content:"";flex:none;width:18px;height:16px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23a1263d' stroke-width='1.6' viewBox='0 0 20 16'%3E%3Cpath d='M0 8h18M11 1l7 7-7 7'/%3E%3C/svg%3E")}
   #team{padding-bottom:var(--section)}
-  #team h2{font-size:var(--section-title);line-height:1.12;letter-spacing:-.045em;padding-top:clamp(44px,5.5vw,88px);margin-bottom:clamp(28px,3vw,44px)}
+  #team h2{font-size:var(--section-title);line-height:1.12;letter-spacing:-.035em;padding-top:clamp(44px,5.5vw,88px);margin-bottom:clamp(28px,3vw,44px)}
   .team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.5vw,36px)}
   .photo{overflow:hidden;aspect-ratio:1.08;background:var(--paper);margin-bottom:clamp(18px,2vw,28px)}
   .photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;filter:saturate(.76)}
@@ -58,7 +58,7 @@
   .team p{max-width:36ch;color:var(--slate);font-size:var(--copy);margin-top:14px;line-height:1.55}
   .trole{font-size:var(--label);font-weight:530;color:var(--red-dark)}
   .questions{padding-block:var(--section);background:var(--paper)}
-  .questions h2{font-family:var(--display);font-weight:var(--display-weight);font-size:var(--section-title);letter-spacing:-.045em}
+  .questions h2{font-family:var(--display);font-weight:var(--display-weight);font-size:var(--section-title);letter-spacing:-.035em}
   .site-footer{background:white}
   .questions .wrap{display:grid;grid-template-columns:1fr 1.55fr;gap:var(--group)}
   .questions .link-more{display:inline-flex;margin-top:24px;min-height:44px;align-items:center}
@@ -72,7 +72,7 @@
   @media(max-width:900px){
     .intro,.questions .wrap{grid-template-columns:1fr}
     h1{font-size:min(12vw,4.125rem)}
-    h1:lang(ky){font-size:min(10.6vw,3.625rem)}
+    h1:lang(ky){font-size:min(10.35vw,3.625rem)}
     .intro p{max-width:42ch}
     .team h3{font-size:1.1875rem}
   }
@@ -89,10 +89,7 @@
   @media(prefers-reduced-motion:no-preference){
     .photo img{transition:filter .85s ease,transform 1.2s var(--spring)}
     @media(hover:hover){.tcard:hover img{filter:none;transform:scale(1.025)}}
-    .actions .btn-primary{background:#fff4e1;color:var(--wine)}
-  .actions .btn-primary:hover{background:white}
-  .actions a:focus-visible{outline-color:white;outline-offset:5px}
-  .actions a::after,.questions summary::after{transition:transform .5s var(--spring)}
+    .actions a::after,.questions summary::after{transition:transform .5s var(--spring)}
     .actions a:is(:hover,:focus-visible)::after{transform:translateX(4px)}
     .questions summary{transition:color .35s ease}
     .questions summary:is(:hover,:focus-visible){color:var(--red-dark)}

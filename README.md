@@ -96,7 +96,9 @@ npx firebase-tools emulators:exec --project demo-gnfintrust --only firestore "no
 
 Из корня проекта запустите `./font` в Bash. Можно сразу выбрать вариант:
 `./font a` — Source Serif 4 и Inter, `./font b` — Inter (по умолчанию), `./font c` — Manrope
-(для недостающих кыргызских букв используется Inter). Сравнение: [A / B / C](docs/typography.png).
+(для недостающих кыргызских букв используется Inter). `./font d` — заголовки Unbounded 700, как на сайте «за минуту», и текст Inter.
+В кыргызской версии варианта D заголовки целиком набраны Inter, поскольку в Unbounded нет букв Ң, Ө, Ү.
+Сравнение: [A / B / C / D](docs/typography.png).
 
 Для локального просмотра запустите `python3 -m http.server 8394 --bind 127.0.0.1`,
 откройте `http://127.0.0.1:8394` и обновляйте страницу после выбора в другом терминале.

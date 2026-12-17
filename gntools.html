@@ -34,25 +34,26 @@
   main{flex:1;width:100%}
   .wrap.gt{max-width:1200px}
 
-  .gt-hero{padding:var(--section) 0}
-  .gt-hero .wrap{max-width:1200px;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:56px}
+  .gt-hero{padding-block:clamp(48px,7vw,100px)}
+  .gt-hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:6%}
   .gt-hero .copy{min-width:0}
-  .gt-hero h1{font-size:var(--title);color:var(--wine)}
-  .gt-hero .badge{margin-left:8px}
-  .cta-meta a{display:inline-block;padding:8px 0;margin-left:12px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+  .platform{display:flex;align-items:center;gap:12px;color:var(--slate);font-size:var(--label);margin-bottom:16px}
   .badge{display:inline-block;font-size:12px;font-weight:600;line-height:1;padding:5px 8px;border-radius:var(--radius-xs);background:var(--paper);color:var(--slate)}
   .badge.green{background:var(--green-soft);color:var(--green)}
-  .lede{color:var(--slate);font-size:var(--lead);line-height:1.6;margin:0 0 36px}
-  .cta{display:flex;align-items:center;gap:20px 28px;flex-wrap:wrap}
+  .lede{color:var(--slate);font-size:var(--lead);line-height:1.6;margin:0 0 30px}
+  .cta{display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap}
   .btn-dl{padding:14px 26px;font-size:17px;min-height:52px}
   .btn-dl svg{width:19px;height:19px}
-  .cta-meta{display:block;margin-top:22px;font-size:var(--caption);color:var(--slate)}
+  .cta .license{color:var(--slate);font-size:var(--label);text-decoration:underline;text-underline-offset:4px;padding-block:10px}
+  .cta .license:hover{color:var(--red)}
 
-  .export{min-width:0;border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;background:white}
-  .export figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 24px;font-size:1rem;font-weight:550;background:var(--wine);color:white}
-  .export figcaption small{margin-left:auto;color:#fff4eb;font-weight:450;font-size:var(--caption)}
+  .export{min-width:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:white;box-shadow:0 12px 32px #23201b0d}
+  .export figcaption{display:flex;align-items:center;gap:10px;padding:20px 24px;font-size:1rem;font-weight:600}
+  .export figcaption svg{flex:none;color:var(--green)}
+  .export figcaption small{margin-left:auto;color:var(--slate);font-weight:450;font-size:var(--caption)}
   .export table{border-collapse:collapse;width:100%;font-size:15px;text-align:left}
-  .export :is(th,td){padding:16px 24px;border-top:1px solid var(--line)}
+  .export :is(th,td){padding:14px 24px;border-top:1px solid var(--line)}
+  .export :is(th,td)+:is(th,td){border-left:1px solid var(--line)}
   .export th{font-size:var(--caption);color:var(--slate);font-weight:500;background:#f9f9f8}
   .export tr{transition:background .22s}
   .export tbody tr:hover{background:var(--paper)}
@@ -65,37 +66,31 @@
     .export tr:nth-child(4){animation-delay:.24s}
     @keyframes row-in{from{opacity:0;transform:translateY(8px)}}
   }
-  @media(max-width:960px){.gt-hero .wrap{grid-template-columns:1fr}.copy,.export{max-width:680px;width:100%}}
+  @media(max-width:960px){.gt-hero .wrap{grid-template-columns:1fr;gap:40px;max-width:728px}}
   .localnav{position:sticky;top:var(--header-h);z-index:30;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-block:1px solid var(--line)}
   .ln{display:flex;align-items:center;gap:20px;height:52px}
-  .ln strong{font-family:var(--head);font-size:19px;font-weight:700;letter-spacing:-.02em;flex:none}
-  .ln-links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-  .ln-links::-webkit-scrollbar{display:none}
-  .ln-links a{flex:none;font-size:14px;font-weight:500;color:var(--slate);padding:6px 12px;border-radius:var(--radius-xs);transition:color .2s ease,background-color .2s ease}
-  .ln-links a:hover{color:var(--ink);background:rgba(0,0,0,.05)}
-  .ln-links a.on{color:var(--ink);font-weight:600}
-  .ln .btn{flex:none}
+  .ln-links{display:flex;align-items:center;gap:clamp(16px,3vw,44px)}
+  .ln-links a{flex:none;font-size:14px;font-weight:500;color:var(--slate);padding:14px 0;transition:color .2s ease}
+  .ln-links a:hover,.ln-links a.on{color:var(--red-dark);box-shadow:inset 0 -2px currentColor}
   section[id]{scroll-margin-top:calc(var(--header-h) + 72px)}
 
   /* Sections */
-  .sec{padding:var(--section) 0}
+  .sec{padding-block:clamp(64px,7vw,104px)}
   .sec.soft{background:var(--paper)}
   .sec-head{max-width:680px;margin-bottom:var(--group)}
-  .sec h2{font-size:var(--section-title);letter-spacing:-.05em;margin-bottom:24px;text-wrap:balance}
-  .sec .sub{text-wrap:balance}
-  .sec .sub{color:var(--slate);font-size:var(--lead);line-height:1.4}
+  .sec h2{font-size:var(--section-title);letter-spacing:-.035em;margin-bottom:24px;text-wrap:balance}
+  .sec .sub{text-wrap:pretty;color:var(--slate);font-size:var(--lead);line-height:1.4}
 
   /* Four tools */
-  #features{background:white}
-  .feats{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--group)}
-  .feat{border-top:1px solid var(--line-strong);padding-top:28px}
-  .feat .ico{width:24px;height:24px;color:var(--red-dark);display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+  .feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px var(--group)}
+  .feat{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;align-content:start;border-top:1px solid var(--line-strong);padding-top:26px}
+  .feat .ico{width:24px;height:24px;color:var(--red-dark);display:flex;align-items:center;justify-content:center;margin-top:2px}
   .feat .ico svg{width:24px;height:24px}
-  .feat h3{font-size:var(--subhead);margin-bottom:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .feat p{font-size:var(--copy);color:var(--slate)}
+  .feat h3{font-size:var(--subhead);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .feat p{grid-column:2;color:var(--slate)}
 
-  /* How to start: three columns of short numbered steps */
-  #install{padding-top:0}
+  /* Installation and task instructions */
+  #dl2{margin-top:18px}
   .how{display:grid;gap:32px}
   .how .card{display:grid;grid-template-columns:1fr 2fr;gap:24px 48px;padding:36px 0 0;border-top:1px solid var(--line-strong);border-radius:0;background:none}
   .how .note{grid-column:2;margin:0;padding:0;font-size:14px;color:var(--slate)}
@@ -103,10 +98,9 @@
   .sec.soft .card{background:#fff}
   .card h3{font-size:var(--subhead);margin-bottom:18px}
   .steps{list-style:none;display:grid;gap:24px;counter-reset:s}
-  .steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.5}
-  .steps li::before{content:counter(s);flex:none;width:24px;height:24px;margin-top:1px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
-  .note{background:#fff;border-radius:var(--radius-sm);padding:14px 16px;font-size:var(--label);color:var(--slate);margin-top:20px}
-  .sec.soft .note{background:var(--paper)}
+  .steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;font-size:var(--copy);line-height:1.5}
+  .steps li::before{content:counter(s);flex:none;width:24px;height:24px;margin-top:1px;border-radius:50%;background:var(--paper);color:var(--ink);font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center}
+  .note{background:var(--paper);border-radius:var(--radius-sm);padding:14px 16px;font-size:var(--label);color:var(--slate);margin-top:20px}
   .verify{margin-top:var(--group);background:var(--paper);padding:24px;border-radius:var(--radius-sm)}
   .verify summary{cursor:pointer;font-size:16px;font-weight:500}
   .verify p{margin-top:16px;color:var(--slate);font-size:15px}
@@ -114,20 +108,15 @@
   code.hash{font-family:var(--code);font-size:12px;word-break:break-all;background:#fff;padding:2px 6px;border-radius:4px;color:var(--slate)}
 
   /* Prices */
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+  .split{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
   .prices{width:100%;border-collapse:collapse;font-size:16px}
   .prices td{padding:13px 0;border-bottom:1px solid var(--line)}
   .prices tr:last-child td{border-bottom:0}
   .prices td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:16px}
   .prices td.free{color:var(--green)}
-  .access{display:grid;gap:18px}
-  .access div{display:flex;gap:14px;align-items:flex-start;font-size:16px;color:var(--slate)}
-  .access strong{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
-  .access .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:var(--caption);font-weight:600;display:flex;align-items:center;justify-content:center}
-  .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:4px 0 18px}
-  .chip{border-radius:var(--radius-sm);padding:18px 16px;background:var(--paper);text-align:left}
-  .chip .t{font-size:16px;font-weight:600;display:block}
-  .chip .p{font-size:15px;color:var(--slate)}
+  .chips{margin-bottom:22px}
+  .chip{display:flex;justify-content:space-between;gap:16px;padding:13px 0;font-size:1rem;border-bottom:1px solid var(--line)}
+  .chip .p{font-weight:600}
   .nopay{border-radius:var(--radius-sm);background:var(--paper);padding:16px 18px;font-size:15px;color:var(--slate)}
   .nopay strong{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 
@@ -146,30 +135,26 @@
     .how .card{grid-template-columns:1fr}
     .how .note{grid-column:auto}
     .how h3{margin-bottom:0}
-    .chips{grid-template-columns:repeat(3,1fr)}
+    .split{grid-template-columns:1fr}
   }
   @media (max-width:760px){
-    .ln strong{display:none}
-    .ln{gap:8px}
-    .ln .btn{display:none}
     .ln-links{margin:0;width:100%;justify-content:space-between;flex-wrap:wrap;gap:0}
     .ln{height:auto;min-height:52px}
     section[id]{scroll-margin-top:calc(var(--header-h) + 100px)}
     .ln-links a{padding:12px 1px;font-size:clamp(12px,3.5vw,14px)}
     #faq .wrap,.feats,.split{grid-template-columns:1fr}
-    .sec{padding:80px 0}
+    .feat p{grid-column:1/-1}
+    .feats{gap:28px}
   }
   @media (max-width:560px){
     .card{padding:24px 20px}
-    .chips{grid-template-columns:1fr 1fr}
-    .cta{flex-direction:column;gap:22px}
-    .btn-dl{width:100%;max-width:340px;padding-inline:12px;font-size:1rem}
-    .gt-hero .wrap{gap:44px}
+    .cta{flex-direction:column;gap:6px}
+    .btn-dl{width:100%;padding-inline:12px;font-size:1rem}
+    .gt-hero .wrap{gap:28px}
     .export figcaption{padding:14px 10px;font-size:var(--caption);gap:6px}
     .export table,.export td:last-child,.export figcaption small{font-size:clamp(13px,3.6vw,14px)}
     .export :is(th,td){padding:14px 10px}
-    .cta-meta{text-align:center}
-    .cta-meta a{margin:0 6px}
+    .export figcaption svg{width:17px}
   }
 </style>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js">
@@ -201,18 +186,16 @@
   <section class="gt-hero">
     <div class="wrap gt">
       <div class="copy">
+        <p class="platform">Программа для Windows <span class="badge">Бета</span></p>
         <h1 class="page-title">GN Tools</h1>
         <p class="lede">Соберите контакты из WhatsApp, Instagram и Telegram в одну таблицу Excel. Подготовьте документы на отгрузку без повторного ввода данных.</p>
-        <div>
-          <div class="cta">
-            <a class="btn btn-primary btn-dl" id="dl" href="https://github.com/GNFinTrust/GNFinTrust.github.io/releases/download/gntools/GNTools.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Скачать GNTools.exe</a>
-            <a class="link-more" href="#install">Как установить</a>
-          </div>
-          <span class="cta-meta">Программа для Windows <span class="badge">Бета</span> <a href="GNTools-client/LICENSE" download="GN-Tools-MIT.txt">Скачать лицензию MIT</a></span>
+        <div class="cta">
+          <a class="btn btn-primary btn-dl" id="dl" href="https://github.com/GNFinTrust/GNFinTrust.github.io/releases/download/gntools/GNTools.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Скачать GNTools.exe</a>
+          <a class="license" href="GNTools-client/LICENSE" download="GN-Tools-MIT.txt">Скачать лицензию MIT</a>
         </div>
       </div>
       <figure class="export">
-        <figcaption>Контакты.xlsx <small>Пример выгрузки</small></figcaption>
+        <figcaption><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M10 9v12"/></svg>Контакты.xlsx <small>Пример выгрузки</small></figcaption>
         <table>
           <thead><tr><th scope="col">Имя</th><th scope="col">Источник</th><th scope="col">Статус</th></tr></thead>
           <tbody>
@@ -228,14 +211,12 @@
 
   <nav class="localnav" aria-label="Разделы GN Tools">
     <div class="wrap gt ln">
-      <strong>GN Tools</strong>
       <div class="ln-links" id="lnLinks">
         <a href="#features">Возможности</a>
         <a href="#install">Установка</a>
         <a href="#prices">Цены</a>
         <a href="#faq">Вопросы</a>
       </div>
-      <a class="btn btn-primary btn-sm" id="dl2" href="https://github.com/GNFinTrust/GNFinTrust.github.io/releases/download/gntools/GNTools.exe">Скачать</a>
     </div>
   </nav>
 
@@ -243,7 +224,6 @@
     <div class="wrap gt">
       <div class="sec-head">
         <h2>Четыре инструмента в одном окне</h2>
-        <p class="sub">Программа запускается в своём окне Windows, не в браузере.</p>
       </div>
       <div class="feats">
         <article class="feat"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><h3>Переписки → Excel</h3><p>Читает диалоги WhatsApp, Instagram и Telegram и заполняет таблицу: имя, телефон, компания, интерес, статус.</p></article>
@@ -262,7 +242,9 @@
       </div>
       <div class="how">
         <div class="card">
-          <h3>Установка</h3>
+          <div><h3>Установка</h3>
+            <a class="btn btn-primary btn-sm" id="dl2" href="https://github.com/GNFinTrust/GNFinTrust.github.io/releases/download/gntools/GNTools.exe">Скачать GNTools.exe</a>
+          </div>
           <ol class="steps">
             <li><span>Скачайте GNTools.exe и запустите мастер.</span></li>
             <li><span>Программа уже стоит? Выберите «Обновить» — вход, WhatsApp-сессия, Node.js и Excel останутся. Если нет — мастер сам всё установит.</span></li>
@@ -317,25 +299,18 @@
           </table>
         </div>
         <div class="card">
-          <h3>Как устроен доступ</h3>
-          <div class="access">
-            <div><span class="n">1</span><span><strong>Сначала — бесплатно</strong>Скачали, вошли — пробные токены уже на счёте. Начисляются один раз, при первом входе.</span></div>
-            <div><span class="n">2</span><span><strong>Потом — пакеты токенов</strong>Оплату на сайте мы ещё подключаем. Когда она заработает, пакеты можно будет купить здесь.</span></div>
+          <h3>Пакеты токенов</h3>
+          <div class="chips" id="opts">
+            <div class="chip"><span class="t">10 токенов</span><span class="p">100 сом</span></div>
+            <div class="chip"><span class="t">20 токенов</span><span class="p">200 сом</span></div>
+            <div class="chip"><span class="t">50 токенов</span><span class="p">500 сом</span></div>
+            <div class="chip"><span class="t">100 токенов</span><span class="p">1000 сом</span></div>
+            <div class="chip"><span class="t">200 токенов</span><span class="p">2000 сом</span></div>
           </div>
-        </div>
-      </div>
-      <div class="card" style="margin-top:20px">
-        <h3>Пакеты токенов</h3>
-        <div class="chips" id="opts">
-          <div class="chip"><span class="t">10 токенов</span><span class="p">100 сом</span></div>
-          <div class="chip"><span class="t">20 токенов</span><span class="p">200 сом</span></div>
-          <div class="chip"><span class="t">50 токенов</span><span class="p">500 сом</span></div>
-          <div class="chip"><span class="t">100 токенов</span><span class="p">1000 сом</span></div>
-          <div class="chip"><span class="t">200 токенов</span><span class="p">2000 сом</span></div>
-        </div>
-        <div class="nopay">
-          <strong>Способов оплаты пока нет</strong>
-          Мы ещё не подключили оплату на сайте — сейчас пользуйтесь бесплатными пробными токенами. Как только оплата заработает, пакеты станут доступны здесь.
+          <div class="nopay">
+            <strong>Способов оплаты пока нет</strong>
+            Пока доступны только бесплатные пробные токены.
+          </div>
         </div>
       </div>
     </div>
