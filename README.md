@@ -95,9 +95,13 @@ npx firebase-tools emulators:exec --project demo-gnfintrust --only firestore "no
 ### Шрифт сайта
 
 Из корня проекта запустите `./font` в Bash. Можно сразу выбрать вариант:
-`./font a` — Source Serif 4 и Inter, `./font b` — Inter, `./font c` — Manrope
+`./font a` — Source Serif 4 и Inter, `./font b` — Inter (по умолчанию), `./font c` — Manrope
 (для недостающих кыргызских букв используется Inter). Сравнение: [A / B / C](docs/typography.png).
 
 Для локального просмотра запустите `python3 -m http.server 8394 --bind 127.0.0.1`,
 откройте `http://127.0.0.1:8394` и обновляйте страницу после выбора в другом терминале.
 Команда меняет только `fonts/active.css`. Для публикации добавьте этот файл в коммит.
+
+### GN Tools
+
+Исходный код GN Tools: [лицензия MIT](GNTools-client/LICENSE). На странице GN Tools её можно скачать рядом с кнопкой установки.

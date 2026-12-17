@@ -1,5 +1,6 @@
 {
   "name": "gn-tools",
+  "license": "MIT",
   "version": "4.3.0",
   "description": "GN Tools: WhatsApp/Instagram/Telegram → Excel + Documents",
   "main": "index.js",

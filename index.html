@@ -32,25 +32,28 @@
 <style>
   main .wrap{max-width:1200px}
   .hero{background:var(--paper);overflow:hidden}
-  .intro{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(56px,7vw,104px);align-items:center;padding-block:var(--section)}
-  h1{margin:0 0 32px;font-size:clamp(42px,5.7vw,82px);line-height:1.04;letter-spacing:-.04em;text-wrap:initial}
-  h1:lang(ky){font-size:min(5.4vw,68px);text-wrap:balance}
+  .intro{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(44px,5vw,80px);align-items:center;padding-block:var(--section)}
+  h1{margin:0 0 32px;font-size:clamp(46px,6.35vw,94px);line-height:1.01;letter-spacing:-.065em;text-wrap:initial}
+  h1:lang(ky){font-size:min(5.7vw,76px);text-wrap:balance}
   h1:lang(ky) span{display:inline}
   h1 span{display:block}
-  .intro p{max-width:460px;text-wrap:pretty;color:#555456;font-size:clamp(17px,1.5vw,20px)}
-  .actions{display:flex;align-items:center;flex-wrap:wrap;gap:24px 36px;margin-top:48px}
-  .actions a:last-child{font-size:16px;font-weight:600;color:var(--ink);padding-block:10px;display:inline-flex;align-items:center;justify-content:center;gap:12px}
+  .intro p{max-width:460px;text-wrap:pretty;color:#555456;font-size:clamp(16px,1.35vw,18px)}
+  .actions{display:flex;align-items:center;flex-wrap:wrap;gap:20px clamp(24px,3vw,48px);margin-top:clamp(36px,4vw,56px)}
+  .actions a:last-child{font-size:15px;font-weight:500;color:var(--ink);padding-block:10px;display:inline-flex;align-items:center;justify-content:center;gap:12px}
   .actions a:last-child::after{content:"→";color:var(--red);font-size:20px}
   .actions a:last-child:hover{color:var(--red-dark)}
-  .portrait img{display:block;width:100%;height:auto;border-radius:6px}
-  figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;margin-top:18px;font-weight:600}
-  figcaption small{font-size:14px;color:var(--slate);font-weight:400}
+  .photo{overflow:hidden;border-radius:8px;background:#eae8e5}
+  .photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+  .portrait .photo{aspect-ratio:1.08}
+  figcaption a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;color:var(--ink);font-size:16px;font-weight:550}
+  figcaption small{display:block;font-size:13px;color:var(--slate);font-weight:400;margin-top:3px}
+  figcaption [aria-hidden]{font-size:22px;color:var(--red)}
   .team{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(40px,5vw,72px)}
-  .team p{color:var(--slate);font-size:16px;margin-top:18px;line-height:1.65}
+  .team p{color:var(--slate);font-size:15px;margin-top:18px;line-height:1.65}
   #team,.questions{padding-block:var(--section)}
-  #team h2,.questions h2{font-family:var(--display);font-weight:var(--display-weight);font-size:clamp(34px,4vw,52px)}
+  #team h2,.questions h2{font-family:var(--display);font-weight:var(--display-weight);font-size:var(--section-title);letter-spacing:-.05em}
   #team h2{margin-bottom:var(--group)}
-  #team{background:var(--paper)}
+  .questions{background:var(--paper)}
   .site-footer{background:white}
   .questions .wrap{display:grid;grid-template-columns:1fr 1.55fr;gap:var(--group)}
   .questions .link-more{display:inline-flex;margin-top:24px;min-height:44px;align-items:center}
@@ -61,21 +64,21 @@
   .questions summary::after{content:"+";font:400 28px/1 var(--body);color:var(--red-dark)}
   .questions details[open] summary::after{transform:rotate(45deg)}
   .questions p{max-width:56ch;padding:0 28px 28px 0;color:var(--slate)}
-  .team img{display:block;width:100%;aspect-ratio:1.08;object-fit:cover;object-position:center top;border-radius:6px;margin-bottom:24px}
+  .team .photo{aspect-ratio:1.02;margin-bottom:28px}
   .team h3{font-size:21px;margin-bottom:8px}
   .trole{font-size:14px;color:var(--red-dark)}
   @media(max-width:800px){
     .intro{grid-template-columns:1fr;gap:64px}
     .portrait{width:min(100%,400px);justify-self:center}
-    h1{font-size:clamp(36px,11.5vw,64px);margin-bottom:32px}
-    h1:lang(ky){font-size:min(10vw,64px)}
+    h1{font-size:clamp(38px,12.45vw,72px);margin-bottom:32px}
+    h1:lang(ky){font-size:min(10.6vw,68px)}
     .actions{margin-top:40px}
     .questions .wrap,.team{grid-template-columns:1fr}
     .team{gap:56px}
-    .tcard{display:grid;grid-template-columns:clamp(76px,22vw,128px) 1fr;gap:0 20px;align-items:center}
-    .team img{grid-row:span 2;aspect-ratio:1;margin:0}
+    .tcard{display:grid;grid-template-columns:clamp(96px,29vw,156px) 1fr;gap:0 20px;align-items:center}
+    .team .photo{grid-row:span 2;aspect-ratio:1;margin:0}
     .tinfo{display:contents}
-    .team h3{align-self:end;font-size:19px}
+    .team h3{align-self:end;font-size:clamp(16px,4.6vw,20px);overflow-wrap:anywhere}
     .trole{align-self:start}
     .team p{grid-column:1/-1;margin-top:22px}
   }
@@ -84,7 +87,16 @@
     .actions .btn{padding-inline:12px}
   }
   @media(prefers-reduced-motion:no-preference){
-    .portrait img{animation:portrait-in .7s var(--spring)}
+    .portrait .photo{animation:portrait-in .85s var(--spring)}
+    .intro h1,.intro p,.intro .actions{animation:caption-in .65s var(--spring) backwards}
+    .intro p{animation-delay:.08s}
+    .intro .actions{animation-delay:.16s}
+    .photo img{transition:transform .85s var(--spring)}
+    .portrait:focus-within img,.portrait:hover img,.tcard:hover img{transform:scale(1.035)}
+    figcaption [aria-hidden]{transition:transform .4s var(--spring)}
+    figcaption a:is(:hover,:focus-visible) [aria-hidden]{transform:translateY(5px)}
+    .questions summary{transition:padding .4s var(--spring),color .3s ease}
+    .questions summary:is(:hover,:focus-visible){padding-inline:10px;color:var(--red-dark)}
     .portrait figcaption{animation:caption-in .5s .12s var(--spring) backwards}
     .questions summary::after,.actions a:last-child::after{transition:transform .32s var(--spring)}
     .actions a:last-child:is(:hover,:focus-visible)::after{transform:translateX(5px)}
@@ -150,11 +162,42 @@
         </div>
       </div>
       <figure class="portrait">
-        <img src="team-1.jpg" width="1080" height="1060" alt="" fetchpriority="high">
-        <figcaption>Кубатова Гулзат<small>Основатель, главный эксперт</small></figcaption>
+        <div class="photo"><img src="team-1.webp" width="1080" height="1060" alt="" fetchpriority="high"></div>
+        <figcaption><a href="#team"><span>Кубатова Гулзат<small>Основатель, главный эксперт</small></span><span aria-hidden="true">↓</span></a></figcaption>
       </figure>
     </div>
   </div>
+  <section id="team">
+    <div class="wrap">
+      <h2>Наша команда</h2>
+      <div class="team">
+        <article class="tcard">
+          <div class="photo"><img src="team-2.webp" alt="Чолпонбек кызы Назима" loading="lazy" decoding="async" onerror="this.parentElement.remove()"></div>
+          <div class="tinfo">
+            <h3>Чолпонбек кызы Назима</h3>
+            <span class="trole">Эксперт</span>
+            <p>На вебинарах и встречах отвечает на вопросы предпринимателей.</p>
+          </div>
+        </article>
+        <article class="tcard">
+          <div class="photo"><img src="team-1.webp" alt="Кубатова Гулзат" loading="lazy" decoding="async" onerror="this.parentElement.remove()"></div>
+          <div class="tinfo">
+            <h3>Кубатова Гулзат</h3>
+            <span class="trole">Основатель, главный эксперт</span>
+            <p>На примерах из практики объясняет, как вести учёт и рассчитывать налоги.</p>
+          </div>
+        </article>
+        <article class="tcard">
+          <div class="photo"><img src="team-3.webp" alt="Болчурова Алия" loading="lazy" decoding="async" onerror="this.parentElement.remove()"></div>
+          <div class="tinfo">
+            <h3>Болчурова Алия</h3>
+            <span class="trole">Эксперт</span>
+            <p>Разбирает с вами материалы курсов и помогает применить их в своей работе.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
   <section class="questions" id="catalog-cta">
     <div class="wrap">
       <div>
@@ -174,37 +217,6 @@
           <summary>Где найти оплаченный курс?</summary>
           <p>После подтверждения оплаты мы пришлём данные для входа. Откройте <a href="members.html">личный кабинет</a> и войдите с этими данными.</p>
         </details>
-      </div>
-    </div>
-  </section>
-  <section id="team">
-    <div class="wrap">
-      <h2>Наша команда</h2>
-      <div class="team">
-        <article class="tcard">
-          <img src="team-2.jpg" alt="Чолпонбек кызы Назима" loading="lazy" decoding="async" onerror="this.remove()">
-          <div class="tinfo">
-            <h3>Чолпонбек кызы Назима</h3>
-            <span class="trole">Эксперт</span>
-            <p>На вебинарах и встречах отвечает на вопросы предпринимателей.</p>
-          </div>
-        </article>
-        <article class="tcard">
-          <img src="team-1.jpg" alt="Кубатова Гулзат" loading="lazy" decoding="async" onerror="this.remove()">
-          <div class="tinfo">
-            <h3>Кубатова Гулзат</h3>
-            <span class="trole">Основатель, главный эксперт</span>
-            <p>На примерах из практики объясняет, как вести учёт и рассчитывать налоги.</p>
-          </div>
-        </article>
-        <article class="tcard">
-          <img src="team-3.jpg" alt="Болчурова Алия" loading="lazy" decoding="async" onerror="this.remove()">
-          <div class="tinfo">
-            <h3>Болчурова Алия</h3>
-            <span class="trole">Эксперт</span>
-            <p>Разбирает с вами материалы курсов и помогает применить их в своей работе.</p>
-          </div>
-        </article>
       </div>
     </div>
   </section>

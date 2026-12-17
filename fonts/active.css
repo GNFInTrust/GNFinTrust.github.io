@@ -1,6 +1,6 @@
-/* Current font: Source Serif 4 + Inter */
+/* Current font: Inter */
 :root{
   --body:"Inter",system-ui,sans-serif;
-  --display:"Source Serif 4",Georgia,serif;
-  --display-weight:540;
+  --display:var(--body);
+  --display-weight:440;
 }
