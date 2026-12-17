@@ -90,9 +90,13 @@
   #offline:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-bottom:32px}
   .found:empty,.help-links[hidden]{display:none}
   .soon-actions{display:flex;align-items:center;flex-wrap:wrap;gap:24px 32px}
-  .soon{grid-column:1/-1;padding-top:clamp(32px,4vw,56px);border-top:1px solid var(--line-strong)}
+  .soon{grid-column:1/-1;align-content:center}
+  .results:has(.soon){padding-block:var(--mast)}
+  @media(min-width:920px){
+    .soon{padding-right:39%;min-height:clamp(250px,27vw,340px);background:url(lesson.svg) right center/36% auto no-repeat}
+  }
   .soon h2{font-size:clamp(1.5rem,1.25rem + 1vw,2.125rem);font-weight:560;letter-spacing:-.03em;margin-bottom:12px}
-  .soon p{color:var(--slate);font-size:18px;line-height:1.45;max-width:560px;margin:24px 0 40px}
+  .soon p{color:var(--slate);font-size:18px;line-height:1.55;max-width:48ch;margin-bottom:32px;text-wrap:pretty}
   .soon .btn{font-size:17px;padding:14px 28px;min-height:52px}
 
   /* Nothing found */
@@ -374,7 +378,7 @@ function renderCatalog() {
 		var none = document.createElement("div")
 		none.className = "none"
 		if (!all.length) {
-			// Каталог ещё пуст: одно понятное действие — попросить сообщить о первых материалах (консультация — в чёрной полосе ниже)
+			// Каталог ещё пуст: одно понятное действие — попросить сообщить о первых материалах
 			none.className = "soon"
 			var waText = GN_LANG === "ky"
 				? "Саламатсызбы! Каталогдо биринчи вебинарлар жана курстар чыкканда мага жазыңызчы."
