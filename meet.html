@@ -28,11 +28,11 @@
 <link rel="stylesheet" href="theme.css">
 <style>
   body{background:var(--paper)}
-  .page{padding-top:clamp(56px,7vw,100px)}
+  .page{padding-top:var(--mast);background:linear-gradient(var(--ice) 340px,transparent 340px)}
   .page .wrap{max-width:1000px}
-  .page-head{margin-bottom:var(--group)}
+  .page-head{margin-bottom:clamp(28px,3vw,46px)}
   .page .help-links{margin-top:56px}
-  .book{--paper:#f3f4f6;scroll-margin-top:calc(var(--header-h) + 24px);margin:0 auto;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+  .book{box-shadow:var(--ledger-shadow);--radius:10px;--radius-sm:6px;--radius-xs:3px;--paper:#f3f4f6;scroll-margin-top:calc(var(--header-h) + 24px);margin:0 auto;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
   .step{padding:32px 36px}
   .step h2{font-size:24px;margin:0 0 22px;outline:none}
 

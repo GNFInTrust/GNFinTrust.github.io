@@ -31,33 +31,56 @@
 <link rel="stylesheet" href="theme.css">
 <style>
   main .wrap{max-width:1200px}
-  .hero{background:var(--wine) url(engraving.svg) center bottom/100% clamp(86px,10vw,160px) no-repeat}
+  .hero{background:var(--ice)}
   .intro{
-    display:grid;grid-template-columns:1.55fr minmax(320px,1fr);
-    align-items:center;align-content:center;gap:clamp(28px,4vw,44px) 5%;
-    min-height:clamp(360px,55svh,560px);
-    padding-block:clamp(56px,4vw + 3svh,100px) clamp(100px,11vw,172px)
+    display:grid;grid-template-columns:55% 45%;align-content:center;align-items:center;
+    padding-block:clamp(40px,4vw,64px);row-gap:24px
   }
-  h1{color:white;font-size:min(6.6vw,5.625rem);line-height:1.05;letter-spacing:-.038em;text-wrap:initial}
-  h1 span{display:block}
-  h1:lang(ky){font-size:min(5.75vw,4.875rem);text-wrap:balance}
-  h1:lang(ky) span{display:inline}
-  .intro p{max-width:39ch;font-size:var(--lead);line-height:1.52;color:#fffcfa;text-wrap:pretty}
-  .actions{margin-top:clamp(26px,2.8vw,40px)}
-  .actions a{gap:clamp(14px,2vw,32px);padding-inline:clamp(14px,1.75vw,24px);font-size:clamp(.875rem,4.1vw,1rem)}
-  .actions .btn-primary{background:var(--paper);color:var(--wine)}
-  .actions .btn-primary:hover{background:white}
-  .actions a:focus-visible{outline-color:white;outline-offset:5px}
-  .actions a::after{content:"";flex:none;width:18px;height:16px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23a1263d' stroke-width='1.6' viewBox='0 0 20 16'%3E%3Cpath d='M0 8h18M11 1l7 7-7 7'/%3E%3C/svg%3E")}
+  .intro::after{content:"";grid-area:1/2/3/3;background:url(ledger.svg) center/contain no-repeat;aspect-ratio:7/6;width:100%}
+  h1{font-size:min(5.65vw,4.5rem);line-height:1.045;letter-spacing:-.025em;text-wrap:initial;align-self:end}
+  h1 span{display:block;color:var(--red)}
+  h1:lang(ky){font-size:min(4.9vw,3.8rem)}
+  .intro>div{align-self:start}
+  .intro p{max-width:42ch;font-size:var(--lead);line-height:1.55;color:var(--slate);text-wrap:pretty}
+  .actions{margin-top:32px}
+  .actions a{gap:20px;font-size:clamp(.875rem,4vw,1rem);padding-inline:clamp(14px,3vw,24px)}
+  .actions a::after,.routes a::after{content:"";width:18px;height:16px;flex:none;background:currentColor;clip-path:polygon(0 44%,80% 44%,48% 9%,55% 0,100% 50%,55% 100%,48% 91%,80% 56%,0 56%)}
+  .routes{display:grid;grid-template-columns:repeat(3,1fr);padding-block:clamp(28px,4vw,56px);border-bottom:1px solid var(--line)}
+  .routes a{display:grid;grid-template-columns:1fr auto;gap:10px 12px;align-items:center;color:var(--ink);padding-inline:clamp(20px,3vw,48px)}
+  .routes a+a{border-left:1px solid var(--line-strong)}
+  .routes a:first-child{padding-left:0}
+  .routes a:last-child{padding-right:0}
+  .routes strong{font-size:var(--subhead);font-weight:610;letter-spacing:-.025em;line-height:1.25}
+  .routes span{font-size:var(--label);color:var(--slate);grid-column:1/-1}
+  .routes a::after{grid-area:1/2;color:var(--red);transition:transform .55s var(--spring)}
+  .routes a:is(:hover,:focus-visible){color:var(--red-dark)}
+  .routes a:is(:hover,:focus-visible)::after{transform:translateX(5px)}
+  @media(prefers-reduced-motion:no-preference){
+    .intro::after{animation:unpack 1.15s var(--spring)}
+    @keyframes unpack{from{transform:translate(8px,-10px) rotate(3deg)}}
+  }
+  @media(max-width:800px){
+    .intro{grid-template-columns:1fr;row-gap:20px}
+    .intro::after{grid-area:auto;width:min(78%,340px);justify-self:center}
+    h1{font-size:min(10vw,4rem)}
+    h1:lang(ky){font-size:min(8.25vw,3.75rem)}
+    .intro p{max-width:50ch}
+    .actions{margin-top:24px}
+    .routes{grid-template-columns:1fr;padding-block:8px}
+    .routes a{padding:22px 0;gap:5px 12px}
+    .routes a+a{border:0;border-top:1px solid var(--line)}
+    .routes a::after{grid-row:1/3}
+    .routes span{grid-column:1}
+  }
   #team{padding-bottom:var(--section)}
-  #team h2{font-size:var(--section-title);line-height:1.12;letter-spacing:-.035em;padding-top:clamp(44px,5.5vw,88px);margin-bottom:clamp(28px,3vw,44px)}
+  #team h2{font-size:var(--section-title);line-height:1.12;letter-spacing:-.035em;padding-top:clamp(64px,7vw,108px);margin-bottom:clamp(28px,3vw,44px)}
   .team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.5vw,36px)}
-  .photo{overflow:hidden;aspect-ratio:1.08;background:var(--paper);margin-bottom:clamp(18px,2vw,28px)}
-  .photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;filter:saturate(.76)}
+  .photo{overflow:hidden;border-radius:var(--radius);aspect-ratio:1.08;background:var(--paper);margin-bottom:clamp(18px,2vw,28px)}
+  .photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;filter:saturate(.91)}
   .team h3{font-size:var(--subhead);margin-bottom:8px}
   .team p{max-width:36ch;color:var(--slate);font-size:var(--copy);margin-top:14px;line-height:1.55}
   .trole{font-size:var(--label);font-weight:530;color:var(--red-dark)}
-  .questions{padding-block:var(--section);background:var(--paper)}
+  .questions{padding-block:var(--section);background:var(--ice)}
   .questions h2{font-family:var(--display);font-weight:var(--display-weight);font-size:var(--section-title);letter-spacing:-.035em}
   .site-footer{background:white}
   .questions .wrap{display:grid;grid-template-columns:1fr 1.55fr;gap:var(--group)}
@@ -70,14 +93,10 @@
   .questions details[open] summary::after{transform:rotate(45deg)}
   .questions p{max-width:56ch;padding:0 28px 28px 0;color:var(--slate)}
   @media(max-width:900px){
-    .intro,.questions .wrap{grid-template-columns:1fr}
-    h1{font-size:min(12vw,4.125rem)}
-    h1:lang(ky){font-size:min(10.35vw,3.625rem)}
-    .intro p{max-width:42ch}
+    .questions .wrap{grid-template-columns:1fr}
     .team h3{font-size:1.1875rem}
   }
   @media(max-width:660px){
-    .hero{background-size:190% 78px;background-position:20% bottom}
     .team{grid-template-columns:1fr;gap:clamp(40px,9vw,56px)}
     .tcard{display:grid;grid-template-columns:min(33vw,155px) 1fr;gap:0 clamp(16px,5vw,28px);align-items:center}
     .tinfo{display:contents}
@@ -175,6 +194,11 @@
       </div>
     </div>
   </div>
+  <nav class="wrap routes">
+    <a href="catalog.html"><strong>Вебинары и курсы</strong><span>Посмотрите бесплатный анонс</span></a>
+    <a href="meet.html?kind=seminar#book"><strong>Семинары</strong><span>Занятия в группе с практикой</span></a>
+    <a href="gntools.html"><strong>GN Tools</strong><span>Контакты и документы в Excel</span></a>
+  </nav>
   <section id="team">
     <div class="wrap">
       <h2>Наша команда</h2>

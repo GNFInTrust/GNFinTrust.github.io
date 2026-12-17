@@ -1,6 +1,7 @@
-/* Current font: Inter */
+/* Current font: Unbounded + Inter */
 :root{
   --body:"Inter",system-ui,sans-serif;
-  --display:var(--body);
-  --display-weight:570;
+  --display:"Unbounded",var(--body);
+  --display-weight:700;
 }
+:root:lang(ky){--display:var(--body);--display-weight:570}
