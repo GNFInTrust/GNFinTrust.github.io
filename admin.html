@@ -35,9 +35,9 @@
   ::selection{background:rgba(215,15,46,.18)}
   header{border-bottom:1px solid rgba(0,0,0,.08);background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);position:sticky;top:0;z-index:20}
   .nav{max-width:1160px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:72px}
-.brand{display:inline-flex;align-items:center;gap:.36em;color:var(--text);font:650 22px/1 "Inter",sans-serif;letter-spacing:-.045em;white-space:nowrap}
-.brand-mark{display:grid;place-items:center;width:1.95em;height:1.95em;background:var(--red);border-radius:.4em;color:white;font-size:.78em;font-weight:720;letter-spacing:-.06em}
-.brand-mark:empty{background-size:contain;background-position:center;background-repeat:no-repeat}
+.brand{display:inline-flex;align-items:center;gap:.13em;font:615 26px/1 "Inter",sans-serif;letter-spacing:-.06em;white-space:nowrap;color:var(--text)}
+.brand-mark{flex:none;width:1.33em;height:.76em;background:url(favicon.svg) center/contain no-repeat;color:transparent;overflow:hidden}
+
 
 @media(max-width:600px){.brand{font-size:15px;transform:none}}
   .navr{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--text2)}
@@ -574,7 +574,7 @@ document.getElementById("logoUpload").addEventListener("click", function () {
 	reader.onload = function () {
 		try { localStorage.setItem("gn_logo", reader.result) } catch (e) { flash("logoFlash", "Не удалось сохранить — возможно слишком большой файл.", false); return }
 		var mark = document.getElementById("brandMark")
-		if (mark) { mark.innerHTML = ""; mark.style.backgroundImage = "url(" + reader.result + ")"; mark.style.backgroundSize = "cover"; mark.style.backgroundPosition = "center" }
+		if (mark) { mark.innerHTML = ""; mark.style.backgroundImage = "url(" + reader.result + ")"; mark.style.backgroundSize = "contain"; mark.style.backgroundPosition = "center" }
 		flash("logoFlash", "Логотип загружен — показывается в шапке.", true)
 	}
 	reader.readAsDataURL(file)

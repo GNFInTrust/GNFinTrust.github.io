@@ -34,7 +34,7 @@
   main{flex:1;width:100%}
   .wrap.gt{max-width:1200px}
 
-  .gt-hero{padding:var(--section) 0;background:var(--paper)}
+  .gt-hero{padding:var(--section) 0}
   .gt-hero .wrap{max-width:1200px;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:56px}
   .gt-hero .copy{min-width:0}
   .gt-hero h1{font-size:clamp(52px,6.35vw,94px)}
@@ -48,11 +48,10 @@
   .btn-dl svg{width:19px;height:19px}
   .cta-meta{display:block;margin-top:22px;font-size:13px;color:var(--slate)}
 
-  .export{min-width:0;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;background:white;box-shadow:0 14px 36px #352f240a}
+  .export{min-width:0;border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;background:white}
   .export figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 24px;font-size:14px;font-weight:500}
-  .export figcaption{background:var(--ink);color:white;justify-content:flex-start}
-  .export figcaption::before{content:"";width:48px;height:34px;background:url(art/ledger.svg) center/contain no-repeat}
-  .export figcaption small{margin-left:auto;color:#d7e4dd;font-weight:450;font-size:13px}
+  .export figcaption{background:var(--paper);color:var(--ink);justify-content:flex-start}
+  .export figcaption small{margin-left:auto;color:var(--slate);font-weight:450;font-size:13px}
   .export table{border-collapse:collapse;width:100%;font-size:15px;text-align:left}
   .export :is(th,td){padding:16px 24px;border-top:1px solid var(--line)}
   .export th{font-size:13px;color:var(--slate);font-weight:500;background:#f9f9f8}
@@ -68,7 +67,7 @@
     @keyframes row-in{from{opacity:0;transform:translateY(8px)}}
   }
   @media(max-width:960px){.gt-hero .wrap{grid-template-columns:1fr}.copy,.export{max-width:680px;width:100%}}
-  .localnav{position:sticky;top:var(--header-h);z-index:30;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+  .localnav{position:sticky;top:var(--header-h);z-index:30;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-block:1px solid var(--line)}
   .ln{display:flex;align-items:center;gap:20px;height:52px}
   .ln strong{font-family:var(--head);font-size:19px;font-weight:700;letter-spacing:-.02em;flex:none}
   .ln-links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
@@ -168,7 +167,6 @@
     .btn-dl{width:100%;max-width:340px}
     .gt-hero .wrap{gap:44px}
     .export figcaption{padding:14px 10px;font-size:13px;gap:6px}
-    .export figcaption::before{width:32px}
     .export table,.export td:last-child,.export figcaption small{font-size:12px}
     .export :is(th,td){padding:14px 10px}
     .cta-meta{text-align:center}

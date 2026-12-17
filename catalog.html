@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="theme.css">
 <style>
   /* Page head */
-  .cat-head{padding:var(--group) 0;background:var(--paper);margin-bottom:32px}
+  .cat-head{padding:clamp(56px,7vw,100px) 0 var(--group)}
   main .wrap{max-width:1200px}
 
   /* Toolbar: type tabs, search, sort. Sticks under the header while scrolling the grid */
@@ -57,15 +57,12 @@
 
   /* Product grid */
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 40px}
-  .pcard{display:flex;flex-direction:column;background:#fff;border-radius:var(--radius);overflow:hidden;cursor:pointer;box-shadow:var(--shadow-sm),0 0 0 1px rgba(0,0,0,.04);transition:box-shadow .5s var(--spring),transform .5s var(--spring);animation:cardIn .65s var(--spring) backwards}
+  .pcard{display:flex;flex-direction:column;background:#fff;border-radius:var(--radius);overflow:hidden;cursor:pointer;border:1px solid var(--line);transition:border-color .5s ease;animation:cardIn .65s var(--spring) backwards}
   @keyframes cardIn{from{opacity:.65;transform:translateY(6px)}}
-  /* Hover: the whole card grows a little (like the team cards on the home page); the picture stays put */
-  @media (hover:hover) and (pointer:fine){ .pcard:hover{box-shadow:0 30px 60px -24px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.04);transform:translateY(-3px)} }
+  @media (hover:hover) and (pointer:fine){ .pcard:hover{border-color:var(--ink)} }
   .pcard:focus-visible{outline:3px solid rgba(215,15,46,.35);outline-offset:2px}
-  .pthumb{position:relative;aspect-ratio:16/9;background:radial-gradient(120% 90% at 50% 0%,#2a2a2e 0%,#000 70%);overflow:hidden}
-  /* Same colours as the tiles on the home page: webinars red, courses black */
-  .pthumb.t-webinar{background:radial-gradient(130% 110% at 25% 0%,#F0294B 0%,#C70E2D 45%,#7A0718 100%)}
-  .pthumb.t-course{background:radial-gradient(130% 110% at 25% 0%,#3A3A3C 0%,#1C1C1E 45%,#000 100%)}
+  .pthumb{position:relative;aspect-ratio:16/9;background:var(--ink);overflow:hidden}
+  .pthumb.t-webinar{background:var(--red-dark)}
   .pthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
   .pthumb .play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;font-size:18px;padding-left:4px;transition:transform .3s cubic-bezier(.16,1,.3,1),background-color .2s ease}
   .pcard:hover .play{background:rgba(255,255,255,.32);transform:scale(1.08)}
@@ -91,10 +88,9 @@
 
   #offline:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-bottom:32px}
   .found:empty,.help-links[hidden]{display:none}
-  .cat-head:has(.page-summary[hidden]) h1{grid-row:1/3;align-self:center;margin:0}
   .soon-actions{display:flex;align-items:center;flex-wrap:wrap;gap:24px 32px}
-  .soon{grid-column:1/-1;padding:clamp(28px,4vw,56px);background:var(--paper);border-radius:var(--radius);overflow:hidden}
-  .soon h2{font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-.03em;margin-bottom:12px}
+  .soon{grid-column:1/-1;padding-top:clamp(32px,4vw,56px);border-top:1px solid var(--line-strong)}
+  .soon h2{font-size:clamp(23px,3vw,34px);font-weight:560;letter-spacing:-.03em;margin-bottom:12px}
   .soon p{color:var(--slate);font-size:18px;line-height:1.45;max-width:560px;margin:24px 0 40px}
   .soon .btn{font-size:17px;padding:14px 28px;min-height:52px}
 
@@ -121,7 +117,6 @@
     .sort{flex:1}
     .grid{grid-template-columns:1fr;gap:40px}
     .pbody{padding:24px}
-    .soon{padding:32px 22px;border-radius:var(--radius)}
     .soon p{font-size:16px}
     .soon .btn{width:100%;font-size:16px;padding:14px 18px}
     .results{padding:32px 0 88px}
@@ -175,7 +170,7 @@
 
 <main>
   <div class="cat-head">
-    <div class="wrap page-art" style="--art:url(art/book.svg)">
+    <div class="wrap page-heading">
       <h1 class="page-title">Вебинары и <span>курсы</span></h1>
       <p class="page-summary">Перед покупкой посмотрите бесплатный анонс.</p>
     </div>
