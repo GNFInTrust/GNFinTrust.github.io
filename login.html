@@ -20,9 +20,9 @@
 <link rel="stylesheet" href="theme.css">
 <style>
   body{min-height:100vh;display:flex;flex-direction:column;background:white}
-  main{flex:1;display:flex;align-items:center;justify-content:center;padding:64px 20px}
-  .card{width:100%;max-width:424px;position:relative}
-  h1{font-size:var(--section-title);letter-spacing:-.04em;margin-bottom:16px}
+  main{flex:1;display:flex;align-items:center;justify-content:center;padding:var(--mast) 16px;background:var(--ice)}
+  .card{width:100%;max-width:510px;position:relative;padding:clamp(18px,4vw,42px);background:white;border-radius:var(--radius);box-shadow:var(--ledger-shadow)}
+  h1{font-size:clamp(1.65rem,7vw,2.5rem);letter-spacing:-.04em;margin-bottom:16px}
   .lede{color:var(--slate);font-size:var(--copy);margin-bottom:32px}
   .gbtn{
     display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:1px solid var(--line);

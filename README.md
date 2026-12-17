@@ -102,8 +102,8 @@ npx firebase-tools emulators:exec --project demo-gnfintrust --only firestore "no
 ### Шрифт сайта
 
 Из корня проекта запустите `./font` в Bash. Можно сразу выбрать вариант:
-`./font a` — Source Serif 4 и Inter, `./font b` — Inter (по умолчанию), `./font c` — Manrope
-(для недостающих кыргызских букв используется Inter). `./font d` — заголовки Unbounded 700, как на сайте «за минуту», и текст Inter.
+`./font a` — Source Serif 4 и Inter, `./font b` — Inter, `./font c` — Manrope
+(для недостающих кыргызских букв используется Inter). `./font d` — заголовки Unbounded 700 (по умолчанию), как на сайте «за минуту», и текст Inter.
 В кыргызской версии варианта D заголовки целиком набраны Inter, поскольку в Unbounded нет букв Ң, Ө, Ү.
 Сравнение: [A / B / C / D](docs/typography.png).
 

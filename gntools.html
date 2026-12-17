@@ -34,7 +34,7 @@
   main{flex:1;width:100%}
   .wrap.gt{max-width:1200px}
 
-  .gt-hero{padding-block:clamp(48px,7vw,100px)}
+  .gt-hero{padding-block:var(--mast);background:var(--ice)}
   .gt-hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:6%}
   .gt-hero .copy{min-width:0}
   .platform{display:flex;align-items:center;gap:12px;color:var(--slate);font-size:var(--label);margin-bottom:16px}
@@ -47,14 +47,14 @@
   .cta .license{color:var(--slate);font-size:var(--label);text-decoration:underline;text-underline-offset:4px;padding-block:10px}
   .cta .license:hover{color:var(--red)}
 
-  .export{min-width:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:white;box-shadow:0 12px 32px #23201b0d}
-  .export figcaption{display:flex;align-items:center;gap:10px;padding:20px 24px;font-size:1rem;font-weight:600}
-  .export figcaption svg{flex:none;color:var(--green)}
-  .export figcaption small{margin-left:auto;color:var(--slate);font-weight:450;font-size:var(--caption)}
+  .export{min-width:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:white;box-shadow:0 16px 40px #2334501c}
+  .export figcaption{background:#173e37;color:white;display:flex;align-items:center;gap:10px;padding:20px 24px;font-size:1rem;font-weight:600}
+  .export figcaption svg{flex:none;color:#a0efd1}
+  .export figcaption small{margin-left:auto;color:#d2eee4;font-weight:450;font-size:var(--caption)}
   .export table{border-collapse:collapse;width:100%;font-size:15px;text-align:left}
   .export :is(th,td){padding:14px 24px;border-top:1px solid var(--line)}
   .export :is(th,td)+:is(th,td){border-left:1px solid var(--line)}
-  .export th{font-size:var(--caption);color:var(--slate);font-weight:500;background:#f9f9f8}
+  .export th{font-size:var(--caption);color:var(--slate);font-weight:500;background:#eff7f4}
   .export tr{transition:background .22s}
   .export tbody tr:hover{background:var(--paper)}
   .export td:last-child{color:var(--green);font-size:14px}
