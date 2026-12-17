@@ -20,9 +20,9 @@
 <style>
   body{min-height:100vh;display:flex;flex-direction:column;background:var(--paper)}
   main{flex:1;display:flex;align-items:center;justify-content:center;padding:64px 20px}
-  .card{background:#fff;border:0;border-radius:var(--radius);padding:44px 36px;width:100%;max-width:430px;box-shadow:var(--shadow-md);position:relative;overflow:hidden}
-  h1{font-size:26px;text-align:center;margin-bottom:8px}
-  .lede{color:var(--slate);font-size:14.5px;text-align:center;margin-bottom:24px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:44px 36px;width:100%;max-width:490px;box-shadow:none;position:relative;overflow:hidden}
+  h1{font-size:32px;text-align:center;margin-bottom:8px}
+  .lede{color:var(--slate);font-size:16px;text-align:center;margin-bottom:32px}
   .gbtn{
     display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:1px solid var(--line);
     background:#fff;border-radius:var(--radius-sm);padding:12px;font-size:15px;font-weight:700;font-family:var(--body);
@@ -38,14 +38,16 @@
   label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
   input{width:100%;border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;font-size:15px;font-family:var(--body);background:#fff;transition:border-color .18s ease,box-shadow .18s ease}
   input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(0,0,0,.08)}
-  .row{display:flex;gap:10px;margin-top:22px}
+  .row{display:flex;gap:16px;margin-top:30px}
   .row .btn{flex:1}
   .msg{display:none;border-radius:var(--radius-sm);padding:12px 14px;margin-top:18px;font-size:14px}
   .msg.err{background:var(--err-soft);border:1px solid var(--err-border);color:var(--err)}
   .msg.good{background:var(--green-soft);border:1px solid var(--green-border);color:var(--green)}
   .note{font-size:12.5px;color:var(--slate);text-align:center;margin-top:18px}
   @media (max-width:480px), (max-height:560px) and (orientation:landscape){
-    .card{padding:30px 20px;margin:24px auto}
+    main{padding:40px 16px}
+    .card{padding:32px 20px}
+    .row{flex-direction:column}
     input{font-size:16px}
     button{min-height:44px}
   }
@@ -61,13 +63,15 @@
   <div class="wrap nav">
     <a class="brand" href="index.html"><span class="brand-mark" id="brandMark">GN</span> FinTrust</a>
     <nav class="nav-links" id="siteNav">
+      <a href="index.html">Главная</a>
       <a href="catalog.html">Каталог</a>
       <a href="meet.html">Запись на встречу</a>
-      <a href="gntools.html">GN Tools <span class="beta-tag">БЕТА</span></a>
+      <a href="gntools.html">GN Tools</a>
     </nav>
     <div class="nav-tools">
       <div class="lang-slider" id="langSlider" title="Русский / Кыргызча"><span class="lbl l">RU</span><span class="lbl r">KG</span><span class="knob" id="langKnob">RU</span></div>
       <a class="nav-account" href="login.html" aria-current="page">Вход</a>
+      <a class="btn btn-primary btn-sm" href="login.html#signup" id="navSignup">Регистрация</a>
       <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Меню"><span></span><span></span></button>
     </div>
   </div>
@@ -94,10 +98,17 @@
 // Пришли по кнопке «Регистрация» (login.html#signup) — главной делаем её; Enter жмёт главную кнопку
 (function () {
   var login = document.getElementById("loginBtn"), signup = document.getElementById("signupBtn")
-  if (location.hash === "#signup") {
-    login.className = "btn btn-ghost"; signup.className = "btn btn-primary"
-    login.parentNode.insertBefore(signup, login)
+  function updateMode() {
+    const registering = location.hash === "#signup"
+    login.className = registering ? "btn btn-ghost" : "btn btn-primary"
+    signup.className = registering ? "btn btn-primary" : "btn btn-ghost"
+    login.parentNode.prepend(registering ? signup : login)
+    document.getElementById("pass").autocomplete = registering ? "new-password" : "current-password"
+    document.querySelector(".nav-account").setAttribute("aria-current", registering ? "false" : "page")
+    document.getElementById("navSignup").setAttribute("aria-current", registering ? "page" : "false")
   }
+  updateMode()
+  window.addEventListener("hashchange", updateMode)
   ;["email", "pass"].forEach(function (id) {
     document.getElementById(id).addEventListener("keydown", function (e) {
       if (e.key !== "Enter") return
@@ -176,7 +187,7 @@
         }
       })
     } catch (e) {
-      show("Не удалось загрузить систему входа: " + (e.message || e), false)
+      show(GN_LANG === "ky" ? "Кирүү кызматы жеткиликсиз. Баракты жаңыртып көрүңүз." : "Вход временно недоступен. Обновите страницу и попробуйте снова.", false)
     }
   }
   await boot()

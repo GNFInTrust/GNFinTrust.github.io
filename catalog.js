@@ -74,10 +74,15 @@ var GN_LANG = "ru"
 try { GN_LANG = localStorage.getItem("gn_lang") || "ru" } catch (e) {}
 
 var KY_DICT = {
+	"Готовим первые занятия": "Алгачкы сабактарды даярдап жатабыз",
+	"Напишите нам в WhatsApp, и мы сообщим, когда откроется запись.": "Бизге WhatsApp аркылуу жазыңыз, каттоо башталганда кабарлайбыз.",
+	"Узнать о старте в WhatsApp": "WhatsApp аркылуу кабар алуу",
+	"Перед покупкой посмотрите бесплатный анонс.": "Сатып алардан мурун акысыз анонсту көрүңүз.",
+	"Главная": "Башкы бет",
 	"Обучение для предпринимателей": "Ишкерлер үчүн окуу",
 	"Налоги и учёт": "Салыктар жана эсеп",
 	"для бизнеса": "бизнес үчүн",
-	"На вебинарах и курсах разбираем, как вести учёт и сдавать отчётность. Перед покупкой посмотрите бесплатный анонс.": "Вебинарларда жана курстарда эсеп жүргүзүүнү жана отчет тапшырууну үйрөтөбүз. Сатып алардан мурун акысыз анонсту көрүңүз.",
+	"На вебинарах и курсах разбираем, как вести учёт и сдавать отчётность.": "Вебинарларда жана курстарда эсеп жүргүзүүнү жана отчет тапшырууну үйрөтөбүз.",
 	"Разобрать одну тему на примерах из практики.": "Бир теманы практикалык мисалдар менен талдоо.",
 	"Пройти несколько уроков по одной программе.": "Бир программа боюнча бир нече сабак өтүү.",
 	"Консультация": "Кеңеш алуу",
@@ -515,43 +520,55 @@ document.addEventListener("DOMContentLoaded", function () {
 				if (mark) { mark.innerHTML = ""; mark.style.backgroundImage = "url(" + logo + ")"; mark.style.backgroundSize = "cover"; mark.style.backgroundPosition = "center" }
 			}
 		} catch (e) {}
-		try {
-			if (localStorage.getItem("gn_auth") === "1") {
-				var acc = document.querySelector(".nav-account")
-				if (acc && acc.getAttribute("href") === "login.html") {
-					acc.textContent = "Кабинет"
-					acc.href = "members.html"
-				}
-			}
-		} catch (e) {}
-		var toggle = document.getElementById("navToggle")
-		var nav = document.getElementById("siteNav")
-		if (toggle && nav && !toggle.dataset.bound) {
-			toggle.dataset.bound = "1"
-			document.addEventListener("keydown", function (e) {
-				if (e.key === "Escape" && nav.classList.contains("open")) {
-					nav.classList.remove("open")
-					toggle.setAttribute("aria-expanded", "false")
-					toggle.focus()
-				}
-			})
-			toggle.addEventListener("click", function () {
-				var open = nav.classList.toggle("open")
-				toggle.setAttribute("aria-expanded", open ? "true" : "false")
-			})
-			nav.addEventListener("click", function (e) {
-				if (e.target.closest("a")) {
-					nav.classList.remove("open")
-					toggle.setAttribute("aria-expanded", "false")
-				}
-			})
-		}
-		var header = document.querySelector(".site-header")
-		if (header) {
-			var onScroll = function () {
-				header.classList.toggle("scrolled", window.scrollY > 10)
-			}
-			onScroll()
-			window.addEventListener("scroll", onScroll, { passive: true })
-		}
-	})
+})
+
+function gnAccountLink(signedIn) {
+  const account = document.querySelector(".nav-account")
+  if (!account || account.id === "navLogin") return
+  account.textContent = signedIn ? "Кабинет" : GN_LANG === "ky" ? "Кирүү" : "Вход"
+  account.href = signedIn ? "members.html" : "login.html"
+  account.setAttribute("aria-current", account.href === location.href.split("#")[0] && location.hash !== "#signup" ? "page" : "false")
+  const signup = document.getElementById("navSignup")
+  if (signup) signup.style.display = signedIn ? "none" : ""
+}
+
+// Bind immediately: opening the menu must not wait for Firebase modules.
+;(function () {
+  const nav = document.getElementById("siteNav")
+  const toggle = document.getElementById("navToggle")
+  if (!nav || !toggle) return
+  try { gnAccountLink(localStorage.getItem("gn_auth") === "1") } catch {}
+  const tools = toggle.parentElement
+  const actions = tools.querySelectorAll("#navSignup, .nav-out")
+  const mobile = matchMedia("(max-width: 1020px)")
+  function close() {
+    nav.classList.remove("open")
+    toggle.setAttribute("aria-expanded", "false")
+  }
+  function layout() {
+    close()
+    // Move the actual controls, preserving authentication state and handlers.
+    actions.forEach(action => mobile.matches ? nav.append(action) : tools.insertBefore(action, toggle))
+  }
+  layout()
+  mobile.addEventListener("change", layout)
+  toggle.addEventListener("click", () => {
+    if (nav.classList.contains("open")) return close()
+    nav.classList.add("open")
+    toggle.setAttribute("aria-expanded", "true")
+    nav.querySelector("a").focus({preventScroll:true})
+  })
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && nav.classList.contains("open")) {
+      close()
+      toggle.focus()
+    }
+  })
+  document.addEventListener("click", e => {
+    if (!toggle.contains(e.target)) close()
+  })
+  document.addEventListener("focusin", e => {
+    if (!nav.contains(e.target) && !toggle.contains(e.target)) close()
+  })
+  window.addEventListener("pageshow", close)
+})()

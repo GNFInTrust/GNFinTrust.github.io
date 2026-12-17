@@ -27,12 +27,11 @@
 <link rel="stylesheet" href="theme.css">
 <style>
   body{background:var(--snow)}
-  .page{padding:88px 0 0}
-  .page-head{max-width:720px;margin:0 auto 48px;text-align:center}
-  .page-head .sec-kicker{margin-bottom:14px}
-  .page-head h1{font-size:clamp(42px,6vw,80px);font-weight:700;line-height:1.02;letter-spacing:-.045em;margin:0 0 20px}
-  .page-head p{color:var(--slate);font-size:clamp(18px,1.6vw,22px);line-height:1.42;letter-spacing:-.015em}
-  .book{max-width:820px;margin:0 auto;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-md)}
+  .page{padding-top:var(--section)}
+  .page .wrap{max-width:940px}
+  .page-head{margin-bottom:48px}
+  .page .help-links{margin-top:56px}
+  .book{margin:0 auto;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
   .step{padding:32px 36px}
   .step h2{font-size:24px;margin:0 0 22px;outline:none}
 
@@ -79,7 +78,7 @@
   .pick:disabled{cursor:not-allowed}
 
   /* Format: big tiles; the chosen one gets a 2px black outline and a tick, text stays readable */
-  .kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .kinds .pick{position:relative;text-align:left;padding:20px 44px 20px 20px;min-height:104px}
   .kinds strong{display:block;font-size:16px;font-weight:600;margin-bottom:4px}
   /* An icon per format, so the three are told apart at a glance */
@@ -147,8 +146,7 @@
   .note{margin-top:18px;text-align:center;color:var(--muted);font-size:14px}
   @media (max-width:640px){
     .page{padding:48px 0 0}
-    .page-head{margin-bottom:28px}
-    .page-head p{font-size:17px}
+    .page-head{margin-bottom:36px}
     .step{padding:24px 18px 26px}
     .step h2{font-size:21px;margin-bottom:18px}
     .book-foot{margin:24px -18px -26px;padding:20px 18px 24px}
@@ -165,7 +163,7 @@
     #calWrap:not(.has-day) .slots{display:none}
     .kinds .pick{min-height:0;padding:16px 44px 16px 16px;display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-items:center}
     .kinds .kico{grid-row:span 2;margin:0}
-    .kinds{grid-template-columns:1fr;gap:10px}
+    .kinds{grid-template-columns:1fr;gap:16px}
     .kinds .pick.on::after{top:50%;margin-top:-10px}
     .cal-wrap{grid-template-columns:1fr;gap:24px}
     .cal-wd,.cal-grid{gap:4px}
@@ -185,9 +183,10 @@
   <div class="wrap nav">
     <a class="brand" href="index.html"><span class="brand-mark" id="brandMark">GN</span> FinTrust</a>
     <nav class="nav-links" id="siteNav">
+      <a href="index.html">Главная</a>
       <a href="catalog.html">Каталог</a>
       <a href="meet.html" aria-current="page">Запись на встречу</a>
-      <a href="gntools.html">GN Tools <span class="beta-tag">БЕТА</span></a>
+      <a href="gntools.html">GN Tools</a>
     </nav>
     <div class="nav-tools">
       <div class="lang-slider" id="langSlider" title="Русский / Кыргызча"><span class="lbl l">RU</span><span class="lbl r">KG</span><span class="knob" id="langKnob">RU</span></div>
@@ -217,11 +216,10 @@
 <main class="page">
   <div class="wrap">
     <div class="page-head">
-      <span class="sec-kicker fade-up" style="--fd:0s">Онлайн и очно</span>
-      <h1 class="words">Запись на <span class="grad">встречу</span></h1>
-      <p class="fade-up">Семинары, вебинары и консультации — онлайн и очно. Выберите формат и удобное время — мы подтвердим встречу и напишем вам.</p>
+      <h1 class="page-title">Запись на <span>встречу</span></h1>
+      <p class="page-summary">Семинары, вебинары и консультации — онлайн и очно. Выберите формат и удобное время — мы подтвердим встречу и напишем вам.</p>
     </div>
-    <div class="book fade-up" style="--fd:.6s" id="book">
+    <div class="book" id="book">
       <div class="wiz-head">
         <button class="wiz-back" id="wBack" type="button" hidden>‹ Назад</button>
         <ol class="wiz-bar" id="wBar">
@@ -300,20 +298,10 @@
     <p class="note">Время — по Бишкеку (GMT+6)</p>
   </div>
 
-  <!-- Under the booking card: what happens next, words light up while you scroll -->
-  <section class="band">
-    <div class="wrap">
-      <p class="band-lit">Вы выбираете формат и удобное время. <span class="hl">Мы подтверждаем встречу</span> и пишем вам туда, где удобно: в WhatsApp, Telegram или на почту.</p>
-      <div class="band-cta">
+  <div class="wrap"><div class="help-links">
         <a class="link-more" href="https://wa.me/996500797441" target="_blank" rel="noopener">Есть вопрос? Напишите в WhatsApp</a>
-      </div>
-    </div>
-  </section>
+      </div></div>
 </main>
-
-<a class="fab-wa" href="https://wa.me/996500797441" target="_blank" rel="noopener" aria-label="WhatsApp" title="Написать в WhatsApp">
-  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#25D366" d="M16 2.7C8.7 2.7 2.7 8.7 2.7 16c0 2.4.6 4.6 1.8 6.6L2.7 29.3l6.9-1.8c1.9 1.1 4.1 1.6 6.4 1.6 7.3 0 13.3-6 13.3-13.3S23.3 2.7 16 2.7z"/><path fill="#fff" d="M12.1 9.6c-.3-.6-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.8c.2.3 2.6 4.1 6.3 5.6 3.1 1.2 3.7 1 4.4.9.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.6.2-1.7-.1-.1-.3-.2-.7-.4-.4-.2-2.1-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-.9 1.2-1.1 1.4-.2.2-.4.3-.8.1-.4-.2-1.5-.6-2.9-1.8-1.1-1-1.8-2.1-2-2.5-.2-.4 0-.6.2-.7.2-.2.4-.4.5-.7.2-.2.2-.4.3-.7.1-.3.1-.5 0-.7-.1-.2-.8-1.9-1.2-2.9z"/></svg>
-</a>
 
 <footer class="site-footer">
   <div class="wrap foot">
@@ -342,26 +330,8 @@
 </div>
 
 <script src="catalog.js"></script>
-<script src="motion.js"></script>
-<script>
-(function () {
-  var toggle = document.getElementById("navToggle")
-  var nav = document.getElementById("siteNav")
-  if (toggle && nav) {
-    toggle.dataset.bound = "1" // catalog.js не должен вешать второй обработчик
-    toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("open")
-      toggle.setAttribute("aria-expanded", open ? "true" : "false")
-    })
-    nav.addEventListener("click", function (e) {
-      if (e.target.closest("a")) {
-        nav.classList.remove("open")
-        toggle.setAttribute("aria-expanded", "false")
-      }
-    })
-  }
-})()
-</script>
+
+
 <script>
 (function () {
 	var WA = "996500797441"
