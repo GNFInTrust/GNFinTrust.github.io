@@ -32,22 +32,35 @@
 <style>
   main .wrap{max-width:1200px}
   .hero{background:var(--paper);overflow:hidden}
-  .intro{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(44px,5vw,80px);align-items:center;padding-block:var(--section)}
-  h1{margin:0 0 32px;font-size:clamp(46px,6.35vw,94px);line-height:1.01;letter-spacing:-.065em;text-wrap:initial}
-  h1:lang(ky){font-size:min(5.7vw,76px);text-wrap:balance}
+  .intro{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);gap:clamp(28px,3vw,48px);align-items:center;padding-block:clamp(64px,7vw,108px)}
+  h1{margin:0 0 32px;font-size:clamp(46px,5.85vw,84px);line-height:1.01;letter-spacing:-.058em;text-wrap:initial}
+  h1:lang(ky){font-size:min(5.3vw,70px);text-wrap:balance}
   h1:lang(ky) span{display:inline}
   h1 span{display:block}
-  .intro p{max-width:460px;text-wrap:pretty;color:#555456;font-size:clamp(16px,1.35vw,18px)}
+  .intro p{max-width:460px;text-wrap:pretty;color:var(--slate);font-size:clamp(16px,1.35vw,18px)}
   .actions{display:flex;align-items:center;flex-wrap:wrap;gap:20px clamp(24px,3vw,48px);margin-top:clamp(36px,4vw,56px)}
   .actions a:last-child{font-size:15px;font-weight:500;color:var(--ink);padding-block:10px;display:inline-flex;align-items:center;justify-content:center;gap:12px}
   .actions a:last-child::after{content:"→";color:var(--red);font-size:20px}
   .actions a:last-child:hover{color:var(--red-dark)}
   .photo{overflow:hidden;border-radius:8px;background:#eae8e5}
   .photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
-  .portrait .photo{aspect-ratio:1.08}
-  figcaption a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;color:var(--ink);font-size:16px;font-weight:550}
-  figcaption small{display:block;font-size:13px;color:var(--slate);font-weight:400;margin-top:3px}
-  figcaption [aria-hidden]{font-size:22px;color:var(--red)}
+  .skyline{width:100%;height:auto;display:block}
+  .routes{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line-strong);padding-block:48px}
+  .routes a{display:flex;gap:18px;align-items:center;padding-inline:28px;color:var(--ink)}
+  .routes a:first-child{padding-left:0}
+  .routes a:last-child{padding-right:0}
+  .routes a+a{border-left:1px solid var(--line-strong)}
+  .routes img{width:clamp(64px,6.5vw,96px)}
+  .routes b{font-size:19px;letter-spacing:-.03em;font-weight:610}
+  .routes b::after{content:" ↗";color:var(--red)}
+  .routes small{display:block;font-size:14px;color:var(--slate);margin-top:4px}
+  .routes a:is(:hover,:focus-visible){color:var(--red-dark)}
+  @media(max-width:1000px){
+    .actions{gap:12px 24px}
+    .routes{grid-template-columns:1fr;padding-block:12px}
+    .routes a{padding:20px 0}
+    .routes a+a{border-left:0;border-top:1px solid var(--line)}
+  }
   .team{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(40px,5vw,72px)}
   .team p{color:var(--slate);font-size:15px;margin-top:18px;line-height:1.65}
   #team,.questions{padding-block:var(--section)}
@@ -68,9 +81,9 @@
   .team h3{font-size:21px;margin-bottom:8px}
   .trole{font-size:14px;color:var(--red-dark)}
   @media(max-width:800px){
-    .intro{grid-template-columns:1fr;gap:64px}
-    .portrait{width:min(100%,400px);justify-self:center}
-    h1{font-size:clamp(38px,12.45vw,72px);margin-bottom:32px}
+    .intro{grid-template-columns:1fr;gap:32px}
+    .skyline{max-width:420px;justify-self:center}
+    h1{font-size:clamp(38px,11.85vw,72px);margin-bottom:32px}
     h1:lang(ky){font-size:min(10.6vw,68px)}
     .actions{margin-top:40px}
     .questions .wrap,.team{grid-template-columns:1fr}
@@ -87,23 +100,21 @@
     .actions .btn{padding-inline:12px}
   }
   @media(prefers-reduced-motion:no-preference){
-    .portrait .photo{animation:portrait-in .85s var(--spring)}
-    .intro h1,.intro p,.intro .actions{animation:caption-in .65s var(--spring) backwards}
-    .intro p{animation-delay:.08s}
-    .intro .actions{animation-delay:.16s}
+    .skyline{animation:caption-in 1.25s var(--spring)}
+    .routes img{transition:transform .6s var(--spring)}
+    .routes a:is(:hover,:focus-visible) img{transform:translateY(-5px) rotate(-5deg)}
+    .tcard:hover img{transform:scale(1.035)}
+    .intro h1,.intro p,.intro .actions{animation:caption-in .95s var(--spring) backwards}
+    .intro p{animation-delay:.13s}
+    .intro .actions{animation-delay:.26s}
     .photo img{transition:transform .85s var(--spring)}
-    .portrait:focus-within img,.portrait:hover img,.tcard:hover img{transform:scale(1.035)}
-    figcaption [aria-hidden]{transition:transform .4s var(--spring)}
-    figcaption a:is(:hover,:focus-visible) [aria-hidden]{transform:translateY(5px)}
-    .questions summary{transition:padding .4s var(--spring),color .3s ease}
-    .questions summary:is(:hover,:focus-visible){padding-inline:10px;color:var(--red-dark)}
-    .portrait figcaption{animation:caption-in .5s .12s var(--spring) backwards}
+    .questions summary{transition:color .35s ease}
+    .questions summary:is(:hover,:focus-visible){color:var(--red-dark)}
     .questions summary::after,.actions a:last-child::after{transition:transform .32s var(--spring)}
     .actions a:last-child:is(:hover,:focus-visible)::after{transform:translateX(5px)}
-    .questions details[open] p{animation:caption-in .28s var(--spring)}
+    .questions details[open] p{animation:caption-in .48s var(--spring)}
   }
-  @keyframes portrait-in{from{clip-path:inset(0 0 8% 0 round 6px);transform:translateY(10px)}to{clip-path:inset(0 round 6px)}}
-  @keyframes caption-in{from{opacity:0;transform:translateY(6px)}}
+  @keyframes caption-in{from{opacity:0;transform:translateY(14px)}}
 </style>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js">
@@ -158,13 +169,17 @@
         <p>Поможем разобраться, какие налоги платить и как сдавать отчёты. Встречаемся онлайн и в Бишкеке.</p>
         <div class="actions">
           <a class="btn btn-primary" href="meet.html?kind=consult#book">Записаться на консультацию</a>
-          <a href="catalog.html">Вебинары и курсы</a>
+          <a href="#team">Наша команда</a>
         </div>
       </div>
-      <figure class="portrait">
-        <div class="photo"><img src="team-1.webp" width="1080" height="1060" alt="" fetchpriority="high"></div>
-        <figcaption><a href="#team"><span>Кубатова Гулзат<small>Основатель, главный эксперт</small></span><span aria-hidden="true">↓</span></a></figcaption>
-      </figure>
+      <img class="skyline" src="art/bishkek.svg" alt="" width="560" height="460">
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="routes">
+      <a href="meet.html?kind=consult#book"><img src="art/calendar.svg" alt=""><span><b>Консультация</b><small>Разобрать вопрос с экспертом</small></span></a>
+      <a href="catalog.html"><img src="art/book.svg" alt=""><span><b>Вебинары и курсы</b><small>Посмотреть занятие в записи</small></span></a>
+      <a href="gntools.html"><img src="art/ledger.svg" alt=""><span><b>GN Tools</b><small>Собрать контакты в Excel</small></span></a>
     </div>
   </div>
   <section id="team">

@@ -13,7 +13,7 @@ fi
 body='"Inter",system-ui,sans-serif'
 case "${choice,,}" in
   a|serif) name="Source Serif 4 + Inter"; display='"Source Serif 4",Georgia,serif'; weight=540 ;;
-  b|inter) name=Inter; display='var(--body)'; weight=440 ;;
+  b|inter) name=Inter; display='var(--body)'; weight=570 ;;
   c|manrope) name=Manrope; body='"Manrope",'"$body"; display='var(--body)'; weight=700 ;;
   *) echo "Usage: ./font [a|b|c|serif|inter|manrope]" >&2; exit 2 ;;
 esac

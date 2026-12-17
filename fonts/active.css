@@ -2,5 +2,5 @@
 :root{
   --body:"Inter",system-ui,sans-serif;
   --display:var(--body);
-  --display-weight:440;
+  --display-weight:570;
 }
