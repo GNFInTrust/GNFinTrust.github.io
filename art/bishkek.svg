@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460">
+  <style>
+    @media(prefers-reduced-motion:no-preference){
+      .sun{animation:dawn 1.9s cubic-bezier(.28,.05,.2,1)}
+      .birds{animation:flight 2.6s ease-in-out}
+      @keyframes dawn{from{transform:translateY(52px)}}
+      @keyframes flight{from{transform:translate(-24px,12px)}}
+    }
+  </style>
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(33)">
+      <path stroke="#233435" stroke-width="1.4" d="M0 0V5"/>
+    </pattern>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".8" fill="#fff" opacity=".5"/>
+    </pattern>
+    <path id="pine" d="M0 0l-5 27 3-2-8 21 5-3-9 23 6-3-10 20 15-2v11h6V81l15 2-10-20 6 3-9-23 5 3-8-21 3 2Z"/>
+    <g id="arch">
+      <path fill="#213437" d="M0 0h34v65H0z"/>
+      <path fill="#728b88" d="M0 0h34v65h-6V24Q27 11 13 5L0 3Z"/>
+      <path fill="#f9f5e9" d="M0 0h34v65h-3V25Q31 12 17 6 3 12 3 25v40H0Z"/>
+    </g>
+    <clipPath id="sky"><path d="M12 413V282a268 268 0 0 1 536 0v131Z"/></clipPath>
+  </defs>
+  <g clip-path="url(#sky)">
+    <path fill="#e2e5dc" d="M0 0h560v430H0z"/>
+    <circle class="sun" cx="186" cy="149" r="94" fill="#dd2835"/>
+    <circle class="sun" cx="186" cy="149" r="94" fill="url(#dots)" opacity=".46"/>
+    <path fill="#fffaf0" d="M41 143h198l-30-5h-53l-18-5H67Zm329-28h153V97h-83l-24 11h-27ZM290 169h223l-20-7h-89l-16-4h-66Z"/>
+    <path fill="#a1b3ad" d="M-10 199l84 26 79-66 31 11 45-37 40 48 34 9 21 24 85-58 25 23 27-9 52 41 57-49v198H0Z"/>
+    <path fill="#fffcf1" d="M98 211l55-52 31 11 45-37 40 48 34 9-34-1-36-29 15 32-24-17-19 15 13-31-40 33-24-18Zm241-5 70-50 25 23 27-9 52 41-52-24-19 20 5-19-20 6-19-24-13 26 1-15Z"/>
+    <path fill="#527578" d="M0 220l49-20 30 12 36-27 18 5 49-64 23 32 13 2 20 35 17 5 31 28 22-4 47-33 20 15 28-7 29 23 19-6 43-25 66 43v138H0Z"/>
+    <path fill="url(#hatch)" d="M182 126l23 32 13 2 20 35 17 5 31 28 22-4 47-33 20 15 28-7 29 23 19-6 43-25 66 43v107H307l-77-96Z"/>
+    <path fill="#faf7ea" d="M53 232l62-47 18 5 49-64-7 45 10 17-12-6-20 34 4-22-29 31 7-21-16-7-19 26 2-14Zm129-106 23 32 13 2 20 35 17 5 31 28-38-19-11 5-29-37 10 29-20-23Zm123 113 50-48 20 15 28-7-27 20-17-16-5 15-12 1-17 24Zm133-6 56-42 32 21-29-9-17 19 4-12Z"/>
+    <path fill="#354f51" d="M0 236q70 11 129 46l75-34 81 20 52-21 54 7 93-22 76 15v165H0Z"/>
+    <path fill="#ced5c7" d="M0 318h51v-33h21v14h18v-22h39v43h280v-31h30v21h21v-37h32v35h19v-18h49v100H0z"/>
+    <path stroke="#203336" stroke-width="3" d="M304 121v208"/>
+    <path fill="#db1b31" d="M305 125c22-16 46 12 73-2v43c-26 14-49-14-73 2Z"/>
+    <circle cx="340" cy="146" r="9" fill="#ffc964"/>
+    <path fill="none" stroke="#db1b31" stroke-width="1.5" d="M334 140q9 2 12 12m0-12q-9 2-12 12"/>
+    <path fill="#f9f5e9" d="M135 301h306v80H135z"/>
+    <path fill="#203336" d="M125 297h326v5H125zm10 15h306v4H135z"/>
+    <path fill="#c0b69c" d="M135 304h306v5H135z"/>
+    <g transform="translate(135 316)">
+      <use href="#arch"/><use href="#arch" x="34"/><use href="#arch" x="68"/><use href="#arch" x="102"/><use href="#arch" x="136"/><use href="#arch" x="170"/><use href="#arch" x="204"/><use href="#arch" x="238"/><use href="#arch" x="272"/>
+    </g>
+    <path fill="#f9f5e9" d="M104 381h368v23H104z"/>
+    <path stroke="#203336" stroke-width="3" d="M115 387h345m-357 7h368m-379 7h390"/>
+    <g fill="#142a2d">
+      <use href="#pine" transform="translate(36 222) scale(2.3)"/><use href="#pine" transform="translate(83 272) scale(1.6)"/>
+      <use href="#pine" transform="translate(116 311) scale(1.1)"/><use href="#pine" transform="translate(464 280) scale(1.55)"/>
+      <use href="#pine" transform="translate(518 208) scale(2.4)"/>
+      <path d="M0 356q88 4 151 40l133 17H0Zm560-3q-109 12-176 43l-71 17h247Z"/>
+    </g>
+    <path class="birds" fill="none" stroke="#213437" stroke-linecap="round" stroke-width="3" d="M355 83q9-2 17 5 5-10 16-11m4 26q7-2 12 3 5-7 12-8m-18-34q5-1 10 3 5-7 11-7"/>
+  </g>
+  <path fill="#213437" d="M12 411h536v4H12zm47 12h127v3H59zm326 0h125v3H385zm-233 10h67v2h-67zm176 0h96v2h-96z"/>
+</svg>

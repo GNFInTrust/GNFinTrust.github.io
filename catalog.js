@@ -80,6 +80,9 @@ var KY_DICT = {
 	"Перед покупкой посмотрите бесплатный анонс.": "Сатып алардан мурун акысыз анонсту көрүңүз.",
 	"Главная": "Башкы бет",
 	"Обучение для предпринимателей": "Ишкерлер үчүн окуу",
+	"Разобрать вопрос с экспертом": "Суроону эксперт менен талкуулоо",
+	"Посмотреть занятие в записи": "Сабактын жазуусун көрүү",
+	"Собрать контакты в Excel": "Байланыштарды Excel таблицасына чогултуу",
 	"Налоги и учёт": "Салыктар жана эсеп",
 	"для бизнеса": "бизнес үчүн",
 	"Поможем разобраться, какие налоги платить и как сдавать отчёты. Встречаемся онлайн и в Бишкеке.": "Кайсы салыктарды төлөп, отчётторду кантип тапшыруу керектигин түшүндүрөбүз. Онлайн жана Бишкекте жолугабыз.",
@@ -541,7 +544,7 @@ function gnAccountLink(signedIn) {
   try { gnAccountLink(localStorage.getItem("gn_auth") === "1") } catch {}
   const tools = toggle.parentElement
   const actions = tools.querySelectorAll("#navSignup, .nav-out")
-  const mobile = matchMedia("(max-width: 1020px)")
+  const mobile = matchMedia("(max-width: 1100px)")
   function close() {
     nav.classList.remove("open")
     toggle.setAttribute("aria-expanded", "false")

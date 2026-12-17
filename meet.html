@@ -28,8 +28,8 @@
 <link rel="stylesheet" href="theme.css">
 <style>
   body{background:var(--snow)}
-  .page{padding-top:var(--section)}
-  .page .wrap{max-width:1112px}
+  .page{padding-top:var(--group)}
+  .page .wrap{max-width:1200px}
   .page-head{margin-bottom:var(--group)}
   .page .help-links{margin-top:56px}
   .book{scroll-margin-top:calc(var(--header-h) + 24px);margin:0 auto;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
@@ -55,7 +55,7 @@
   .wiz-bar li.is-done .n{background:var(--green-soft);border-color:var(--green-soft);color:var(--green);font-size:0}
   .wiz-bar li.is-done .n::after{content:"";width:10px;height:6px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-1px) rotate(-45deg)}
   .pane{display:none}
-  .pane.active{display:block;animation:paneIn .32s var(--spring) both}
+  .pane.active{display:block;animation:paneIn .55s var(--spring) both}
   .pane.active.from-left{animation-name:paneInBack}
   @keyframes paneIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
   @keyframes paneInBack{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
@@ -121,7 +121,7 @@
   .times{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .times .pick{height:54px;font-size:17px;font-weight:500}
   @media(prefers-reduced-motion:no-preference){
-    .cal-grid .pick:not(:disabled),.times button{animation:slot-in .28s var(--spring)}
+    .cal-grid .pick:not(:disabled),.times button{animation:slot-in .48s var(--spring)}
     @keyframes slot-in{from{opacity:.4;transform:translateY(5px)}}
   }
   .times-empty{grid-column:1/-1;font-size:15px;color:var(--muted);line-height:1.45}
@@ -234,7 +234,7 @@
 
 <main class="page">
   <div class="wrap">
-    <div class="page-head">
+    <div class="page-head page-art" style="--art:url(art/calendar.svg)">
       <h1 class="page-title">Запись на <span>встречу</span></h1>
       <p class="page-summary">Семинары, вебинары и консультации — онлайн и очно. Выберите формат и удобное время — мы подтвердим встречу и напишем вам.</p>
     </div>
