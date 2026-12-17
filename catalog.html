@@ -29,10 +29,8 @@
 <link rel="stylesheet" href="theme.css">
 <style>
   /* Page head */
-  .cat-head{padding:104px 0 56px;text-align:center}
-  .cat-head .kicker{margin-bottom:14px}
-  .cat-head h1{font-size:clamp(44px,6.4vw,88px);font-weight:700;line-height:1.02;letter-spacing:-.045em;margin-bottom:20px}
-  .cat-head p{color:var(--slate);font-size:clamp(18px,1.7vw,23px);line-height:1.4;letter-spacing:-.015em;max-width:640px;margin:0 auto}
+  .cat-head{padding:var(--section) 0 48px}
+  main .wrap{max-width:1200px}
 
   /* Toolbar: type tabs, search, sort. Sticks under the header while scrolling the grid */
   .toolbar{position:sticky;top:var(--header-h);z-index:30;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid transparent;transition:border-color .2s ease}
@@ -58,10 +56,10 @@
 
   /* Product grid */
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 32px}
-  .pcard{display:flex;flex-direction:column;background:#fff;border-radius:var(--radius);overflow:hidden;cursor:pointer;box-shadow:var(--shadow-sm),0 0 0 1px rgba(0,0,0,.04);transition:box-shadow .5s var(--spring),transform .5s var(--spring);animation:cardIn .8s var(--spring) backwards}
-  @keyframes cardIn{from{opacity:0;transform:translateY(24px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+  .pcard{display:flex;flex-direction:column;background:#fff;border-radius:var(--radius);overflow:hidden;cursor:pointer;box-shadow:var(--shadow-sm),0 0 0 1px rgba(0,0,0,.04);transition:box-shadow .5s var(--spring),transform .5s var(--spring);animation:cardIn .24s ease-out backwards}
+  @keyframes cardIn{from{opacity:.65;transform:translateY(6px)}}
   /* Hover: the whole card grows a little (like the team cards on the home page); the picture stays put */
-  @media (hover:hover) and (pointer:fine){ .pcard:hover{box-shadow:0 30px 60px -24px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.04);transform:scale(1.025)} }
+  @media (hover:hover) and (pointer:fine){ .pcard:hover{box-shadow:0 30px 60px -24px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.04);transform:translateY(-3px)} }
   .pcard:focus-visible{outline:3px solid rgba(215,15,46,.35);outline-offset:2px}
   .pthumb{position:relative;aspect-ratio:16/9;background:radial-gradient(120% 90% at 50% 0%,#2a2a2e 0%,#000 70%);overflow:hidden}
   /* Same colours as the tiles on the home page: webinars red, courses black */
@@ -90,19 +88,13 @@
   .skel .c{height:14px;margin:0 22px 24px;border-radius:4px;width:90%}
   @keyframes shim{from{background-position:100% 0}to{background-position:-100% 0}}
 
-  /* Catalog not filled yet: fanned cards that float, one clear action */
-  .soon{grid-column:1/-1;text-align:center;padding:72px 24px 80px;background:var(--paper);border-radius:28px;overflow:hidden}
-  .soon-art{position:relative;height:200px;max-width:420px;margin:0 auto 44px}
-  .soon-art i{position:absolute;left:50%;top:10px;width:220px;height:140px;margin-left:-110px;border-radius:18px;box-shadow:0 24px 48px -16px rgba(0,0,0,.35);
-    display:flex;align-items:center;justify-content:center;animation:soonFloat 6s ease-in-out infinite}
-  .soon-art i::after{content:"▶";display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-style:normal;font-size:15px;padding-left:3px}
-  .soon-art i:nth-child(-n+2)::after{display:none}
-  .soon-art i:nth-child(1){background:radial-gradient(130% 110% at 25% 0%,#3A3A3C 0%,#1C1C1E 45%,#000 100%);transform:translateX(-46%) rotate(-9deg);animation-delay:-2s}
-  .soon-art i:nth-child(2){background:radial-gradient(130% 110% at 25% 0%,#3A3A3C 0%,#1C1C1E 45%,#000 100%);transform:translateX(46%) rotate(9deg);animation-delay:-4s}
-  .soon-art i:nth-child(3){background:radial-gradient(130% 110% at 25% 0%,#F0294B 0%,#C70E2D 45%,#7A0718 100%);z-index:1;top:0}
-  @keyframes soonFloat{50%{translate:0 -8px}}
+  #offline:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-bottom:32px}
+  .found:empty,.help-links[hidden]{display:none}
+  .cat-head:has(.page-summary[hidden]){padding-bottom:0}
+  .soon-actions{display:flex;align-items:center;flex-wrap:wrap;gap:24px 32px}
+  .soon{grid-column:1/-1;padding:clamp(28px,4vw,56px);background:var(--paper);border-radius:var(--radius);overflow:hidden}
   .soon h2{font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-.03em;margin-bottom:12px}
-  .soon p{color:var(--slate);font-size:18px;line-height:1.45;max-width:560px;margin:0 auto 28px}
+  .soon p{color:var(--slate);font-size:18px;line-height:1.45;max-width:560px;margin:16px 0 32px}
   .soon .btn{font-size:17px;padding:14px 28px;min-height:52px}
 
   /* Nothing found */
@@ -123,16 +115,14 @@
     .wvideo{position:sticky;top:0;z-index:1}
   }
   @media (max-width:560px){
-    .cat-head{padding:72px 0 44px}
+    .cat-head{padding:56px 0 24px}
     .tb{gap:10px}
     .tabs{width:100%}
     .tab{flex:1;justify-content:center;padding:7px 8px}
     .sort{flex:1}
     .grid{grid-template-columns:1fr;gap:28px}
     .pbody{padding:24px}
-    .soon{padding:48px 20px 56px;border-radius:22px}
-    .soon-art{height:150px;margin-bottom:32px}
-    .soon-art i{width:160px;height:102px;margin-left:-80px;border-radius:14px}
+    .soon{padding:32px 22px;border-radius:var(--radius)}
     .soon p{font-size:16px}
     .soon .btn{width:100%;font-size:16px;padding:14px 18px}
     .results{padding:20px 0 80px}
@@ -140,7 +130,7 @@
   }
   @media (min-width:1440px){ .wrap{max-width:1200px} }
   @media (pointer:coarse){ .buy{min-height:44px} }
-  @media (prefers-reduced-motion:reduce){ .pcard,.soon-art i{animation:none} .skel .a,.skel .b,.skel .c{animation:none} }
+  @media (prefers-reduced-motion:reduce){ .pcard{animation:none} .skel .a,.skel .b,.skel .c{animation:none} }
 </style>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js">
@@ -150,29 +140,14 @@
 <body>
 
 <a class="skip" href="#results">К каталогу</a>
-<div class="promo-bar" id="promoBar">
-  <div class="wrap promo-in">
-    <a class="promo-txt" href="members.html#promo">Подпишитесь на наш Instagram — подарим одно видео бесплатно.</a>
-    <a class="promo-btn" href="members.html#promo">Получить</a>
-    <button class="promo-x" id="promoClose" type="button" aria-label="Закрыть">×</button>
-  </div>
-</div>
-<script>
-(function () {
-	try { if (localStorage.getItem("gn_promo_hide") === "1") document.getElementById("promoBar").classList.add("off") } catch (e) {}
-	document.getElementById("promoClose").addEventListener("click", function () {
-		document.getElementById("promoBar").classList.add("off")
-		try { localStorage.setItem("gn_promo_hide", "1") } catch (e) {}
-	})
-})()
-</script>
 	<header class="site-header">
 	  <div class="wrap nav">
 	    <a class="brand" href="index.html"><span class="brand-mark" id="brandMark">GN</span> FinTrust</a>
 	    <nav class="nav-links" id="siteNav">
+      <a href="index.html">Главная</a>
 	      <a href="catalog.html" aria-current="page">Каталог</a>
 	      <a href="meet.html">Запись на встречу</a>
-	      <a href="gntools.html">GN Tools <span class="beta-tag">БЕТА</span></a>
+	      <a href="gntools.html">GN Tools</a>
 	    </nav>
 	    <div class="nav-tools">
 	      <div class="lang-slider" id="langSlider" title="Русский / Кыргызча"><span class="lbl l">RU</span><span class="lbl r">KG</span><span class="knob" id="langKnob">RU</span></div>
@@ -202,9 +177,8 @@
 <main>
   <div class="cat-head">
     <div class="wrap">
-      <span class="kicker fade-up" style="--fd:0s">Каталог</span>
-      <h1 class="words">Вебинары и <span class="grad">курсы</span></h1>
-      <p class="fade-up">Вебинары и курсы по налогам, учёту и деньгам в бизнесе. У каждого материала есть бесплатный анонс — смотрите прямо на сайте.</p>
+      <h1 class="page-title">Вебинары и <span>курсы</span></h1>
+      <p class="page-summary">Перед покупкой посмотрите бесплатный анонс.</p>
     </div>
   </div>
 
@@ -238,21 +212,11 @@
     </div>
   </section>
 
-  <!-- Under the grid: a black band whose words light up while you scroll -->
-  <section class="band">
-    <div class="wrap">
-      <p class="band-lit">Не знаете, с чего начать? <span class="hl">Эксперт разберёт вашу ситуацию</span> и подскажет, какой материал подойдёт именно вам.</p>
-      <div class="band-cta">
+  <div class="wrap"><div class="help-links">
         <a class="btn btn-primary" href="meet.html">Записаться на консультацию</a>
         <a class="link-more" href="https://wa.me/996500797441" target="_blank" rel="noopener">Написать в WhatsApp</a>
-      </div>
-    </div>
-  </section>
+      </div></div>
 </main>
-
-<a class="fab-wa" href="https://wa.me/996500797441" target="_blank" rel="noopener" aria-label="WhatsApp" title="Написать в WhatsApp">
-  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#25D366" d="M16 2.7C8.7 2.7 2.7 8.7 2.7 16c0 2.4.6 4.6 1.8 6.6L2.7 29.3l6.9-1.8c1.9 1.1 4.1 1.6 6.4 1.6 7.3 0 13.3-6 13.3-13.3S23.3 2.7 16 2.7z"/><path fill="#fff" d="M12.1 9.6c-.3-.6-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.8c.2.3 2.6 4.1 6.3 5.6 3.1 1.2 3.7 1 4.4.9.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.6.2-1.7-.1-.1-.3-.2-.7-.4-.4-.2-2.1-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-.9 1.2-1.1 1.4-.2.2-.4.3-.8.1-.4-.2-1.5-.6-2.9-1.8-1.1-1-1.8-2.1-2-2.5-.2-.4 0-.6.2-.7.2-.2.4-.4.5-.7.2-.2.2-.4.3-.7.1-.3.1-.5 0-.7-.1-.2-.8-1.9-1.2-2.9z"/></svg>
-</a>
 
 <footer class="site-footer">
   <div class="wrap foot">
@@ -265,6 +229,7 @@
       <a href="meet.html">Запись на встречу</a>
       <a href="gntools.html">GN Tools</a>
       <a href="login.html">Мой кабинет</a>
+      <a href="members.html#promo">Видео за подписку в Instagram</a>
     </div>
     <div class="foot-copy">
       <span>© 2026 GN FinTrust · Все права защищены</span>
@@ -296,7 +261,7 @@
 </div>
 
 <script src="catalog.js"></script>
-<script src="motion.js"></script>
+
 <script>
 var CAT = { products: [], loading: true, type: "all", q: "", sort: "new" }
 var TYPE_PLURAL = { webinar: "Вебинары", course: "Курсы" }
@@ -373,7 +338,9 @@ function renderCatalog() {
 	var showSearch = counts.all > 6 || !!CAT.q || CAT.sort !== "new"
 	tb.classList.toggle("no-tabs", !showTabs)
 	tb.classList.toggle("short", !showSearch)
-	tb.hidden = CAT.loading || !(showTabs || showSearch)
+	tb.hidden = CAT.loading || !all.length || !(showTabs || showSearch)
+	document.querySelector(".page-summary").hidden = !all.length
+	document.querySelector(".help-links").hidden = !all.length && !CAT.offline
 
 	var grid = document.getElementById("grid")
 	var found = document.getElementById("found")
@@ -416,10 +383,9 @@ function renderCatalog() {
 			var waText = GN_LANG === "ky"
 				? "Саламатсызбы! Каталогдо биринчи вебинарлар жана курстар чыкканда мага жазыңызчы."
 				: "Здравствуйте! Напишите мне, пожалуйста, когда в каталоге появятся первые вебинары и курсы."
-			none.innerHTML = '<div class="soon-art" aria-hidden="true"><i></i><i></i><i></i></div>' +
-				'<h2>Первые вебинары и курсы скоро появятся</h2>' +
-				'<p>Мы готовим материалы по налогам, учёту и деньгам в бизнесе. Напишите нам в WhatsApp — сообщим, как только откроем первый.</p>' +
-				'<a class="btn btn-primary" href="https://wa.me/996500797441?text=' + encodeURIComponent(waText) + '" target="_blank" rel="noopener">Сообщить о первых материалах</a>'
+			none.innerHTML = '<h2>Готовим первые занятия</h2>' +
+				'<p>Напишите нам в WhatsApp, и мы сообщим, когда откроется запись.</p>' +
+				'<div class="soon-actions"><a class="btn btn-primary" href="https://wa.me/996500797441?text=' + encodeURIComponent(waText) + '" target="_blank" rel="noopener">Узнать о старте в WhatsApp</a><a class="link-more" href="meet.html">Записаться на консультацию</a></div>'
 		} else {
 			none.innerHTML = '<h2>Ничего не нашли</h2><p>Попробуйте другое слово или посмотрите все материалы.</p><button class="btn btn-ghost" type="button" id="resetAll">Показать все</button>'
 		}
@@ -439,7 +405,7 @@ function renderCatalog() {
 		card.className = "pcard"
 		card.tabIndex = 0
 		card.setAttribute("role", "button")
-		card.style.animationDelay = Math.min(idx, 8) * 40 + "ms"
+		card.style.animationDelay = Math.min(idx, 4) * 30 + "ms"
 		card.innerHTML =
 			'<div class="pthumb t-' + encodeURIComponent(p.type || "") + '"><span class="play">▶</span><span class="hint">Смотреть анонс</span></div>' +
 			'<div class="pbody"><span class="ptype t-' + encodeURIComponent(p.type || "") + '"></span><h3></h3><p></p>' +
