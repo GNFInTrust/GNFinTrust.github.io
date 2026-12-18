@@ -35,9 +35,17 @@
   .wrap.gt{max-width:1200px}
 
   .gt-hero{padding-block:var(--mast);background:var(--ice)}
-  .gt-hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:6%}
+  .gt-hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;align-items:start;gap:6%}
   .gt-hero .copy{min-width:0}
-  .platform{display:flex;align-items:center;gap:12px;color:var(--slate);font-size:var(--label);margin-bottom:16px}
+  .gt-hero h1{font-size:clamp(38px,5vw,72px);margin-bottom:22px}
+  .gt-hero .lede{max-width:40ch;font-size:clamp(17px,1.45vw,21px)}
+  .preview-tools{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:12px clamp(12px,2vw,24px);border-top:1px solid var(--line);font-size:14px;color:var(--slate)}
+  .preview-tools select{font:inherit;font-weight:550;color:var(--ink);border:1px solid var(--line-strong);background:white;border-radius:8px;min-height:42px;padding-inline:8px}
+  .export tbody{vertical-align:top}
+  .export td{white-space:nowrap}
+  .export td:last-child{white-space:normal}
+
+  .platform{display:flex;align-items:center;gap:12px;color:var(--slate);font-size:14px;margin-top:16px}
   .badge{display:inline-block;font-size:12px;font-weight:600;line-height:1;padding:5px 8px;border-radius:var(--radius-xs);background:var(--paper);color:var(--slate)}
   .badge.green{background:var(--green-soft);color:var(--green)}
   .lede{color:var(--slate);font-size:var(--lead);line-height:1.6;margin:0 0 30px}
@@ -47,14 +55,14 @@
   .cta .license{color:var(--slate);font-size:var(--label);text-decoration:underline;text-underline-offset:4px;padding-block:10px}
   .cta .license:hover{color:var(--red)}
 
-  .export{min-width:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:white;box-shadow:0 16px 40px #2334501c}
-  .export figcaption{background:#173e37;color:white;display:flex;align-items:center;gap:10px;padding:20px 24px;font-size:1rem;font-weight:600}
-  .export figcaption svg{flex:none;color:#a0efd1}
-  .export figcaption small{margin-left:auto;color:#d2eee4;font-weight:450;font-size:var(--caption)}
+  .export{min-width:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:white;box-shadow:0 8px 30px #1232580c;align-self:start}
+  .export figcaption{color:var(--ink);display:flex;align-items:center;gap:10px;padding:20px 24px;font-size:1rem;font-weight:600}
+  .export figcaption svg{flex:none;color:var(--green)}
+  .export figcaption small{margin-left:auto;color:var(--slate);font-weight:450;font-size:var(--caption)}
   .export table{border-collapse:collapse;width:100%;font-size:15px;text-align:left}
-  .export :is(th,td){padding:14px 24px;border-top:1px solid var(--line)}
-  .export :is(th,td)+:is(th,td){border-left:1px solid var(--line)}
-  .export th{font-size:var(--caption);color:var(--slate);font-weight:500;background:#eff7f4}
+  .export :is(th,td){padding:15px clamp(10px,1.7vw,24px);border-top:1px solid var(--line)}
+
+  .export th{font-size:var(--caption);color:var(--slate);font-weight:500;background:var(--paper)}
   .export tr{transition:background .22s}
   .export tbody tr:hover{background:var(--paper)}
   .export td:last-child{color:var(--green);font-size:14px}
@@ -91,8 +99,22 @@
 
   /* Installation and task instructions */
   #dl2{margin-top:18px}
-  .how{display:grid;gap:32px}
-  .how .card{display:grid;grid-template-columns:1fr 2fr;gap:24px 48px;padding:36px 0 0;border-top:1px solid var(--line-strong);border-radius:0;background:none}
+  .how{display:grid;gap:0}
+  .guide{border-top:1px solid var(--line-strong)}
+  .guide summary{font-size:clamp(18px,1.6vw,22px);font-weight:550;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:24px}
+  .guide summary::-webkit-details-marker{display:none}
+  .guide summary::after{content:"+";font:400 28px var(--body)}
+  .guide[open] summary::after{content:"−"}
+  .guide .steps{max-width:760px}
+  .how .guide .note{max-width:760px;margin-block:20px 32px}
+  #features{background:white}
+  #features .sec-head{max-width:none}
+  #features h2{font-size:clamp(26px,3vw,42px)}
+  #install{background:var(--paper)}
+  #install .verify,#prices{background:white}
+  #prices .card{background:var(--paper)}
+
+  .how .card{display:grid;grid-template-columns:1fr 2fr;gap:24px 48px;padding:36px 0;border-top:1px solid var(--line-strong);border-radius:0;background:none}
   .how .note{grid-column:2;margin:0;padding:0;font-size:14px;color:var(--slate)}
   .card{background:var(--paper);border-radius:var(--radius);padding:30px}
   .sec.soft .card{background:#fff}
@@ -153,7 +175,9 @@
     .gt-hero .wrap{gap:28px}
     .export figcaption{padding:14px 10px;font-size:var(--caption);gap:6px}
     .export table,.export td:last-child,.export figcaption small{font-size:clamp(13px,3.6vw,14px)}
-    .export :is(th,td){padding:14px 10px}
+    .export :is(th,td){padding:14px clamp(5px,2vw,10px)}
+    .preview-tools{font-size:13px}
+    .platform{justify-content:center;margin-top:8px}
     .export figcaption svg{width:17px}
   }
 </style>
@@ -187,16 +211,24 @@
   <section class="gt-hero">
     <div class="wrap gt">
       <div class="copy">
-        <p class="platform">Программа для Windows <span class="badge">Бета</span></p>
         <h1 class="page-title">GN Tools</h1>
         <p class="lede">Соберите контакты из WhatsApp, Instagram и Telegram в одну таблицу Excel. Подготовьте документы на отгрузку без повторного ввода данных.</p>
         <div class="cta">
           <a class="btn btn-primary btn-dl" id="dl" href="https://github.com/GNFinTrust/GNFinTrust.github.io/releases/download/gntools/GNTools.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Скачать GNTools.exe</a>
           <a class="license" href="GNTools-client/LICENSE" download="GN-Tools-MIT.txt">Скачать лицензию MIT</a>
         </div>
+        <p class="platform">Программа для Windows <span class="badge">Бета</span></p>
       </div>
       <figure class="export">
         <figcaption><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M10 9v12"/></svg>Контакты.xlsx <small>Пример выгрузки</small></figcaption>
+        <label class="preview-tools">Источник
+          <select id="sourceFilter">
+            <option value="">Все источники</option>
+            <option>WhatsApp</option>
+            <option>Instagram</option>
+            <option>Telegram</option>
+          </select>
+        </label>
         <table>
           <thead><tr><th scope="col">Имя</th><th scope="col">Источник</th><th scope="col">Статус</th></tr></thead>
           <tbody>
@@ -252,24 +284,24 @@
             <li><span>Откройте ярлык GN Tools и войдите с почтой и паролем от этого сайта. Пробные токены начислятся сами.</span></li>
           </ol>
         </div>
-        <div class="card">
-          <h3>Переписки → Excel</h3>
+        <details class="guide">
+          <summary>Переписки → Excel</summary>
           <ol class="steps">
             <li><span>Выберите сервис (WhatsApp, Instagram или Telegram), браузер Chrome или Brave и файл Excel.</span></li>
             <li><span><strong>WhatsApp:</strong> отсканируйте QR-код телефоном. <strong>Instagram, Telegram:</strong> войдите в открывшемся окне.</span></li>
             <li><span>Контакты появятся в таблице внутри GN Tools и в Excel.</span></li>
           </ol>
           <div class="note"><strong>Кнопки WhatsApp:</strong> «Остановить» — пауза; «Прочитать всё заново» — пройти чаты снова; «Заполнить пустые поля» — дозаполнить строки.</div>
-        </div>
-        <div class="card">
-          <h3>Документы на отгрузку</h3>
+        </details>
+        <details class="guide">
+          <summary>Документы на отгрузку</summary>
           <ol class="steps">
             <li><span>Откройте вкладку «Документы» → «Открыть документы».</span></li>
             <li><span>Заполните вкладку «Данные»: товары, отправитель, получатель, транспорт. Остальное заполнится само.</span></li>
             <li><span>Откройте нужный документ и нажмите Ctrl+P.</span></li>
           </ol>
           <div class="note">Токены списываются один раз, при открытии папки документов. Дальше печатайте без ограничений.</div>
-        </div>
+        </details>
       </div>
       <details class="verify">
         <summary>Как проверить установщик?</summary>
@@ -346,6 +378,12 @@
 <script src="catalog.js"></script>
 
 <script>
+document.getElementById("sourceFilter").addEventListener("change", function () {
+  for (const row of document.querySelectorAll(".export tbody tr")) {
+    row.hidden = !!this.value && row.cells[1].textContent !== this.value
+  }
+})
+
 var G = { url: "", tokensAmount: 50, tokensPrice: 500 }
 
 function renderG() {
