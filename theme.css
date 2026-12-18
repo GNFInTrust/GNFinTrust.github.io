@@ -1,14 +1,14 @@
 :root{
-  --title:clamp(1.875rem,5vw,3.75rem);
+  --title:clamp(1.75rem,1.12rem + 2.9vw,3.5rem);
   --mast:clamp(36px,4.8vw,74px);
   --ledger-shadow:0 12px 36px #2334500d;
   --section-title:clamp(2rem,1.5rem + 1.9vw,3.125rem);
   --subhead:clamp(1.25rem,1.05rem + .5vw,1.5rem);
   --question:clamp(1.125rem,1rem + .42vw,1.375rem);
   --lead:clamp(1.0625rem,.96rem + .31vw,1.25rem);
-  --copy:clamp(1rem,.96rem + .14vw,1.125rem);
-  --label:.9375rem;
-  --caption:.875rem;
+  --copy:clamp(1rem,.94rem + .2vw,1.125rem);
+  --label:clamp(.9375rem,.88rem + .18vw,1.0625rem);
+  --caption:clamp(.875rem,.83rem + .15vw,1rem);
   --ice:#eaf1fa;
   --wine:#b21e38;
   --section:clamp(72px,48px + 6vw,144px);
@@ -277,6 +277,13 @@ body:has(> .site-footer){display:flex;flex-direction:column;min-height:100vh;min
 .page-title span{color:var(--red)}
 .page-heading h1{margin:0;line-height:1.15}
 .page-heading p{max-width:62ch;text-wrap:pretty}
+.section-intro{padding-block:clamp(18px,1rem + 1.5vw,44px) clamp(28px,2rem + 1vw,52px);gap:clamp(12px,1vw,18px)}
+.section-intro .back-home{display:inline-flex;align-items:center;gap:10px;min-height:44px;justify-self:start;font-size:var(--label);color:var(--slate)}
+.back-home svg{width:18px;height:18px;transition:transform .35s var(--ease)}
+.section-intro .back-home:hover{color:var(--red-dark)}
+.back-home:hover svg{transform:translateX(-4px)}
+.section-intro .page-summary{font-size:var(--copy);max-width:66ch}
+
 
 /* Optional color previews for the current tab. */
 :root[data-palette="pine"]{--ink:#102f2b;--slate:#405f59;--ice:#e4f3eb;--paper:#f4f8f6;--red:#08735a;--wine:#045546;--red-soft:#dff4eb;--red-border:#a8d8c5}

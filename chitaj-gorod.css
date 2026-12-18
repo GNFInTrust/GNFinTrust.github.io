@@ -48,7 +48,7 @@ body:has(.hero) .site-header{background:var(--pine)}
 .site-footer{background:white}
 .sort{margin-left:auto}
 .results{scroll-margin-top:calc(var(--header-h) + 100px)}
-.cat-head,.page,.gt-hero{padding-top:var(--group)}
+.gt-hero{padding-top:var(--group)}
 .pcard{border:0}
 .grid{gap:24px}
 .gt-hero,.sec:not(.soft),.questions,.site-footer{background:white}
