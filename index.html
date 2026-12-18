@@ -15,15 +15,15 @@
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com">
 <link rel="stylesheet" href="fonts/faces.css">
 <link rel="stylesheet" href="fonts/active.css">
-<title>GN FinTrust — вебинары, семинары и курсы</title>
-<meta name="description" content="GN FinTrust: вебинары, семинары и курсы по финансам без воды. Смотрите анонс, оставляйте заявку — логин пришлём в WhatsApp, на почту или в Telegram.">
+<title>GN FinTrust — налоги и учёт для бизнеса</title>
+<meta name="description" content="Консультации и обучение по налогам и бухгалтерскому учёту для предпринимателей. Онлайн и в Бишкеке.">
 <link rel="canonical" href="https://fintrust.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GN FinTrust">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://fintrust.dev/">
-<meta property="og:title" content="GN FinTrust — вебинары, семинары и курсы">
-<meta property="og:description" content="GN FinTrust: вебинары, семинары и курсы по финансам без воды. Смотрите анонс, оставляйте заявку — логин пришлём в WhatsApp, на почту или в Telegram.">
+<meta property="og:title" content="GN FinTrust — налоги и учёт для бизнеса">
+<meta property="og:description" content="Консультации и обучение по налогам и бухгалтерскому учёту для предпринимателей. Онлайн и в Бишкеке.">
 <meta property="og:image" content="https://fintrust.dev/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -33,16 +33,20 @@
   main .wrap{max-width:1200px}
   .hero{background:var(--ice)}
   .intro{text-align:center;padding-block:clamp(64px,7.6vw,124px)}
-  h1{font-size:clamp(2rem,.85rem + 6vw,5.6rem);line-height:1.09;letter-spacing:-.035em;text-wrap:balance}
+  h1{font-size:clamp(1.875rem,.65rem + 6vw,5rem);line-height:1.09;letter-spacing:-.035em;text-wrap:balance}
   h1 span{display:block;color:var(--red)}
-  h1:lang(ky){font-size:clamp(1.75rem,.7rem + 5.6vw,5.25rem)}
+  h1:lang(ky){font-size:clamp(1.875rem,.75rem + 6vw,5rem)}
   .intro p{margin:clamp(22px,2.2vw,32px) auto 0;max-width:54ch;font-size:var(--lead);line-height:1.55;color:var(--slate);text-wrap:balance}
   .actions{margin-top:clamp(28px,3vw,40px)}
-  .actions a{font-size:clamp(.875rem,4vw,1.0625rem);padding-inline:clamp(14px,3vw,28px)}
+  .actions a{font-size:clamp(.9375rem,.86rem + .3vw,1.0625rem);padding-inline:clamp(14px,3vw,28px)}
   .prep{display:grid;grid-template-columns:2fr 3fr;gap:clamp(24px,7vw,112px);padding-block:var(--section);border-bottom:1px solid var(--line-strong)}
-  .prep h2{font-size:clamp(25px,2.6vw,38px);line-height:1.2;text-wrap:balance;letter-spacing:-.025em}
-  .prep p{color:var(--slate);font-size:clamp(17px,1.45vw,20px);line-height:1.6;text-wrap:pretty}
-  .prep blockquote{font-size:clamp(19px,1.7vw,24px);line-height:1.5;margin:24px 0 0;padding-left:20px;border-left:3px solid var(--red);text-wrap:pretty}
+  .prep h2{font-size:var(--section-title);font-family:var(--display);font-weight:var(--display-weight);margin-bottom:20px}
+  .prep ol{list-style:decimal;padding-left:1.75em;text-align:left}
+  .prep li{padding-left:.5em}
+  .prep li::marker{color:var(--red);font-weight:620;font-variant-numeric:tabular-nums}
+  .prep li+li{margin-top:clamp(22px,2vw,32px)}
+  .prep h3{font-size:var(--subhead);margin-bottom:7px}
+  .prep p{color:var(--slate);line-height:1.55;text-wrap:pretty;max-width:60ch}
   @media(max-width:760px){
     .prep{grid-template-columns:1fr;gap:20px}
     .intro p{max-width:38ch}
@@ -172,11 +176,18 @@
     </div>
   </div>
   <section class="wrap prep">
-    <h2>Как подготовиться к консультации</h2>
     <div>
-      <p>При записи расскажите, чем занимаетесь и что хотите выяснить. Если вопрос об отчётности, укажите период. Вот пример:</p>
-      <blockquote>«Я открыл ИП в марте и пока ничего не продал. Нужно ли сдавать отчёт за первый квартал?»</blockquote>
+      <h2>Как мы работаем</h2>
+      <a class="guide-link" href="about.html">О компании и обучении</a>
     </div>
+    <ol>
+      <li><h3>Вы выбираете время</h3>
+        <p>Укажите, как вам удобнее встретиться: онлайн или лично в Бишкеке. Выберите дату и время по Бишкеку.</p></li>
+      <li><h3>Мы подтверждаем встречу</h3>
+        <p>Оставьте контакт для связи. Мы напишем вам в WhatsApp, Telegram или на почту и согласуем время.</p></li>
+      <li><h3>Вместе разбираем ваш вопрос</h3>
+        <p>Например, если вы впервые сдаёте отчёт, разберём, за какой период его подать и какие данные для этого нужны.</p></li>
+    </ol>
   </section>
   <section id="team">
     <div class="wrap">
@@ -240,6 +251,7 @@
       <p>Вебинары, семинары и курсы по финансам и бухгалтерии.</p>
     </div>
     <div class="foot-links">
+      <a href="about.html">О компании</a>
       <a href="catalog.html">Каталог</a>
       <a href="meet.html">Запись на встречу</a>
       <a href="gntools.html">GN Tools</a>
@@ -262,72 +274,6 @@
 </div>
 
 <script src="catalog.js"></script>
-<script type="module">
-  try {
-    const { firebaseConfig } = await import("./firebase-config.js")
-    if (firebaseConfig.apiKey.startsWith("PASTE_")) throw new Error("not configured")
-    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js")
-    const authMod = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js")
-    const fsMod = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js")
-    const app = initializeApp(firebaseConfig)
-
-    const auth = authMod.getAuth(app)
-    const db = fsMod.getFirestore(app)
-    const navAdmin = document.getElementById("navAdmin")
-    const navLogin = document.getElementById("navLogin")
-    const navSignup = document.getElementById("navSignup")
-    const navOut = document.getElementById("navOut")
-    authMod.onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        navLogin.textContent = "Кабинет"
-        navLogin.href = "members.html"
-        navSignup.style.display = "none"
-        navOut.style.display = ""
-        localStorage.setItem("gn_auth", "1")
-        localStorage.setItem("gn_email", user.email || "")
-        try {
-          const u = await fsMod.getDoc(fsMod.doc(db, "users", user.uid))
-          const isAdmin = u.exists() && u.data().admin === true
-          navAdmin.style.display = isAdmin ? "" : "none"
-          localStorage.setItem("gn_admin", isAdmin ? "1" : "0")
-        } catch (x) { navAdmin.style.display = "none"; localStorage.setItem("gn_admin", "0") }
-      } else {
-        navLogin.textContent = "Вход"
-        navLogin.href = "login.html"
-        navSignup.style.display = ""
-        navOut.style.display = "none"
-        navAdmin.style.display = "none"
-        localStorage.setItem("gn_auth", "0")
-        localStorage.setItem("gn_admin", "0")
-        localStorage.removeItem("gn_email")
-      }
-    })
-    navOut.addEventListener("click", async (e) => {
-      e.preventDefault()
-      localStorage.setItem("gn_auth", "0")
-      localStorage.setItem("gn_admin", "0")
-      localStorage.removeItem("gn_email")
-      await authMod.signOut(auth)
-    })
-
-    const adminModal = document.getElementById("adminModal")
-    const adminFrame = document.getElementById("adminFrame")
-    navAdmin.addEventListener("click", (e) => {
-      e.preventDefault()
-      if (!adminFrame.src) adminFrame.src = "admin.html"
-      adminModal.classList.add("on")
-      requestAnimationFrame(() => adminModal.classList.add("show"))
-      document.body.style.overflow = "hidden"
-    })
-    function closeAdmin() {
-      adminModal.classList.remove("show")
-      document.body.style.overflow = ""
-      setTimeout(() => adminModal.classList.remove("on"), 250)
-    }
-    document.getElementById("adminClose").addEventListener("click", closeAdmin)
-    adminModal.addEventListener("click", (e) => { if (e.target === adminModal) closeAdmin() })
-
-  } catch (e) { /* без Firebase шапка остаётся как есть */ }
-</script>
+<script type="module" src="site-account.js"></script>
 </body>
 </html>

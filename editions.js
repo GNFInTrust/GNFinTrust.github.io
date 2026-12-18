@@ -7,7 +7,11 @@
   function saved() {
     try { return localStorage.getItem(key) } catch { return null }
   }
+  let selection
   function apply(value) {
+    selection = ids.includes(value) ? value : "default"
+    root.toggleAttribute("data-main", selection === "default" && value !== "legacy")
+    if (root.hasAttribute("data-main")) value = "signal"
     if (ids.includes(value)) root.dataset.edition = value
     else delete root.dataset.edition
   }
@@ -15,19 +19,21 @@
   // changes the user's saved preference across browser sessions.
   const tabKey = "gn_design_preview"
   const preview = url.searchParams.get("design")
-  const legacy = url.searchParams.has("palette") || url.searchParams.has("ui")
+  const legacy = ["pine","cobalt","plum","original"].includes(url.searchParams.get("palette")) || url.searchParams.get("ui") === "chitaj-gorod"
   let design = saved()
   try {
     if (ids.includes(preview) || preview === "default") {
       sessionStorage.setItem(tabKey, preview)
       sessionStorage.removeItem("gn_ui")
       sessionStorage.removeItem("gn_palette")
-    } else if (legacy) {
+    } else if (url.searchParams.get("ui") === "default" && !legacy) {
       sessionStorage.setItem(tabKey, "default")
+    } else if (legacy) {
+      sessionStorage.setItem(tabKey, "legacy")
     }
     design = sessionStorage.getItem(tabKey) || design
   } catch {}
-  apply(ids.includes(preview) ? preview : design)
+  apply(ids.includes(preview) || preview === "default" ? preview : legacy ? "legacy" : design)
 
   window.addEventListener("DOMContentLoaded", () => {
     const ky = window.GN_LANG === "ky" || root.lang === "ky"
@@ -48,7 +54,7 @@
           <span class="design-sample" aria-hidden="true"><i></i><b>GN</b><em></em></span>
           <strong>${String.fromCharCode(65+i)} · ${names[i]}</strong>
         </button>`).join("")}</div>
-      <button type="button" data-choice="default">${ky ? "Баштапкы дизайн" : "Исходный дизайн"}</button>`
+      <button type="button" data-choice="default">${ky ? "Негизги дизайн" : "Основной дизайн"}</button>`
     document.body.append(modal)
     modal.querySelector(".design-close").onclick = () => modal.close()
     modal.addEventListener("click", e => {
@@ -88,7 +94,7 @@
       button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3a9 9 0 1 0 0 18c2 0 2.8-1.6 1.7-3.1-1.5-2.2-.4-4.1 2.1-4.1H18c2.1 0 3-1.4 3-3C21 6.7 16.8 3 12 3Z"/><circle cx="7" cy="12" r=".7"/><circle cx="10" cy="8" r=".7"/><circle cx="15" cy="8" r=".7"/></svg>' + (iconOnly ? "" : label)
       button.onclick = () => {
         for (const item of modal.querySelectorAll("[data-choice]")) {
-          item.setAttribute("aria-pressed", String(item.dataset.choice === (root.dataset.edition || "default")))
+          item.setAttribute("aria-pressed", String(item.dataset.choice === selection))
         }
         modal.showModal()
       }
