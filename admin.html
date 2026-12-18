@@ -353,6 +353,7 @@
 </main>
 
 <script src="catalog.js"></script>
+<script src="calendar.js"></script>
 <script>
 // ---------- Состояние и рендер (работает и без Firebase — для предпросмотра) ----------
 var A = { orders: [], meetings: null, products: [], payment: { numbers: [], qrs: [] }, accounts: [], editingId: null, fb: null }
@@ -430,6 +431,9 @@ function renderMeetings() {
 		var when = String(m.createdAt || "").slice(0, 16).replace("T", " ")
 		var href = contactLink(m.method, m.contact)
 		var closed = m.status === "done"
+		var event = m.status === "confirmed" && meetingEvent(m,
+			"GN FinTrust — " + (MEET_KIND[m.kind] || "Встреча"),
+			m.place === "offline" ? "Бишкек" : "Онлайн", "Встреча подтверждена.")
 		return '<article class="req' + (closed ? " done" : "") + '">' +
 			'<div class="req-top"><span class="muted">Заявка от ' + esc(when) + '</span><span class="tag ' + (m.status === "new" ? "new" : "done") + '">' + esc(MEET_STATUS[m.status] || m.status) + "</span></div>" +
 			"<h3>" + esc(meetDay(m.date)) + " · " + esc(m.time) + " · " + esc(MEET_KIND[m.kind] || m.kind) + ", " + esc(MEET_PLACE[m.place] || m.place) + "</h3>" +
@@ -438,6 +442,7 @@ function renderMeetings() {
 			(m.note ? "<br>«" + esc(m.note) + "»" : "") + "</div>" +
 			'<div class="req-actions">' +
 			(m.status === "new" ? '<button class="btn btn-sm" data-mconfirm="' + esc(m._id) + '">Подтвердили</button> ' : "") +
+			(event ? '<a class="btn btn-sm" href="' + esc(event.href) + '" target="_blank" rel="noopener noreferrer">Добавить в Google Календарь</a> ' : "") +
 			(closed ? "" : '<button class="btn btn-ghost btn-sm" data-mdone="' + esc(m._id) + '">Встреча прошла</button> ') +
 			'<button class="btn btn-ghost btn-sm" data-mdel="' + esc(m._id) + '">Удалить</button></div></article>'
 	}).join("") + "</div>"

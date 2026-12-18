@@ -29,7 +29,7 @@
 <style>
   body{background:var(--paper)}
   .page{padding-top:var(--mast);background:linear-gradient(var(--ice) 340px,transparent 340px)}
-  .page .wrap{max-width:1000px}
+  .page .wrap{max-width:1160px}
   .page-head{margin-bottom:clamp(28px,3vw,46px)}
   .page .help-links{justify-content:center;border:0;padding-block:24px var(--group)}
   .book{box-shadow:var(--ledger-shadow);--radius:10px;--radius-sm:6px;--radius-xs:3px;--paper:#f3f4f6;scroll-margin-top:calc(var(--header-h) + 24px);margin:0 auto;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
@@ -102,23 +102,11 @@
   .hint{font-size:14px;color:var(--muted);margin-top:16px}
 
   /* День и время: месяц слева, свободные часы выбранного дня справа (как в Cal.com) */
-  .cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:36px;align-items:start}
-  .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-  .cal-head strong{font-family:var(--head);font-size:17px;font-weight:600;text-transform:capitalize}
-  .cal-nav{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--ink);font-size:20px;line-height:1;cursor:pointer;transition:background-color .2s ease}
-  .cal-nav:hover:not(:disabled){background:var(--paper)}
-  .cal-nav:disabled{color:#C7C7CC;cursor:default}
-  .cal-wd,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-  .cal-wd span{text-align:center;font-size:12px;font-weight:500;color:var(--muted);padding:4px 0}
-  .cal-grid .pick{height:46px;font-size:16px;font-weight:600;padding:0;position:relative;background:var(--paper);border-color:transparent}
-  .cal-grid .pick:hover:not(:disabled){border-color:var(--ink)}
-  .cal-grid .pick:disabled{background:transparent;color:#99999f;font-weight:400}
-  .cal-grid .pick.today::after{content:"";position:absolute;left:50%;bottom:7px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor}
-  .cal-grid .pick.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,24vw,310px);gap:clamp(20px,3vw,40px);align-items:start}
   .slots{scroll-margin-top:calc(var(--header-h) + 16px)}
   .slots-title{font-size:17px;font-weight:600;margin:0 0 12px;line-height:44px}
   .times{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .times .pick{height:46px;font-size:16px;font-weight:600}
+  .times .pick{height:clamp(50px,4.7vw,64px);font-size:16px;font-weight:600}
   .times-empty{grid-column:1/-1;font-size:15px;color:var(--muted);line-height:1.45}
   .add-cal{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
@@ -147,6 +135,10 @@
   .note{margin-top:18px;text-align:center;color:var(--muted);font-size:14px}
   @media (max-width:820px){
     .cal-wrap{grid-template-columns:1fr;gap:24px}
+    /* Phones: calendar first; after a day is picked its times replace the calendar */
+    #calWrap.has-day .cal{display:none}
+    #calWrap.has-day .other-day{display:inline-block}
+    #calWrap:not(.has-day) .slots{display:none}
     .times{grid-template-columns:repeat(3,1fr)}
     .kinds{grid-template-columns:1fr}
     .kinds .pick{padding-block:18px;min-height:0}
@@ -169,16 +161,10 @@
     .wiz-bar small{display:none}
     #selectedKind{display:block;font-size:14px;font-weight:500;color:var(--slate);margin-bottom:12px}
     .wiz-back{padding:8px 6px;font-size:14px}
-    /* Phones: calendar first; after a day is picked its times replace the calendar */
-    #calWrap.has-day .cal{display:none}
-    #calWrap.has-day .other-day{display:inline-block}
-    #calWrap:not(.has-day) .slots{display:none}
     .kinds .pick{min-height:0;padding:20px 32px 20px 14px;display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-items:center}
     .kinds .kico{grid-row:span 2;margin:0}
     .kinds{grid-template-columns:1fr;gap:20px}
     .kinds .pick.on::after{top:50%;margin-top:-10px}
-    .cal-wd,.cal-grid{gap:clamp(2px,1vw,6px)}
-    .cal-grid .pick{height:44px}
     .cal-head,.pane[data-step="2"] .hint{margin-inline:8px}
     .step .pane-top h2{margin:0}
     .slots .other-day{min-height:44px}
@@ -188,6 +174,7 @@
     .summary{flex-direction:column;gap:2px}
   }
 </style>
+<link rel="stylesheet" href="calendar.css">
 <script defer src="ui.js"></script>
 </head>
 <body>
@@ -272,7 +259,7 @@
             <div class="times" id="mTimes" data-group="time"></div>
           </div>
         </div>
-        <p class="hint">Показано только свободное время. Нужен другой день — напишите об этом в комментарии.</p>
+        <p class="hint" id="availability">Показано только свободное время. Нужен другой день — напишите об этом в комментарии.</p>
         <div class="err" id="mErr2" role="alert"></div>
       </section>
       <section class="step pane" data-step="3">
@@ -302,7 +289,7 @@
         <p>Подтвердим день и время и напишем вам сюда: <span id="mOkMethod">WhatsApp</span>.</p>
         <span class="when" id="mOkWhen"></span>
         <div class="add-cal">
-          <a class="btn btn-ghost btn-sm" id="mGcal" href="#" target="_blank" rel="noopener">Добавить в Google Календарь</a>
+          <a class="btn btn-primary" id="mGcal" href="#" target="_blank" rel="noopener">Добавить в Google Календарь</a>
           <a class="btn btn-ghost btn-sm" id="mIcs" href="#" download="gn-fintrust.ics">Скачать .ics</a>
         </div>
       </div>
@@ -342,6 +329,7 @@
 </div>
 
 <script src="catalog.js"></script>
+<script src="calendar.js"></script>
 
 
 <script>
@@ -358,54 +346,15 @@
 	var KIND_RU = { consult: "Консультация", seminar: "Семинар", webinar: "Вебинар" }
 	var PLACE_RU = { online: "Онлайн", offline: "Очно в Бишкеке" }
 	var METHOD_RU = { WhatsApp: "WhatsApp", Telegram: "Telegram", Email: "почту" }
-	var WD = KY ? ["жк", "дш", "шш", "шр", "бш", "жм", "иш"] : ["вс", "пн", "вт", "ср", "чт", "пт", "сб"]
-	var MON = KY ? ["янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"]
-		: ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"]
-	var MONTHS = KY ? ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"]
-		: ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"]
-	var DAYS = 60 // на сколько дней вперёд можно записаться
-	var HOURS = [10, 11, 12, 13, 14, 15, 16, 17, 18]
-	var busy = {} // занятые слоты "ГГГГ-ММ-ДД_ЧЧ:ММ" — приходят из коллекции busy
 	function t(s) { return (KY && KY_DICT[s]) || s }
-	function pad(n) { return (n < 10 ? "0" : "") + n }
-	function ymd(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) }
-	function parse(v) { var p = v.split("-"); return new Date(+p[0], p[1] - 1, +p[2]) }
-	function nice(v) { var d = parse(v); return WD[d.getDay()] + ", " + d.getDate() + " " + MON[d.getMonth()] }
-
-	var days = document.getElementById("mDays")
-	var times = document.getElementById("mTimes")
-	var now = new Date()
-	var first = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) // запись — с завтрашнего дня
-	var last = new Date(now.getFullYear(), now.getMonth(), now.getDate() + DAYS)
-	var view = new Date(first.getFullYear(), first.getMonth(), 1)
-	function slotId(date, time) { return date + "_" + time }
-	function freeHours(date) { return HOURS.filter(function (h) { return !busy[slotId(date, pad(h) + ":00")] }) }
-
-	// Пн первым, как в календарях в Кыргызстане и России
-	document.getElementById("calWd").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(function (i) { return "<span>" + WD[i] + "</span>" }).join("")
-
-	function renderMonth() {
-		document.getElementById("calTitle").textContent = MONTHS[view.getMonth()] + " " + view.getFullYear()
-		document.getElementById("calPrev").disabled = view <= new Date(first.getFullYear(), first.getMonth(), 1)
-		document.getElementById("calNext").disabled = new Date(view.getFullYear(), view.getMonth() + 1, 1) > last
-		days.innerHTML = ""
-		var lead = (view.getDay() + 6) % 7
-		for (var i = 0; i < lead; i++) days.appendChild(document.createElement("span"))
-		var count = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate()
-		for (var n = 1; n <= count; n++) {
-			var d = new Date(view.getFullYear(), view.getMonth(), n)
-			var v = ymd(d)
-			var b = document.createElement("button")
-			b.type = "button"
-			b.className = "pick" + (v === ymd(now) ? " today" : "") + (v === M.date ? " on" : "")
-			b.setAttribute("data-v", v)
-			b.setAttribute("aria-pressed", v === M.date ? "true" : "false")
-			b.setAttribute("aria-label", nice(v))
-			b.textContent = n
-			b.disabled = d < first || d > last || !freeHours(v).length
-			days.appendChild(b)
-		}
-	}
+	const calendar = bookingCalendar(() => M.date, () => {
+		M.date = M.time = ""
+		calWrap.classList.remove("has-day")
+		renderTimes()
+		summary()
+	})
+	const { days, nice, freeHours, slotId, busy, renderMonth } = calendar
+	const times = document.getElementById("mTimes")
 	function renderTimes() {
 		var title = document.getElementById("slotsTitle")
 		times.innerHTML = ""
@@ -421,8 +370,7 @@
 			times.innerHTML = '<p class="times-empty">' + t("На этот день свободного времени нет") + "</p>"
 			return
 		}
-		free.forEach(function (h) {
-			var v = pad(h) + ":00"
+		free.forEach(function (v) {
 			var tb = document.createElement("button")
 			tb.type = "button"
 			tb.className = "pick" + (v === M.time ? " on" : "")
@@ -432,16 +380,21 @@
 			times.appendChild(tb)
 		})
 	}
-	document.getElementById("calPrev").addEventListener("click", function () { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); renderMonth() })
-	document.getElementById("calNext").addEventListener("click", function () { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); renderMonth() })
-
-	// Модуль Firebase присылает сюда занятые слоты (и при каждом изменении)
-	window.gnMeetBusy = function (list) {
-		busy = {}
-		list.forEach(function (id) { busy[id] = true })
-		if (M.date && M.time && busy[slotId(M.date, M.time)]) M.time = ""
-		if (M.date && !freeHours(M.date).length) { M.date = ""; M.time = "" }
-		renderMonth(); renderTimes(); summary()
+	window.watchBookings = function (db, fs) {
+		calendar.watch(db, fs, function () {
+			if (document.getElementById("mSend").disabled) return
+			if (M.date && M.time && busy.has(slotId(M.date, M.time))) {
+				slotTaken()
+				return
+			}
+			if (M.date && !calendar.valid(M.date)) {
+				M.date = ""
+				calWrap.classList.remove("has-day")
+				showConflict()
+			}
+			renderTimes()
+			summary()
+		})
 	}
 
 	function select(group, value) {
@@ -452,8 +405,8 @@
 			c.setAttribute("aria-pressed", on ? "true" : "false")
 		})
 	}
-	function whenText() {
-		return t(KIND_RU[M.kind]) + " · " + t(PLACE_RU[M.place]).toLowerCase() + " · " + nice(M.date) + " · " + M.time
+	function whenText(r = M) {
+		return t(KIND_RU[r.kind]) + " · " + t(PLACE_RU[r.place]).toLowerCase() + " · " + nice(r.date) + " · " + r.time
 	}
 	// ---- Шаги: показываем по одному, следующий выезжает поверх предыдущего ----
 	var step = 1, reached = 1
@@ -473,7 +426,7 @@
 		// Не листаем страницу вниз: если карточка ушла вверх за край — возвращаем её начало в кадр
 		var book = document.getElementById("book")
 		var top = book.getBoundingClientRect().top
-		if (top < 0) window.scrollBy({ top: top - 80, behavior: "smooth" })
+		if (top < 0) book.scrollIntoView({ block: "start" })
 		var h = document.querySelector('.pane[data-step="' + n + '"] h2')
 		if (h) h.focus({ preventScroll: true })
 	}
@@ -525,6 +478,7 @@
 		var group = pick.parentNode.getAttribute("data-group")
 		if (!group) return
 		select(group, pick.getAttribute("data-v"))
+		if (group === "date" || group === "time") document.getElementById("mErr2").style.display = "none"
 		if (group === "date") {
 			M.time = ""
 			renderTimes()
@@ -538,7 +492,7 @@
 		}
 		// Выбор формата и времени сразу открывает следующий шаг — даём глазу увидеть отметку
 		if (group === "kind") setTimeout(function () { go(2) }, 160)
-		if (group === "time") setTimeout(function () { go(3) }, 160)
+		if (group === "time") setTimeout(function () { if (step === 2 && M.time) go(3) }, 160)
 		if (group === "kind") {
 			// Вебинар проходит только онлайн
 			var offline = document.querySelector('[data-group="place"] [data-v="offline"]')
@@ -566,19 +520,12 @@
 	}
 
 	// Ссылки «добавить в календарь». Бишкек — UTC+6 без перехода на летнее время.
-	function utcStamp(date, time, addH) {
-		var p = date.split("-"), h = +time.slice(0, 2)
-		var d = new Date(Date.UTC(+p[0], p[1] - 1, +p[2], h - 6 + (addH || 0), 0, 0))
-		return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "")
-	}
 	function calLinks(r) {
 		var title = "GN FinTrust — " + t(KIND_RU[r.kind]).toLowerCase()
 		var details = t("Ждёт подтверждения. Мы напишем вам в") + " " + r.method + "."
 		var where = r.place === "offline" ? t("Бишкек") : t("Онлайн")
-		var start = utcStamp(r.date, r.time), end = utcStamp(r.date, r.time, 1)
-		document.getElementById("mGcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
-			"&text=" + encodeURIComponent(title) + "&dates=" + start + "/" + end +
-			"&details=" + encodeURIComponent(details) + "&location=" + encodeURIComponent(where)
+		const { start, end, href } = meetingEvent(r, title, where, details)
+		document.getElementById("mGcal").href = href
 		var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//GN FinTrust//meet//RU", "BEGIN:VEVENT",
 			"UID:" + start + "-" + Math.random().toString(36).slice(2) + "@fintrust.dev",
 			"DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""),
@@ -588,12 +535,15 @@
 	}
 
 	function slotTaken() {
-		busy[slotId(M.date, M.time)] = true
+		busy.add(slotId(M.date, M.time))
 		M.time = ""
+		if (!freeHours(M.date).length) M.date = ""
+		calWrap.classList.toggle("has-day", !!M.date)
 		renderMonth(); renderTimes(); summary()
-		// Возвращаем на шаг со временем и показываем, что случилось
 		go(2)
-		calWrap.classList.add("has-day")
+		showConflict()
+	}
+	function showConflict() {
 		var err = document.getElementById("mErr2")
 		err.textContent = t("Это время только что заняли — выберите другое.")
 		err.style.display = "block"
@@ -679,18 +629,25 @@
 			return
 		}
 		document.getElementById("mOkMethod").textContent = t(METHOD_RU[r.method])
-		document.getElementById("mOkWhen").textContent = whenText()
+		document.getElementById("mOkWhen").textContent = whenText(r)
 		calLinks(r)
 		var book = document.getElementById("book")
 		book.classList.add("sent")
 		book.scrollIntoView({ behavior: "smooth", block: "center" })
 	})
-	renderMonth()
 	renderTimes()
 	document.querySelector('.pane[data-step="1"]').classList.add("active")
-	var initialKind = new URLSearchParams(location.search).get("kind")
+	const params = new URLSearchParams(location.search)
+	var initialKind = params.get("kind")
 	if (initialKind === "consult" || initialKind === "seminar") {
 		select("kind", initialKind)
+		const date = params.get("date")
+		if (calendar.valid(date)) {
+			M.date = date
+			calendar.showMonth(date)
+			renderTimes()
+			calWrap.classList.add("has-day")
+		}
 		go(2)
 	}
 	summary()
@@ -708,13 +665,7 @@
     const db = fsMod.getFirestore(app)
     window.GN_FB = { db, fsMod }
     // Занятые слоты: только дата и время, без данных о людях. Обновляются вживую.
-    const d0 = new Date(Date.now() + 864e5)
-    const from = d0.getFullYear() + "-" + String(d0.getMonth() + 1).padStart(2, "0") + "-" + String(d0.getDate()).padStart(2, "0")
-    fsMod.onSnapshot(
-      fsMod.query(fsMod.collection(db, "busy"), fsMod.where("date", ">=", from)),
-      (snap) => { const ids = []; snap.forEach((d) => ids.push(d.id)); window.gnMeetBusy(ids) },
-      () => { /* правила ещё не опубликованы — просто не показываем занятость */ }
-    )
+    window.watchBookings(db, fsMod)
     const navAdmin = document.getElementById("navAdmin")
     const navLogin = document.getElementById("navLogin")
     const navSignup = document.getElementById("navSignup")
