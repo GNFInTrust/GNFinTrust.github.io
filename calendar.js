@@ -61,9 +61,10 @@ function bookingCalendar(selectedDate, onNavigate) {
       if (onChange) onChange()
       renderMonth()
     }, () => {
-      // Confirmation still checks the slot atomically if the live feed is unavailable.
-      const note = document.getElementById("availability")
-      if (note) note.textContent = ky ? "Бош убакытты арыз бергенде текшеребиз." : "Проверим свободное время при отправке заявки."
+      // Keep accepting preferred times for manual confirmation without the live feed.
+      busy.clear()
+      if (onChange) onChange()
+      renderMonth()
     })
   }
   prev.setAttribute("aria-label", ky ? "Мурунку ай" : "Предыдущий месяц")
