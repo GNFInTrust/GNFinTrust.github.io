@@ -7,7 +7,17 @@
     if (ui === "chitaj-gorod") sessionStorage.setItem("gn_ui", ui)
     if (!ui) ui = sessionStorage.getItem("gn_ui")
   } catch {}
-  if (ui !== "chitaj-gorod") return
+  const palette = url.searchParams.get("palette")
+  let color = palette
+  try {
+    if (palette === "original") sessionStorage.removeItem("gn_palette")
+    if (!palette) color = sessionStorage.getItem("gn_palette")
+    if (palette && palette !== "original") sessionStorage.setItem("gn_palette", palette)
+  } catch {}
+  if (ui !== "chitaj-gorod") {
+    if (["pine", "cobalt", "plum"].includes(color)) document.documentElement.dataset.palette = color
+    return
+  }
 
   document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="chitaj-gorod.css">')
   const ky = GN_LANG === "ky"

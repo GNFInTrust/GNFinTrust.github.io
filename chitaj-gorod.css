@@ -55,7 +55,6 @@ body:has(.hero) .site-header{background:var(--pine)}
 .gt-hero{padding-block:var(--section)}
 main:has(.gbtn) .card{background:white;border-radius:var(--radius);padding:clamp(18px,3vw,32px)}
 /* Main promotion and account rail share a single baseline with the category links. */
-.routes{display:none}
 .hero h1,.hero h1 span{color:white}
 .hero h1:lang(ky) span{display:inline}
 .hero{
@@ -63,11 +62,9 @@ main:has(.gbtn) .card{background:white;border-radius:var(--radius);padding:clamp
   gap:20px 28px;padding:12px max(16px,(100% - 1392px)/2) 0;
   background:linear-gradient(var(--pine) calc(100% - 72px),transparent 0)
 }
-.hero .intro{margin:0;padding:28px 0 36px;gap:20px;grid-template-columns:1fr 1.1fr}
-.hero .intro .cal{padding:16px}
-.hero .intro .pick{height:46px}
+.hero .intro{margin:0;padding:44px 0 52px;text-align:left;align-self:center}
 .hero h1,.hero h1:lang(ky){font-size:clamp(36px,4.3vw,64px);line-height:1.07;letter-spacing:-.035em}
-.hero .intro p{font-size:clamp(16px,1.3vw,19px);max-width:41ch;color:white}
+.hero .intro p{font-size:clamp(16px,1.3vw,19px);max-width:48ch;color:white;margin-inline:0}
 .hero .actions{margin-top:28px}
 .hero .actions .btn-primary{background:white;color:var(--ink);padding:12px 22px}
 .hero .actions a::after{display:none}
@@ -142,8 +139,7 @@ main:has(.gbtn) .card{background:white;border-radius:var(--radius);padding:clamp
   .nav-links:not(.open) svg{display:block;flex:none}
   .nav-links:not(.open) [aria-current="page"] svg{background:var(--aqua);border-radius:10px;box-sizing:content-box;padding:4px;margin:-4px}
   .hero{padding:0 12px;background:linear-gradient(var(--pine) calc(100% - 224px),transparent 0)}
-  .hero .intro{grid-template-columns:1fr;padding:22px 0}
-  .hero .intro .cal{grid-area:auto}
+  .hero .intro{padding:32px 6px}
   .hero .intro p{font-size:15px;line-height:1.4}
   .hero .actions{margin-top:20px}
   .hero .actions .btn-primary{padding:11px 14px;font-size:14px}

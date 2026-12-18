@@ -32,41 +32,20 @@
 <style>
   main .wrap{max-width:1200px}
   .hero{background:var(--ice)}
-  .intro{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:24px 5%;padding-block:clamp(36px,5vw,80px)}
-  .intro .cal{grid-area:1/2/3/3;background:white;color:var(--ink);border-radius:24px;padding:clamp(16px,2vw,30px);box-shadow:0 8px 30px #1232580c}
-  .intro .cal h2{font:620 clamp(18px,1.6vw,22px)/1.3 var(--body);text-align:center;margin-bottom:12px}
-  .intro .cal small{display:block;text-align:center;font-size:14px;color:var(--slate);margin-top:18px}
-  .intro .cal-grid .pick{height:clamp(46px,4vw,56px)}
-  h1{font-size:min(5.05vw,4rem);line-height:1.045;letter-spacing:-.025em;text-wrap:initial;align-self:end}
+  .intro{text-align:center;padding-block:clamp(64px,7.6vw,124px)}
+  h1{font-size:clamp(32px,8.6vw,5.6rem);line-height:1.09;letter-spacing:-.035em;text-wrap:balance}
   h1 span{display:block;color:var(--red)}
-  h1:lang(ky){font-size:min(4.9vw,3.8rem)}
-  .intro>div{align-self:start}
-  .intro p{max-width:42ch;font-size:var(--lead);line-height:1.55;color:var(--slate);text-wrap:pretty}
-  .actions{margin-top:32px}
-  .actions a{gap:20px;font-size:clamp(.875rem,4vw,1rem);padding-inline:clamp(14px,3vw,24px)}
-  .actions a::after,.routes a::after{content:"";width:18px;height:16px;flex:none;background:currentColor;clip-path:polygon(0 44%,80% 44%,48% 9%,55% 0,100% 50%,55% 100%,48% 91%,80% 56%,0 56%)}
-  .routes{display:grid;grid-template-columns:repeat(3,1fr);padding-block:clamp(56px,6.5vw,104px);border-bottom:1px solid var(--line)}
-  .routes a{display:grid;grid-template-columns:1fr auto;gap:10px 12px;align-items:center;color:var(--ink);padding-inline:clamp(20px,3vw,48px)}
-  .routes a+a{border-left:1px solid var(--line-strong)}
-  .routes a:first-child{padding-left:0}
-  .routes a:last-child{padding-right:0}
-  .routes strong{font-size:var(--subhead);font-weight:610;letter-spacing:-.025em;line-height:1.25}
-  .routes span{font-size:var(--label);color:var(--slate);grid-column:1/-1}
-  .routes a::after{grid-area:1/2;color:var(--red);transition:transform .55s var(--spring)}
-  .routes a:is(:hover,:focus-visible){color:var(--red-dark)}
-  .routes a:is(:hover,:focus-visible)::after{transform:translateX(5px)}
-  @media(max-width:800px){
-    .intro{grid-template-columns:1fr;row-gap:18px;max-width:600px}
-    .intro .cal{grid-area:auto;margin-top:12px;padding:20px clamp(8px,3vw,20px)}
-    h1{font-size:min(10vw,4rem)}
-    h1:lang(ky){font-size:min(8.25vw,3.75rem)}
-    .intro p{max-width:50ch}
-    .actions{margin-top:24px}
-    .routes{grid-template-columns:1fr;padding-block:clamp(28px,6vw,48px)}
-    .routes a{padding:22px 0;gap:5px 12px}
-    .routes a+a{border:0;border-top:1px solid var(--line)}
-    .routes a::after{grid-row:1/3}
-    .routes span{grid-column:1}
+  h1:lang(ky){font-size:clamp(28px,8.2vw,5.25rem)}
+  .intro p{margin:clamp(22px,2.2vw,32px) auto 0;max-width:54ch;font-size:var(--lead);line-height:1.55;color:var(--slate);text-wrap:balance}
+  .actions{margin-top:clamp(28px,3vw,40px)}
+  .actions a{font-size:clamp(.875rem,4vw,1.0625rem);padding-inline:clamp(14px,3vw,28px)}
+  .prep{display:grid;grid-template-columns:2fr 3fr;gap:clamp(24px,7vw,112px);padding-block:var(--section);border-bottom:1px solid var(--line-strong)}
+  .prep h2{font-size:clamp(25px,2.6vw,38px);line-height:1.2;text-wrap:balance;letter-spacing:-.025em}
+  .prep p{color:var(--slate);font-size:clamp(17px,1.45vw,20px);line-height:1.6;text-wrap:pretty}
+  .prep blockquote{font-size:clamp(19px,1.7vw,24px);line-height:1.5;margin:24px 0 0;padding-left:20px;border-left:3px solid var(--red);text-wrap:pretty}
+  @media(max-width:760px){
+    .prep{grid-template-columns:1fr;gap:20px}
+    .intro p{max-width:38ch}
   }
   #team{padding-bottom:var(--section)}
   #team h2{font-size:var(--section-title);line-height:1.12;letter-spacing:-.035em;padding-top:clamp(64px,7vw,108px);margin-bottom:clamp(28px,3vw,44px)}
@@ -110,7 +89,6 @@
     .questions summary:is(:hover,:focus-visible){color:var(--red-dark)}
   }
 </style>
-<link rel="stylesheet" href="calendar.css">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js">
@@ -122,7 +100,7 @@
 </head>
 <body>
 
-<a class="skip" href="catalog.html">К каталогу</a>
+<a class="skip" href="#main">К содержанию</a>
 <header class="site-header" id="siteHeader">
 	  <div class="wrap nav">
 	    <a class="brand" href="index.html"><span class="brand-mark" id="brandMark">GN</span> FinTrust</a>
@@ -157,7 +135,7 @@
 }catch(e){}})()
 </script>
 
-<main>
+<main id="main">
   <template id="store-home">
     <aside class="store-aside">
       <a class="store-account" href="login.html">
@@ -189,24 +167,15 @@
           <a class="btn btn-primary" href="meet.html?kind=consult#book">Записаться на консультацию</a>
         </div>
       </div>
-      <section class="cal">
-        <h2>Выберите день консультации</h2>
-            <div class="cal-head">
-              <button class="cal-nav" id="calPrev" type="button" aria-label="Предыдущий месяц">‹</button>
-              <strong id="calTitle" aria-live="polite"></strong>
-              <button class="cal-nav" id="calNext" type="button" aria-label="Следующий месяц">›</button>
-            </div>
-            <div class="cal-wd" id="calWd" aria-hidden="true"></div>
-            <div class="cal-grid" id="mDays" data-group="date"></div>
-        <small id="availability">Время по Бишкеку. Подтвердим после заявки.</small>
-      </section>
     </div>
   </div>
-  <nav class="wrap routes">
-    <a href="catalog.html"><strong>Вебинары и курсы</strong><span>Обучение по налогам и учёту</span></a>
-    <a href="meet.html?kind=seminar#book"><strong>Семинары</strong><span>Занятия в группе с практикой</span></a>
-    <a href="gntools.html"><strong>GN Tools</strong><span>Контакты и документы в Excel</span></a>
-  </nav>
+  <section class="wrap prep">
+    <h2>Как подготовиться к консультации</h2>
+    <div>
+      <p>При записи расскажите, чем занимаетесь и что хотите выяснить. Если вопрос об отчётности, укажите период. Вот пример:</p>
+      <blockquote>«Я открыл ИП в марте и пока ничего не продал. Нужно ли сдавать отчёт за первый квартал?»</blockquote>
+    </div>
+  </section>
   <section id="team">
     <div class="wrap">
       <h2>Наша команда</h2>
@@ -291,14 +260,6 @@
 </div>
 
 <script src="catalog.js"></script>
-<script src="calendar.js"></script>
-<script>
-  const homeCalendar = bookingCalendar(() => "")
-  homeCalendar.days.addEventListener("click", event => {
-    const day = event.target.closest("button:enabled")
-    if (day) location.href = "meet.html?kind=consult&date=" + day.dataset.v + "#book"
-  })
-</script>
 <script type="module">
   try {
     const { firebaseConfig } = await import("./firebase-config.js")
@@ -310,7 +271,6 @@
 
     const auth = authMod.getAuth(app)
     const db = fsMod.getFirestore(app)
-    homeCalendar.watch(db, fsMod)
     const navAdmin = document.getElementById("navAdmin")
     const navLogin = document.getElementById("navLogin")
     const navSignup = document.getElementById("navSignup")
