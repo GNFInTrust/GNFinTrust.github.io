@@ -26,16 +26,44 @@ function isRealLink(v) {
 	return typeof v === "string" && (v.indexOf("https://") === 0 || v.indexOf("http://") === 0)
 }
 
-// Безопасная вставка видео-плеера: iframe создаётся через DOM, а не через innerHTML — защита от XSS
+// Only construct players from recognized IDs. Never load a pasted URL as an iframe.
+function videoSource(value) {
+	if (!isRealLink(value)) return null
+	var u
+	try { u = new URL(value) } catch { return null }
+	if (u.protocol !== "https:" || u.username || u.password || u.port) return null
+	var host = u.hostname.replace(/^www\./, "")
+	var path = u.pathname.replace(/\/$/, "")
+	var id
+	if (host === "youtu.be") id = path.slice(1)
+	else if (["youtube.com", "m.youtube.com", "youtube-nocookie.com"].includes(host)) {
+		if (path === "/watch") id = u.searchParams.get("v")
+		else id = (path.match(/^\/(?:embed|shorts|live)\/([\w-]+)$/) || [])[1]
+	} else if (host === "drive.google.com") {
+		// Keep existing Drive material playable, without allowing arbitrary Drive pages.
+		id = (path.match(/^\/file\/d\/([\w-]+)(?:\/(?:preview|view))?$/) || [])[1]
+		if (!id) return null
+		return { embed: "https://drive.google.com/file/d/" + id + "/preview",
+			thumb: "https://drive.google.com/thumbnail?id=" + id + "&sz=w800" }
+	}
+	if (!id || !/^[\w-]{11}$/.test(id)) return null
+	return { embed: "https://www.youtube-nocookie.com/embed/" + id + "?playsinline=1",
+		thumb: "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg",
+		youtube: "https://www.youtube.com/watch?v=" + id }
+}
+
 function safeEmbed(mount, url, title) {
-	mount.textContent = ""
+	mount.replaceChildren()
+	var source = videoSource(url)
+	if (!source) return false
 	var f = document.createElement("iframe")
-	f.src = url
-	f.loading = "lazy"
-	f.setAttribute("allow", "autoplay; fullscreen")
-	f.setAttribute("allowfullscreen", "")
+	f.src = source.embed
+	f.referrerPolicy = "strict-origin-when-cross-origin"
+	f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture"
+	f.allowFullscreen = true
 	f.title = title || "Видео"
 	mount.appendChild(f)
+	return true
 }
 
 // Заголовок и описание материала с учётом выбранного языка (RU / KY).
@@ -175,6 +203,20 @@ var KY_DICT = {
 	"Онлайн и очно": "Онлайн жана жандуу",
 	"Что сколько стоит (в токенах)": "Эмне канча турат (токендер менен)",
 	"Курсы": "Курстар",
+	"Как купить": "Кантип сатып алса болот",
+	"Открыть на YouTube": "YouTube сайтынан ачуу",
+	"Выберите материал и посмотрите анонс, если он доступен.": "Материалды тандап, анонсу бар болсо, көрүп чыгыңыз.",
+	"Выберите, как с нами связаться": "Биз менен кантип байланышууну тандаңыз",
+	"Написать на почту": "Электрондук кат жазуу",
+	"Получить ответ по почте": "Жоопту электрондук почта аркылуу алуу",
+	"Оставить заявку на сайте": "Сайтта өтүнмө калтыруу",
+	"Мы расскажем, как оплатить и получить доступ в личном кабинете.": "Кантип төлөп, жеке кабинеттен материалды ачса болорун айтып беребиз.",
+	"Куда вам ответить?": "Сизге кайдан жооп берели?",
+	"Вопрос (необязательно)": "Суроо (милдеттүү эмес)",
+	"Не указывайте пароли или данные карты.": "Сырсөздү же картанын маалыматтарын жазбаңыз.",
+	"Изменить способ связи": "Байланыш ыкмасын өзгөртүү",
+	"Ответим по указанному контакту.": "Көрсөтүлгөн байланыш аркылуу жооп беребиз.",
+	"Выбрать другой материал": "Башка материалды тандоо",
 	"Купить": "Сатып алуу",
 	"Видео-анонс": "Видео-анонс",
 	"Смотреть анонс": "Анонсту көрүү",

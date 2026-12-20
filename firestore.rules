@@ -82,40 +82,64 @@ service cloud.firestore {
     // Сверяем реквизиты заявки с текущим каталогом, а не с кэшем браузера.
     function matchesProduct(order) {
       let product = get(/databases/$(database)/documents/products/$(order.itemId)).data;
-      return order.itemTitle == product.title && order.price == product.price;
+      return product.type in ['webinar', 'course'] && order.itemTitle == product.title && order.price == product.price;
     }
 
-    function validCourseOrder(order) {
-      return order.itemId.matches('[^/]+')
-        && order.method in ['WhatsApp', 'Telegram', 'Email']
+    // One batch per browser key per minute. The companion write must name
+    // this exact new order; neither document can be written alone.
+    function hasLimit(order, id) {
+      let limit = getAfter(/databases/$(database)/documents/orderLimits/$(order.clientKey)).data;
+      return limit.orderId == id && limit.at == request.time;
+    }
+
+    match /orderLimits/{key} {
+      allow create, update: if key.matches('[a-f0-9]{32}')
+        && request.resource.data.keys().hasOnly(['orderId', 'at'])
+        && request.resource.data.orderId.matches('[A-Za-z0-9]{20}')
+        && request.resource.data.at == request.time
+        && (resource == null || resource.data.at + duration.value(60, 's') <= request.time)
+        && !exists(/databases/$(database)/documents/orders/$(request.resource.data.orderId))
+        && getAfter(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.clientKey == key;
+    }
+
+    function validCourseOrder(order, id) {
+      return order.keys().hasOnly(['itemId', 'itemTitle', 'price', 'method', 'contact',
+          'buyer', 'question', 'clientKey', 'pay', 'status', 'createdAt', 'receivedAt'])
+        && order.pay == 'request'
+        && order.clientKey.matches('[a-f0-9]{32}')
+        && order.receivedAt == request.time
+        && shortString(order.itemId, 200) && order.itemId.matches('[^/]+')
+        && shortString(order.buyer, 100) && order.buyer.matches('.*[^[:space:]].*')
+        && shortString(order.question, 600)
+        && ((order.method == 'WhatsApp' && order.contact.matches('[+]?[0-9]{8,15}'))
+          || (order.method == 'Email' && order.contact.matches('[^@[:space:]]+@[^@[:space:]]+')))
         && order.createdAt.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{3}Z')
-        && matchesProduct(order);
+        && matchesProduct(order) && hasLimit(order, id);
     }
 
-    // Заявки: любой посетитель может оставить новую, видит и меняет их только админ.
+    function validToolsOrder(order) {
+      return order.keys().hasOnly(['itemId', 'itemTitle', 'price', 'method', 'contact', 'buyer',
+          'pay', 'status', 'createdAt', 'type', 'email'])
+        && order.get('pay', 'request') in ['request', 'qr']
+        && shortString(order.get('itemId', ''), 200)
+        && shortString(order.get('method', ''), 50)
+        && shortString(order.get('buyer', ''), 200)
+        && shortString(order.get('email', ''), 200)
+        && shortString(order.get('createdAt', ''), 40)
+        && order.contact.matches('[^@[:space:]]+@[^@[:space:]]+');
+    }
+
     match /orders/{id} {
       allow read, update, delete: if isAdmin();
-      allow create: if request.resource.data.keys().hasOnly([
-          'itemId', 'itemTitle', 'price', 'method', 'contact', 'buyer',
-          'pay', 'status', 'createdAt', 'type', 'email'
-        ])
-        && request.resource.data.status == 'new'
-        && request.resource.data.get('pay', 'request') in ['request', 'qr']
-        && request.resource.data.get('type', 'course') in ['course', 'gntools']
-        && shortString(request.resource.data.get('itemId', ''), 200)
-        && shortString(request.resource.data.get('itemTitle', ''), 300)
-        && shortString(request.resource.data.get('method', ''), 50)
-        && shortString(request.resource.data.get('contact', ''), 200)
-        && shortString(request.resource.data.get('buyer', ''), 200)
-        && shortString(request.resource.data.get('email', ''), 200)
-        && shortString(request.resource.data.get('createdAt', ''), 40)
+      allow create: if request.resource.data.status == 'new'
+        && shortString(request.resource.data.itemTitle, 300)
+        && request.resource.data.itemTitle.size() > 0
+        && shortString(request.resource.data.contact, 200)
         && request.resource.data.price is number
         && request.resource.data.price >= 0
-        && request.resource.data.contact.matches('.*[^[:space:]].*')
-        && request.resource.data.itemTitle.size() > 0
         && (request.resource.data.get('type', 'course') == 'gntools'
-          ? request.resource.data.contact.matches('[^@[:space:]]+@[^@[:space:]]+')
-          : validCourseOrder(request.resource.data));
+          ? validToolsOrder(request.resource.data)
+          : validCourseOrder(request.resource.data, id));
     }
 
     // Запись на встречу (meet.html): любой посетитель может записаться,

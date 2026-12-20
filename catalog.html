@@ -15,14 +15,14 @@
 <link rel="stylesheet" href="fonts/faces.css">
 <link rel="stylesheet" href="fonts/active.css">
 <title>Каталог — GN FinTrust</title>
-<meta name="description" content="Все вебинары и курсы GN FinTrust по налогам, учёту и деньгам в бизнесе. У каждого материала бесплатный видео-анонс.">
+<meta name="description" content="Все вебинары и курсы GN FinTrust по налогам, учёту и деньгам в бизнесе. Посмотрите доступные анонсы и выберите, как связаться с нами для покупки.">
 <link rel="canonical" href="https://fintrust.dev/catalog.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GN FinTrust">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://fintrust.dev/catalog.html">
 <meta property="og:title" content="Каталог — GN FinTrust">
-<meta property="og:description" content="Все вебинары и курсы GN FinTrust по налогам, учёту и деньгам в бизнесе. У каждого материала бесплатный видео-анонс.">
+<meta property="og:description" content="Все вебинары и курсы GN FinTrust по налогам, учёту и деньгам в бизнесе. Посмотрите доступные анонсы и выберите, как связаться с нами для покупки.">
 <meta property="og:image" content="https://fintrust.dev/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -57,19 +57,27 @@
 
   /* Product grid */
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px}
-  .pcard{display:flex;flex-direction:column;background:#fff;border-radius:var(--radius);overflow:hidden;cursor:pointer;border:1px solid var(--line);transition:border-color .5s ease;animation:cardIn .65s var(--spring) backwards}
+  .pcard{display:flex;flex-direction:column;background:#fff;border-radius:var(--radius);overflow:hidden;min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);transition:border-color .5s ease;animation:cardIn .65s var(--spring) backwards}
   @keyframes cardIn{from{opacity:.65;transform:translateY(6px)}}
   @media (hover:hover) and (pointer:fine){ .pcard:hover{border-color:var(--ink)} }
-  .pcard:focus-visible{outline:3px solid rgba(215,15,46,.35);outline-offset:2px}
-  .pthumb{position:relative;aspect-ratio:16/9;background:var(--ink);overflow:hidden}
-  .pthumb.t-webinar{background:var(--red-dark)}
-  .pthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
-  .pthumb .play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;font-size:18px;padding-left:4px;transition:transform .3s cubic-bezier(.16,1,.3,1),background-color .2s ease}
-  .pcard:hover .play{background:rgba(255,255,255,.32);transform:scale(1.08)}
-  .pthumb .hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;color:#fff;font-size:var(--caption);font-weight:600;padding:6px 12px;border-radius:980px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background-color .3s ease}
-  .pcard:hover .hint{background:rgba(255,255,255,.28)}
-  .pthumb img+.play+.hint{display:none}
-  /* Type label above the title: red for webinars, grey for courses (same colours as the pictures) */
+  .pthumb{display:grid;place-items:center;position:relative;width:100%;aspect-ratio:16/9;background:var(--ink);border:0;cursor:pointer;overflow:hidden}
+  .pthumb:focus-visible{outline:3px solid white;outline-offset:-6px}
+  .pthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .play{position:relative;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:var(--radius-sm);color:white;background:rgba(10,16,22,.85);font:600 15px var(--body);transition:background-color .25s ease}
+  .pthumb:hover .play,.pthumb:focus-visible .play{background:var(--red-dark)}
+  .preview-dialog{margin:auto;width:min(92vw,800px,max(520px,calc((92dvh - 268px) * 1.7778)));border:0;border-radius:var(--radius);max-width:100%;max-height:92dvh;color:var(--ink);overflow:auto;overscroll-behavior:contain}
+  .preview-dialog::backdrop{background:rgba(12,18,27,.65)}
+  body:has(.preview-dialog[open]){overflow:hidden}
+  .preview-bar{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 6px 18px;gap:8px}
+  .preview-bar a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-weight:550}
+  .preview-bar button{margin-left:auto;display:grid;place-items:center;width:44px;height:44px;background:none;border:0;color:inherit;cursor:pointer}
+  .wvideo{min-height:200px}
+  .wbody{overflow-wrap:anywhere}
+  .wbody h3{font-size:var(--subhead)}
+  .wbody p:empty{display:none}
+  .wbody .prow{margin-top:18px}
+  .prow{flex-wrap:wrap}
+
   .ptype{display:block;font-size:var(--caption);font-weight:600;margin-bottom:6px;color:var(--slate)}
   .ptype.t-webinar{color:var(--red)}
   .pbody{display:flex;flex-direction:column;flex:1;padding:22px 24px 24px}
@@ -107,9 +115,7 @@
   .toolbar.no-tabs .tabs,.toolbar.short .search,.toolbar.short .sort{display:none}
   @media (max-width:1000px){ .grid{grid-template-columns:repeat(2,1fr)} }
   @media (max-width:640px){
-    .watch-modal{padding:0;align-items:flex-end}
-    .watch-sheet{width:100%;max-height:92vh;border-radius:var(--radius) var(--radius) 0 0}
-    .wvideo{position:sticky;top:0;z-index:1}
+    .preview-dialog{width:100%;margin:auto auto 0;border-radius:var(--radius) var(--radius) 0 0}
   }
   @media (max-width:560px){
     .tb{gap:10px}
@@ -176,7 +182,7 @@
     <div class="wrap page-heading section-intro">
       <a class="back-home" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>На главную</a>
       <h1 class="page-title">Вебинары и курсы</h1>
-      <p class="page-summary">Перед покупкой посмотрите бесплатный анонс.</p>
+      <p class="page-summary">Выберите материал и посмотрите анонс, если он доступен.</p>
     </div>
 
   <div class="toolbar" id="toolbar" hidden>
@@ -244,20 +250,21 @@
   </div>
 </div>
 
-<div class="watch-modal" id="watchModal" role="dialog" aria-modal="true" aria-labelledby="wTitle">
-  <div class="watch-sheet">
-    <button class="watch-close" id="watchClose" type="button" aria-label="Закрыть">✕</button>
-    <div class="wvideo" id="wVideo"></div>
-    <div class="wbody">
-      <h3 id="wTitle"></h3>
-      <p id="wDesc"></p>
-      <div class="prow">
-        <div class="price-wrap"><span class="price-main" id="wPrice"></span><span class="price-sub" id="wPriceSub"></span></div>
-        <a class="btn btn-primary buy" id="wBuy" href="buy.html">Купить</a>
-      </div>
+<dialog class="preview-dialog" id="watchModal" aria-labelledby="wTitle">
+  <div class="preview-bar">
+    <a id="wExternal" target="_blank" rel="noopener">Открыть на YouTube</a>
+    <button id="watchClose" type="button" aria-label="Закрыть" autofocus><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+  </div>
+  <div class="wvideo" id="wVideo"></div>
+  <div class="wbody">
+    <h3 id="wTitle"></h3>
+    <p id="wDesc"></p>
+    <div class="prow">
+      <div class="price-wrap"><span class="price-main" id="wPrice"></span><span class="price-sub" id="wPriceSub"></span></div>
+      <a class="btn btn-primary buy" id="wBuy" href="buy.html">Как купить</a>
     </div>
   </div>
-</div>
+</dialog>
 
 <script src="catalog.js"></script>
 
@@ -288,16 +295,6 @@ function syncUrl() {
 function addedAt(p) {
 	var t = parseInt(String(p.id || "").split("-").pop(), 36)
 	return isFinite(t) ? t : 0
-}
-
-// A still picture for the card: YouTube and public Google Drive files have one; anything else keeps the dark placeholder
-function thumbUrl(link) {
-	if (!isRealLink(link)) return ""
-	var m = link.match(/(?:youtube(?:-nocookie)?\.com\/(?:embed\/|watch\?v=|shorts\/)|youtu\.be\/)([\w-]{11})/)
-	if (m) return "https://i.ytimg.com/vi/" + m[1] + "/hqdefault.jpg"
-	m = link.match(/drive\.google\.com\/file\/d\/([\w-]+)/)
-	if (m) return "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w800"
-	return ""
 }
 
 function norm(s) { return String(s || "").toLowerCase().replace(/ё/g, "е") }
@@ -401,39 +398,30 @@ function renderCatalog() {
 	items.forEach(function (p, idx) {
 		var card = document.createElement("article")
 		card.className = "pcard"
-		card.tabIndex = 0
-		card.setAttribute("role", "button")
 		card.style.animationDelay = Math.min(idx, 4) * 30 + "ms"
 		card.innerHTML =
-			'<div class="pthumb t-' + encodeURIComponent(p.type || "") + '"><span class="play">▶</span><span class="hint">Смотреть анонс</span></div>' +
-			'<div class="pbody"><span class="ptype t-' + encodeURIComponent(p.type || "") + '"></span><h3></h3><p></p>' +
+			'<div class="pbody"><span class="ptype t-' + p.type + '"></span><h3></h3><p></p>' +
 			'<div class="prow"><div class="price-wrap"><span class="price-main">' + formatPrice(p.price) + '</span><span class="price-sub" title="Сменить валюту">' + formatPriceSub(p.price) + '</span></div>' +
-			'<a class="btn btn-primary btn-sm buy" href="buy.html?item=' + encodeURIComponent(p.id) + '">Купить</a></div></div>'
-		card.querySelector(".ptype").textContent = TYPE_LABEL[p.type] || ""
-		var t = thumbUrl(p.preview)
-		if (t) {
-			var img = document.createElement("img")
-			img.src = t
-			img.alt = ""
-			img.loading = "lazy"
-			img.decoding = "async"
-			img.referrerPolicy = "no-referrer"
+			'<a class="btn btn-primary btn-sm buy" href="buy.html?item=' + encodeURIComponent(p.id) + '">Как купить</a></div></div>'
+		var type = TYPE_LABEL[p.type]
+		card.querySelector(".ptype").textContent = (GN_LANG === "ky" ? KY_DICT[type] || type : type) + (p.duration ? " · " + p.duration : "")
+		var source = videoSource(p.preview)
+		if (source) {
+			var preview = document.createElement("button")
+			preview.className = "pthumb"
+			preview.type = "button"
+			preview.setAttribute("aria-haspopup", "dialog")
+			preview.setAttribute("aria-label", (GN_LANG === "ky" ? "Анонсту көрүү: " : "Смотреть анонс: ") + locTitle(p))
+			preview.innerHTML = '<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="play"><svg width="15" height="16" viewBox="0 0 15 16" aria-hidden="true" fill="currentColor"><path d="M1 1v14l13-7Z"/></svg>Смотреть анонс</span>'
+			var img = preview.querySelector("img")
 			img.onerror = function () { img.remove() }
-			card.querySelector(".pthumb").insertBefore(img, card.querySelector(".play"))
+			img.src = source.thumb
+			preview.onclick = function () { openWatch(p) }
+			card.prepend(preview)
 		}
 		fillHighlighted(card.querySelector("h3"), locTitle(p), CAT.q.trim())
 		card.querySelector(".pbody p").textContent = locDesc(p)
-		card.setAttribute("aria-label", "Смотреть анонс: " + locTitle(p))
-		card.addEventListener("click", function (ev) {
-			// Кнопка «Купите» и переключатель валюты — свои действия, анонс не открываем
-			if (ev.target.closest("a, .price-sub")) return
-			openWatch(p)
-		})
-		card.addEventListener("keydown", function (ev) {
-			if (ev.target !== card || (ev.key !== "Enter" && ev.key !== " ")) return
-			ev.preventDefault()
-			openWatch(p)
-		})
+		card.querySelector(".buy").setAttribute("aria-label", (GN_LANG === "ky" ? "Кантип сатып алса болот: " : "Как купить: ") + locTitle(p))
 		grid.appendChild(card)
 	})
 }
@@ -472,33 +460,32 @@ document.getElementById("sort").addEventListener("change", function (e) { setFil
 	window.addEventListener("scroll", onScroll, { passive: true })
 })()
 
-var watchReturnFocus = null
+var watch = document.getElementById("watchModal")
+var watchClose = document.getElementById("watchClose")
+if (GN_LANG === "ky") watchClose.setAttribute("aria-label", "Жабуу")
 function openWatch(p) {
-	var m = document.getElementById("watchModal")
-	var v = document.getElementById("wVideo")
-	v.innerHTML = '<div class="ph"><span class="big">Видео</span><span>Видео-анонс появится позже</span></div>'
-	if (isRealLink(p.preview)) { v.innerHTML = ""; safeEmbed(v, p.preview, "Анонс") }
+	var source = videoSource(p.preview)
+	if (!source) return
+	var external = document.getElementById("wExternal")
+	external.hidden = !source.youtube
+	if (source.youtube) external.href = source.youtube
+	else external.removeAttribute("href")
 	document.getElementById("wTitle").textContent = locTitle(p)
 	document.getElementById("wDesc").textContent = locDesc(p)
 	document.getElementById("wPrice").textContent = formatPrice(p.price)
 	document.getElementById("wPriceSub").textContent = formatPriceSub(p.price)
 	document.getElementById("wBuy").href = "buy.html?item=" + encodeURIComponent(p.id)
-	watchReturnFocus = document.activeElement
-	m.classList.add("on")
-	requestAnimationFrame(function () { m.classList.add("show"); document.getElementById("watchClose").focus() })
-	document.body.style.overflow = "hidden"
+	safeEmbed(document.getElementById("wVideo"), p.preview, locTitle(p))
+	watch.showModal()
+	watch.scrollTop = 0
 }
-function closeWatch() {
-	var m = document.getElementById("watchModal")
-	if (!m.classList.contains("on")) return
-	m.classList.remove("show")
-	document.body.style.overflow = ""
-	setTimeout(function () { m.classList.remove("on"); document.getElementById("wVideo").innerHTML = "" }, 250)
-	if (watchReturnFocus && watchReturnFocus.focus) watchReturnFocus.focus()
+watchClose.onclick = function () { watch.close() }
+watch.onclose = function () { if (!watch.open) document.getElementById("wVideo").replaceChildren() }
+watch.onclick = function (event) {
+	if (event.target !== watch) return
+	var box = watch.getBoundingClientRect()
+	if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) watch.close()
 }
-document.getElementById("watchClose").addEventListener("click", closeWatch)
-document.getElementById("watchModal").addEventListener("click", function (e) { if (e.target === document.getElementById("watchModal")) closeWatch() })
-document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeWatch() })
 
 // Нажатие на цену в другой валюте меняет основную валюту на всём сайте
 document.addEventListener("click", function (e) {
@@ -589,7 +576,7 @@ document.addEventListener("click", function (e) {
     const snap = await fsMod.getDocs(fsMod.collection(db, "products"))
     const products = []
     snap.forEach((d) => {
-      var item = Object.assign({ id: d.id }, d.data())
+      var item = Object.assign({}, d.data(), { id: d.id })
       if (!DEMO_IDS[item.id]) products.push(item)
     })
     showProducts(products)

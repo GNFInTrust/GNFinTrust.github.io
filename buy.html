@@ -19,7 +19,7 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="theme.css">
 <style>
-  #choose[hidden],#stepManual[hidden]{display:none}
+  #choiceTitle[hidden]{display:none}
   body{min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(var(--ice) 420px,var(--paper) 420px)}
   main{flex:1;width:100%;max-width:720px;margin:0 auto;padding:var(--group) 24px 96px}
   .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:36px;margin-bottom:32px;box-shadow:var(--ledger-shadow)}
@@ -33,10 +33,6 @@
   .item .kind:empty{display:none}
   .item p{font-size:var(--copy);color:var(--slate);margin-top:6px}
   h3.step{display:flex;align-items:center;gap:10px;font-size:19px;margin:0 0 16px}
-  h3.step .n{display:inline-flex;flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;font-size:var(--caption);font-weight:600}
-  .how{list-style:none;counter-reset:h;display:grid;gap:12px}
-  .how li{counter-increment:h;display:flex;gap:12px;align-items:flex-start;font-size:var(--copy);color:var(--slate)}
-  .how li::before{content:counter(h);flex:none;width:24px;height:24px;border-radius:50%;background:var(--paper);color:var(--ink);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
   /* Desktop: what you buy on the left, the request form on the right */
   @media (min-width:960px){
     main{max-width:1080px}
@@ -46,9 +42,9 @@
   @media (min-width:1440px){main{max-width:1200px}}
   .hint{font-size:var(--caption);color:var(--slate);margin-top:10px}
   label{display:block;font-size:14px;font-weight:600;margin:24px 0 8px}
-  input[type=text],input[type=email]{width:100%;border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;font-size:16px;font-family:var(--body);background:#fff;transition:border-color .18s ease,box-shadow .18s ease}
-  input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(0,0,0,.08)}
-  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  textarea,input[type=text],input[type=email]{width:100%;border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;font-size:16px;font-family:var(--body);background:#fff;transition:border-color .18s ease,box-shadow .18s ease}
+  textarea:focus,input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(0,0,0,.08)}
+  .chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
   .chip{
     border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 8px;background:#fff;
     font-family:var(--body);font-size:14px;font-weight:700;cursor:pointer;color:var(--slate);
@@ -57,6 +53,15 @@
   .chip:hover{border-color:var(--line-strong);color:var(--ink)}
   .chip:active{transform:translateY(0) scale(.98)}
   .chip.on{border-color:var(--ink);color:#fff;background:var(--ink)}
+  .buy-grid>*{min-width:0;overflow-wrap:anywhere}
+  .item{flex-wrap:wrap}
+  .item>div:first-child{flex:1 1 190px;min-width:0}
+  .choices{display:grid;gap:12px}
+  .choices .btn{white-space:normal;text-align:center;min-height:50px}
+  .card[hidden],.choices[hidden],.choices [hidden],#request[hidden]{display:none}
+  .back{font:inherit;font-size:15px;color:var(--slate);border:0;background:none;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+  textarea{resize:vertical;line-height:1.5}
+  .trap{position:absolute;left:-10000px}
   .submit{
     width:100%;margin-top:22px;background:var(--red);color:#fff;border:0;border-radius:var(--radius-sm);
     padding:15px;font-size:16px;font-weight:700;font-family:var(--body);cursor:pointer;
@@ -74,7 +79,7 @@
   }
   /* Phones: price goes under the title instead of squeezing it */
   @media (max-width:480px){
-    .item{flex-direction:column;gap:12px}
+    .item{flex-direction:column;gap:12px}.item>div:first-child{flex:auto}
   }
 </style>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js">
@@ -107,8 +112,8 @@
 
 <main>
   <div class="page-heading">
-  <h1>Заявка на покупку</h1>
-  <p class="lede">Без подписок: заплатили один раз — доступ ваш навсегда.</p>
+  <h1>Как купить</h1>
+  <p class="lede">Мы расскажем, как оплатить и получить доступ в личном кабинете.</p>
   </div>
 
   <div class="buy-grid">
@@ -121,30 +126,35 @@
       <div class="price-wrap"><span class="price-main" id="iPrice"></span><span class="price-sub" id="iPriceSub"></span></div>
     </div>
 
-    <h3 class="step">Как это работает</h3>
-    <ol class="how">
-      <li>Оставьте заявку — это бесплатно и ни к чему не обязывает.</li>
-      <li>Мы напишем вам и расскажем, как оплатить.</li>
-      <li>После оплаты материал откроется в вашем кабинете.</li>
-    </ol>
+    <a class="link-more" id="changeItem" href="catalog.html">Выбрать другой материал</a>
   </div>
 
-  <a class="btn btn-primary" id="choose" href="catalog.html" hidden>Смотреть каталог</a>
-  <div class="card" id="stepManual">
-    <h3 class="step">Оставьте заявку</h3>
-    <p class="lede">Напишите, куда с вами связаться, — ответим лично и расскажем, как получить материал.</p>
-    <label>Способ связи</label>
-    <div class="chips" id="chips">
-      <button class="chip on" data-m="WhatsApp" type="button">WhatsApp</button>
-      <button class="chip" data-m="Email" type="button">Почта</button>
-      <button class="chip" data-m="Telegram" type="button">Telegram</button>
+  <div class="card" id="stepManual" hidden>
+    <h3 class="step" id="choiceTitle">Выберите, как с нами связаться</h3>
+    <div class="choices" id="choices">
+      <a class="btn btn-primary" id="wa" target="_blank" rel="noopener">Написать в WhatsApp</a>
+      <a class="btn btn-ghost" id="mail" hidden>Написать на почту</a>
+      <button class="btn btn-ghost" id="emailRequest" type="button">Получить ответ по почте</button>
+      <button class="btn btn-ghost" id="siteRequest" type="button">Оставить заявку на сайте</button>
     </div>
-    <label for="contact" id="contactLabel">Ваш номер WhatsApp</label>
-    <input type="text" id="contact" maxlength="200" required placeholder="+996 700 123 456">
-    <label for="buyer">Ваше имя</label>
-    <input type="text" id="buyer" maxlength="200" autocomplete="name" placeholder="Айзат">
-    <button class="submit" id="send" aria-live="polite" disabled type="button">Отправить заявку</button>
-    <div class="ok" id="ok" role="status"><strong>Заявка у нас!</strong> Скоро напишем вам сюда: <span id="okMethod">WhatsApp</span>.</div>
+    <form id="request" hidden>
+      <button class="back" id="back" type="button">Изменить способ связи</button>
+      <label for="buyer">Ваше имя</label>
+      <input type="text" id="buyer" maxlength="100" autocomplete="name" required pattern=".*\S.*">
+      <label id="replyLabel">Куда вам ответить?</label>
+      <div class="chips" id="chips" role="group" aria-labelledby="replyLabel">
+        <button class="chip" data-m="WhatsApp" type="button">WhatsApp</button>
+        <button class="chip" data-m="Email" type="button">Почта</button>
+      </div>
+      <label for="contact" id="contactLabel">Ваш номер WhatsApp</label>
+      <input type="text" id="contact" maxlength="200" required>
+      <label for="question">Вопрос (необязательно)</label>
+      <textarea id="question" rows="3" maxlength="600" aria-describedby="privacy"></textarea>
+      <p class="hint" id="privacy">Не указывайте пароли или данные карты.</p>
+      <div class="trap" aria-hidden="true"><input id="website" tabindex="-1" autocomplete="off" type="text" aria-label="Website"></div>
+      <button class="submit" id="send" type="submit">Отправить заявку</button>
+    </form>
+    <div class="ok" id="ok" role="status" tabindex="-1"><strong>Заявка у нас!</strong> Ответим по указанному контакту.</div>
     <div class="err" id="err" role="alert"></div>
   </div>
   </div>
@@ -161,18 +171,50 @@
 
 <script src="catalog.js"></script>
 <script>
-// Если база недоступна, заявка уходит в WhatsApp (тот же номер, что у кнопки на главной)
+// Тот же номер, что у кнопки на главной. Сообщение отправляет сам покупатель.
 var OWNER_WHATSAPP = "996500797441"
 var cachedProducts = []
 try { cachedProducts = JSON.parse(localStorage.getItem("gn_products_cache") || "[]") || [] } catch (e) {}
 var state = { products: Array.isArray(cachedProducts) ? cachedProducts.filter(Boolean) : [], loaded: false, method: "WhatsApp", user: null, db: null, fsMod: null }
 
-var PLACEHOLDERS = {
-	WhatsApp: ["Ваш номер WhatsApp", "+996 700 123 456"],
-	Email: ["Ваша почта", "you@example.com"],
-	Telegram: ["Ваш Telegram", "@username"],
+const el = id => document.getElementById(id)
+const ky = GN_LANG === "ky"
+const contacts = { WhatsApp: "", Email: "" }
+function showError(message) {
+	el("err").textContent = message
+	el("err").style.display = "block"
 }
-var METHOD_RU = { WhatsApp: "WhatsApp", Email: "почту", Telegram: "Telegram" }
+function switchMethod(method) {
+	const input = el("contact")
+	contacts[state.method] = input.value
+	state.method = method
+	const email = method === "Email"
+	input.type = email ? "email" : "text"
+	input.inputMode = input.autocomplete = email ? "email" : "tel"
+	input.placeholder = email ? "you@example.com" : "+996 700 123 456"
+	input.value = contacts[method]
+	input.setCustomValidity("")
+	el("contactLabel").textContent = email ? "Ваша почта" : "Ваш номер WhatsApp"
+	document.querySelectorAll("#chips button").forEach(button => {
+		const selected = button.dataset.m === method
+		button.classList.toggle("on", selected)
+		button.setAttribute("aria-pressed", String(selected))
+	})
+}
+function showForm(method) {
+	el("choices").hidden = !!method
+	el("request").hidden = !method
+	el("choiceTitle").textContent = method ? "Оставьте заявку" : "Выберите, как с нами связаться"
+	el("err").style.display = "none"
+	if (method) {
+		switchMethod(method)
+		el("buyer").focus()
+	} else el("siteRequest").focus()
+}
+el("emailRequest").onclick = () => showForm("Email")
+el("siteRequest").onclick = () => showForm("WhatsApp")
+el("back").onclick = () => showForm(null)
+el("chips").onclick = e => { if (e.target.dataset.m) switchMethod(e.target.dataset.m) }
 
 function currentItem() {
 	var id = new URLSearchParams(location.search).get("item")
@@ -182,9 +224,23 @@ function currentItem() {
 function renderItem() {
 	var p = currentItem()
 	var missing = state.loaded && !p
-	document.getElementById("send").disabled = !state.loaded || !p
-	document.getElementById("choose").hidden = !missing
-	document.getElementById("stepManual").hidden = missing
+	el("stepManual").hidden = !state.loaded || !p
+	if (p && state.loaded) {
+		const body = ky ? "Саламатсызбы! «" + locTitle(p) + "» материалын сатып алгым келет. Кантип төлөсөм болот?"
+			: "Здравствуйте! Хочу купить «" + locTitle(p) + "». Как оплатить?"
+		const text = encodeURIComponent(body + "\n" + location.origin + location.pathname + "?item=" + encodeURIComponent(p.id))
+		el("wa").href = "https://wa.me/" + OWNER_WHATSAPP + "?text=" + text
+		const email = state.salesEmail
+		if (/^[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email || "")) {
+			el("mail").href = "mailto:" + email + "?subject=" + encodeURIComponent("GN FinTrust: " + locTitle(p).replace(/[\r\n]/g, " ")) + "&body=" + text
+			el("mail").hidden = false
+			el("emailRequest").hidden = true
+		}
+		if (!state.db) {
+			el("siteRequest").hidden = el("emailRequest").hidden = true
+			showError(ky ? "Сайтта өтүнмө жөнөтүү азыр мүмкүн эмес. WhatsApp аркылуу жазыңыз." : "Форма временно недоступна. Напишите в WhatsApp.")
+		}
+	}
 	var message = state.db ? "Выберите материал в каталоге" : "Не удалось загрузить каталог"
 	document.getElementById("iTitle").textContent = p ? locTitle(p) : missing ? message : "Загружаем…"
 	document.getElementById("iKind").textContent = p ? TYPE_LABEL[p.type] || p.type : ""
@@ -200,77 +256,59 @@ document.addEventListener("click", function(e){
 	}
 })
 
-var contactInput = document.getElementById("contact")
-function clearNotice() {
-	document.getElementById("err").style.display = "none"
-}
-document.getElementById("stepManual").addEventListener("input", clearNotice)
-function updateMethod() {
-	clearNotice()
-	document.querySelectorAll(".chip").forEach(function (c) {
-		var selected = c.dataset.m === state.method
-		c.classList.toggle("on", selected)
-		c.setAttribute("aria-pressed", String(selected))
-	})
-	contactInput.type = state.method === "Email" ? "email" : "text"
-	contactInput.inputMode = state.method === "WhatsApp" ? "tel" : contactInput.type
-	contactInput.autocomplete = state.method === "WhatsApp" ? "tel" : state.method === "Email" ? "email" : "off"
-	document.getElementById("contactLabel").textContent = PLACEHOLDERS[state.method][0]
-	contactInput.placeholder = PLACEHOLDERS[state.method][1]
-}
-updateMethod()
-document.getElementById("chips").addEventListener("click", function (e) {
-	var btn = e.target.closest(".chip")
-	if (!btn) return
-	state.method = btn.getAttribute("data-m")
-	updateMethod()
-})
-
-;["contact", "buyer"].forEach(function (id) {
-	document.getElementById(id).addEventListener("keydown", function (e) {
-		if (e.key === "Enter") { e.preventDefault(); document.getElementById("send").click() }
-	})
-})
-document.getElementById("send").addEventListener("click", async function () {
-	var contact = document.getElementById("contact").value.trim()
-	var buyer = document.getElementById("buyer").value.trim()
-	var err = document.getElementById("err")
-	err.style.display = "none"
-	contactInput.value = contact
-	if (!contactInput.reportValidity()) return
-	var p = currentItem()
-	if (!p || !state.loaded || this.disabled) return
-	if (!state.db) {
-		var body = "Заявка — " + p.title + "\nИмя: " + buyer + "\nНаписать через " + state.method + ": " + contact
-		var link = document.createElement("a")
-		link.href = "https://wa.me/" + OWNER_WHATSAPP + "?text=" + encodeURIComponent(body)
-		link.textContent = "Откройте WhatsApp и отправьте сообщение."
-		link.target = "_blank"
-		link.rel = "noopener"
-		err.replaceChildren(link)
-		err.style.display = "block"
-		link.focus()
-		return
+// The random installation key contains no contact information. Firestore enforces
+// one atomic request per key per minute, even if two tabs submit together.
+function installationKey() {
+	let key
+	try { key = localStorage.getItem("gn_request_key") } catch {}
+	if (!/^[a-f0-9]{32}$/.test(key || "")) {
+		key = crypto.randomUUID().replaceAll("-", "")
+		try { localStorage.setItem("gn_request_key", key) } catch {}
 	}
-	var controls = document.querySelectorAll("#stepManual input, #stepManual button")
-	controls.forEach(function (el) { el.disabled = true })
-	this.textContent = "Отправляем…"
+	return key
+}
+el("request").oninput = () => {
+	el("contact").setCustomValidity("")
+	el("err").style.display = "none"
+}
+el("request").onsubmit = async event => {
+	event.preventDefault()
+	const p = currentItem()
+	if (!p || !state.db || el("send").disabled || el("website").value) return
+	const input = el("contact")
+	let contact = input.value.trim()
+	if (state.method === "WhatsApp") {
+		contact = contact.replace(/[\s()-]/g, "")
+		if (!/^\+?[0-9]{8,15}$/.test(contact)) {
+			input.setCustomValidity(ky ? "Номерди өлкө коду менен жазыңыз." : "Укажите номер с кодом страны.")
+			return input.reportValidity()
+		}
+	}
+	if (!navigator.onLine) return showError(ky ? "Интернет байланышын текшериңиз." : "Проверьте подключение к интернету.")
+	const controls = Array.from(event.currentTarget.elements)
+	controls.forEach(control => control.disabled = true)
+	el("send").textContent = "Отправляем…"
 	try {
-		await state.fsMod.addDoc(state.fsMod.collection(state.db, "orders"), {
-			itemId: p.id, itemTitle: p.title, price: Number(p.price),
-			method: state.method, contact: contact, buyer: buyer,
-			pay: "request", status: "new", createdAt: new Date().toISOString(),
+		const fs = state.fsMod
+		const key = installationKey()
+		const ref = fs.doc(fs.collection(state.db, "orders"))
+		const batch = fs.writeBatch(state.db)
+		batch.set(fs.doc(state.db, "orderLimits", key), { orderId: ref.id, at: fs.serverTimestamp() })
+		batch.set(ref, {
+			itemId: p.id, itemTitle: p.title, price: Number(p.price), method: state.method, contact,
+			buyer: el("buyer").value.trim(), question: el("question").value.trim(), clientKey: key,
+			pay: "request", status: "new", createdAt: new Date().toISOString(), receivedAt: fs.serverTimestamp()
 		})
-		document.getElementById("okMethod").textContent = METHOD_RU[state.method]
-		document.getElementById("ok").style.display = "block"
-		this.style.display = "none"
-	} catch (e) {
-		controls.forEach(function (el) { el.disabled = false })
-		this.textContent = "Отправить заявку"
-		err.textContent = "Не удалось отправить заявку. Обновите страницу и проверьте цену."
-		err.style.display = "block"
+		await batch.commit()
+		el("request").hidden = el("choiceTitle").hidden = true
+		el("ok").style.display = "block"
+		el("ok").focus()
+	} catch {
+		controls.forEach(control => control.disabled = false)
+		el("send").textContent = "Отправить заявку"
+		showError(ky ? "Өтүнмө жөнөтүлгөн жок. Бир мүнөттөн кийин кайра аракет кылыңыз же WhatsApp аркылуу жазыңыз." : "Заявка не отправлена. Повторите через минуту или напишите в WhatsApp.")
 	}
-})
+}
 
 renderItem()
 </script>
@@ -286,10 +324,14 @@ renderItem()
     const auth = authMod.getAuth(app)
     state.db = db; state.fsMod = fsMod
     authMod.onAuthStateChanged(auth, (user) => { state.user = user || null; gnAccountLink(!!user) })
-    const prodSnap = await fsMod.getDocs(fsMod.collection(db, "products"))
+    const [prodSnap, settings] = await Promise.all([
+      fsMod.getDocs(fsMod.collection(db, "products")),
+      fsMod.getDoc(fsMod.doc(db, "settings", "payment")).catch(() => null)
+    ])
+    state.salesEmail = settings?.data()?.salesEmail
     const products = []
     prodSnap.forEach((d) => {
-      var item = Object.assign({ id: d.id }, d.data())
+      var item = Object.assign({}, d.data(), { id: d.id })
       if (!DEMO_IDS[item.id]) products.push(item)
     })
     state.products = products
