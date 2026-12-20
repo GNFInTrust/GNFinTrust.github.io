@@ -40,8 +40,8 @@
     const title = ky ? "Сайттын дизайны" : "Дизайн сайта"
     const label = "Дизайн"
     const names = ky
-      ? ["Кызыл жана ак", "Бордо жана каймак", "Алча жана кызгылт", "Көк жана коралл"]
-      : ["Алый и белый", "Бордо и сливочный", "Вишня и розовый", "Синий и коралл"]
+      ? ["Асимметрия", "Журнал", "Тегерек бурчтар", "Эки тилке"]
+      : ["Асимметрия", "Журнал", "Скругления", "Две колонки"]
     const modal = document.createElement("dialog")
     modal.className = "design-dialog"
     modal.setAttribute("aria-labelledby", "design-title")
