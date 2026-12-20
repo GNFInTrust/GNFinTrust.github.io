@@ -34,7 +34,6 @@
 [data-choice=cherry] b{font-family:"Manrope",sans-serif}
 [data-choice=cherry] em{border-radius:10px}
 [data-choice=marine] .design-sample{justify-content:space-between;flex-direction:row;align-items:center}
-[data-choice=marine] b{font-family:"Unbounded",sans-serif}
 [data-choice=marine] i::before{margin-left:auto}
 [data-choice=signal] b{font-family:"Unbounded",sans-serif}
 
@@ -208,6 +207,7 @@ header .brand-mark:not([style*="background-image"]){
 
 /* D — Marine: right-aligned navigation and split working surfaces. */
 :root[data-edition=marine]{
+  --display:"Inter",system-ui,sans-serif;--display-weight:700;
   --radius:14px;--radius-sm:8px;--radius-xs:4px;
   --ledger-shadow:0 8px 26px #191a1d10
 }
@@ -215,7 +215,9 @@ header .brand-mark:not([style*="background-image"]){
 [data-edition=marine] .hero{background:var(--ice)}
 [data-edition=marine] .hero .intro{max-width:1224px;padding:clamp(40px,7vw,96px) 22px;text-align:left}
 [data-edition=marine] .intro>div{margin-top:32px;padding-top:32px;border-top:1px solid var(--line-strong)}
-[data-edition=marine] .intro p{max-width:45ch;margin:0;text-wrap:pretty}
+[data-edition=marine] .intro h1{font-size:clamp(36px,10.8vw,80px)}
+[data-edition=marine] .intro h1:lang(ky){font-size:clamp(32px,9.5vw,72px)}
+[data-edition=marine] .intro p{font-size:clamp(18px,1rem + .55vw,24px);max-width:45ch;margin:0;text-wrap:pretty}
 [data-edition=marine] .prep{border:0;padding-block:var(--group)}
 [data-edition=marine] #team{background:var(--paper)}
 [data-edition=marine] .questions{background:white}
@@ -234,7 +236,8 @@ header .brand-mark:not([style*="background-image"]){
     display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;
     --inner:clamp(36px,4vw,60px)
   }
-  [data-edition=marine] .hero .intro h1{padding-right:var(--inner);font-size:clamp(40px,4.2vw,55px)}
+  [data-edition=marine] .hero .intro h1{padding-right:var(--inner);font-size:clamp(52px,5.7vw,76px)}
+  [data-edition=marine] .hero .intro h1:lang(ky){font-size:clamp(46px,5vw,62px)}
   [data-edition=marine] .intro>div{margin:0;padding:0 0 0 var(--inner);border:0;border-left:1px solid var(--line-strong)}
   [data-edition=marine] main.page>.wrap:first-child{max-width:1300px;display:grid;grid-template-columns:1fr 2.45fr;gap:4%;align-items:start;padding-block:var(--group)}
   [data-edition=marine] .page .section-intro{padding:0;gap:16px}
