@@ -61,7 +61,7 @@
   .back:hover{color:var(--red);transform:translateX(-2px)}
   .dtitle{font-size:28px;margin-bottom:4px}
   .dkind{font-size:var(--caption);color:var(--slate);margin-bottom:20px}
-  .video{position:relative;width:100%;aspect-ratio:16/9;background:var(--ink-deep);border-radius:var(--radius);overflow:hidden;margin-bottom:22px}
+  .video{min-height:200px;position:relative;width:100%;aspect-ratio:16/9;background:var(--ink-deep);border-radius:var(--radius);overflow:hidden;margin-bottom:22px}
   .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .video .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:rgba(255,255,255,.8);font-size:14px;text-align:center;padding:20px}
   .video .ph .big{font-size:38px}
@@ -221,9 +221,7 @@ function openItem(id) {
 	document.getElementById("dKind").textContent = (TYPE_LABEL[p.type] || p.type) + " · " + locDesc(p)
 	var c = M.content[id] || {}
 	var v = document.getElementById("dVideo")
-	if (isRealLink(c.video)) {
-		safeEmbed(v, c.video, "Видео")
-	} else {
+	if (!safeEmbed(v, c.video, locTitle(p))) {
 		v.innerHTML = '<div class="ph"><span class="big">Видео</span><span>Скоро покажем видео — админ ещё не прикрепил его.</span></div>'
 	}
 	var t = document.getElementById("dText")
