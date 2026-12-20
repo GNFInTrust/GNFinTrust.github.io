@@ -31,7 +31,7 @@
 [data-choice=press] i{border-bottom:1px solid var(--line)}
 [data-choice=press] i::before{margin-inline:auto}
 [data-choice=cherry] .design-sample{align-items:center;border-radius:20px}
-[data-choice=cherry] b{font-family:"Manrope",sans-serif}
+[data-choice=cherry] b{font-family:"Unbounded",sans-serif}
 [data-choice=cherry] em{border-radius:10px}
 [data-choice=marine] .design-sample{justify-content:space-between;flex-direction:row;align-items:center}
 [data-choice=marine] i::before{margin-left:auto}
@@ -149,7 +149,7 @@ header .brand-mark:not([style*="background-image"]){
 /* C — Cherry: inset canvas, soft controls and a compact account header. */
 :root[data-edition=cherry]{
   --radius:26px;--radius-sm:14px;--radius-xs:9px;
-  --display:"Manrope",var(--body);--display-weight:760;--ledger-shadow:0 12px 40px #191a1d0b
+  --ledger-shadow:0 12px 40px #191a1d0b
 }
 [data-edition=cherry] .site-header{border:0}
 [data-edition=cherry] .btn,[data-edition=cherry] .submit,[data-edition=cherry] .tab{border-radius:100px}
