@@ -33,8 +33,8 @@
 [data-choice=cherry] .design-sample{align-items:center;border-radius:20px}
 [data-choice=cherry] b{font-family:"Manrope",sans-serif}
 [data-choice=cherry] em{border-radius:10px}
-[data-choice=marine] .design-sample{justify-content:space-between;flex-direction:row;align-items:center;background:linear-gradient(90deg,var(--paper) 50%,var(--red) 50%)}
-[data-choice=marine] em{background:white}
+[data-choice=marine] .design-sample{justify-content:space-between;flex-direction:row;align-items:center}
+[data-choice=marine] b{font-family:"Unbounded",sans-serif}
 [data-choice=marine] i::before{margin-left:auto}
 [data-choice=signal] b{font-family:"Unbounded",sans-serif}
 
@@ -209,19 +209,13 @@ header .brand-mark:not([style*="background-image"]){
 /* D — Marine: right-aligned navigation and split working surfaces. */
 :root[data-edition=marine]{
   --radius:14px;--radius-sm:8px;--radius-xs:4px;
-  --display:"Inter",sans-serif;--display-weight:660;--ledger-shadow:0 8px 26px #191a1d10
+  --ledger-shadow:0 8px 26px #191a1d10
 }
 [data-edition=marine] :is(header,.hero,.gt-hero,.site-footer){border:0}
-[data-edition=marine] .hero{background:var(--paper)}
-[data-edition=marine] .hero .intro{max-width:none;padding:0;text-align:left}
-[data-edition=marine] .intro>div{background:var(--red);color:white}
-[data-edition=marine] .intro>div,[data-edition=marine] .intro h1{padding:clamp(36px,7vw,64px) 22px}
-[data-edition=marine] .intro .btn-primary{background:white;color:var(--red-dark)}
-[data-edition=marine] .intro .btn-primary:hover{background:var(--red-soft)}
-[data-edition=marine] .intro .btn-primary:focus-visible{outline:3px solid white;outline-offset:4px}
-[data-edition=marine] .intro h1,[data-edition=marine] .gt-hero h1{letter-spacing:-.04em}
-[data-edition=marine] .intro h1{font-size:clamp(2.4rem,1.35rem + 6.25vw,6rem)}
-[data-edition=marine] .intro p{max-width:45ch;margin:0;color:white;text-wrap:pretty}
+[data-edition=marine] .hero{background:var(--ice)}
+[data-edition=marine] .hero .intro{max-width:1224px;padding:clamp(40px,7vw,96px) 22px;text-align:left}
+[data-edition=marine] .intro>div{margin-top:32px;padding-top:32px;border-top:1px solid var(--line-strong)}
+[data-edition=marine] .intro p{max-width:45ch;margin:0;text-wrap:pretty}
 [data-edition=marine] .prep{border:0;padding-block:var(--group)}
 [data-edition=marine] #team{background:var(--paper)}
 [data-edition=marine] .questions{background:white}
@@ -237,15 +231,11 @@ header .brand-mark:not([style*="background-image"]){
 }
 @media(min-width:960px){
   [data-edition=marine] .hero .intro{
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-    --outer:max(5vw,50vw - 590px);--inner:clamp(36px,5vw,76px)
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;
+    --inner:clamp(36px,4vw,60px)
   }
-  [data-edition=marine] .hero .intro h1{
-    align-self:center;padding:0 var(--inner) 0 var(--outer);
-    font-size:clamp(44px,5.2vw,76px)
-  }
-  [data-edition=marine] .hero .intro h1:lang(ky){font-size:clamp(40px,4.5vw,64px)}
-  [data-edition=marine] .intro>div{display:grid;align-content:center;padding-block:clamp(80px,8vw,132px);padding-inline:var(--inner) var(--outer)}
+  [data-edition=marine] .hero .intro h1{padding-right:var(--inner);font-size:clamp(40px,4.2vw,55px)}
+  [data-edition=marine] .intro>div{margin:0;padding:0 0 0 var(--inner);border:0;border-left:1px solid var(--line-strong)}
   [data-edition=marine] main.page>.wrap:first-child{max-width:1300px;display:grid;grid-template-columns:1fr 2.45fr;gap:4%;align-items:start;padding-block:var(--group)}
   [data-edition=marine] .page .section-intro{padding:0;gap:16px}
   [data-edition=marine] .page .section-intro h1{font-size:clamp(32px,3vw,44px);text-wrap:pretty}
