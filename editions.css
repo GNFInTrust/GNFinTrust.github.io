@@ -77,6 +77,10 @@ header .brand-mark:not([style*="background-image"]){
   .navr #who{display:none}
 }
 
+[data-main] .intro h1{font-size:clamp(2rem,9.8vw,6rem)}
+[data-main] .intro h1:lang(ru){font-size:clamp(2rem,11.4vw,6rem)}
+[data-main] .intro p{font-size:clamp(1.125rem,1rem + .55vw,1.5rem);max-width:48ch}
+
 /* A — Signal: a wide, asymmetric typographic grid. */
 :root[data-edition=signal]{
   --radius:5px;--radius-sm:4px;--radius-xs:3px;--ledger-shadow:none
