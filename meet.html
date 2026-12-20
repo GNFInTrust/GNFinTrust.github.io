@@ -52,7 +52,7 @@
   .wiz-bar li.is-done .n{background:var(--green-soft);border-color:var(--green-soft);color:var(--green);font-size:0}
   .wiz-bar li.is-done .n::after{content:"";width:10px;height:6px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-1px) rotate(-45deg)}
   .pane{display:none}
-  .pane.active{display:block;animation:paneIn .55s var(--spring) both}
+  .pane.active{display:block;animation:paneIn .32s var(--spring) both}
   .pane.active.from-left{animation-name:paneInBack}
   @keyframes paneIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
   @keyframes paneInBack{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
@@ -635,7 +635,7 @@
 		calLinks(r)
 		var book = document.getElementById("book")
 		book.classList.add("sent")
-		book.scrollIntoView({ behavior: "smooth", block: "center" })
+		book.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "center" })
 	})
 	renderTimes()
 	document.querySelector('.pane[data-step="1"]').classList.add("active")

@@ -57,7 +57,7 @@
 
   /* Product grid */
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px}
-  .pcard{display:flex;flex-direction:column;background:#fff;border-radius:var(--radius);overflow:hidden;min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);transition:border-color .5s ease;animation:cardIn .65s var(--spring) backwards}
+  .pcard{display:flex;flex-direction:column;background:#fff;border-radius:var(--radius);overflow:hidden;min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);transition:border-color .2s ease;animation:cardIn .38s var(--spring) backwards}
   @keyframes cardIn{from{opacity:.65;transform:translateY(6px)}}
   @media (hover:hover) and (pointer:fine){ .pcard:hover{border-color:var(--ink)} }
   .pthumb{display:grid;place-items:center;position:relative;width:100%;aspect-ratio:16/9;background:var(--ink);border:0;cursor:pointer;overflow:hidden}

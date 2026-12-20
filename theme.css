@@ -50,7 +50,7 @@
   --radius-sm:10px;
   --radius-xs:6px;
   --ease:cubic-bezier(.25,.1,.25,1);
-  --spring:cubic-bezier(.32,.05,.19,1);
+  --spring:cubic-bezier(.16,1,.3,1);
   --header-h:80px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -199,7 +199,7 @@ body:has(> .site-footer){display:flex;flex-direction:column;min-height:100vh;min
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important}
+  *,*::before,*::after{transition-delay:0s!important;transition-duration:.01ms!important;animation-iteration-count:1!important;animation-duration:.01ms!important;animation-delay:0s!important}
 }
 @media (max-width:1100px){
   :root{--header-h:72px}
@@ -215,7 +215,7 @@ body:has(> .site-footer){display:flex;flex-direction:column;min-height:100vh;min
   .nav-links.open{gap:0}
   .nav-links.open a:not(.btn){border-bottom:1px solid var(--line)}
   .nav-toggle{margin-right:-10px}
-  .nav-links.open{display:flex;animation:navMenuDrop .45s var(--spring)}
+  .nav-links.open{display:flex;animation:navMenuDrop .28s var(--spring)}
   @keyframes navMenuDrop{from{opacity:.6;transform:translateY(-6px)}}
   .nav-links a,.nav-links button.nav-out{min-height:48px;padding:10px 0;font-size:17px}
   .nav-links .btn-primary{margin-top:12px;color:white;text-decoration:none}
@@ -264,7 +264,7 @@ body:has(> .site-footer){display:flex;flex-direction:column;min-height:100vh;min
 @media(prefers-reduced-motion:no-preference){
   .link-more:hover::after,.link-more:focus-visible::after{transform:translateX(4px)}
   @supports (interpolate-size:allow-keywords){
-    details::details-content{interpolate-size:allow-keywords;height:0;overflow:clip;transition:height .52s var(--spring),content-visibility .52s allow-discrete}
+    details::details-content{interpolate-size:allow-keywords;height:0;overflow:clip;transition:height .34s var(--spring),content-visibility .34s allow-discrete}
     details[open]::details-content{height:auto}
   }
 }
