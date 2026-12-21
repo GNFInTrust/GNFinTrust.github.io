@@ -28,7 +28,16 @@ html:has(.design-dialog[open]){overflow:hidden}
   position:relative;padding:8px;border:2px solid var(--line);border-radius:12px;
   display:flex;flex-direction:column;align-items:stretch;gap:8px;text-align:center
 }
-.design-grid [data-choice=default]{grid-column:1/-1}
+[data-choice=store] .design-sample{
+  border-top:10px solid var(--red);
+  background:linear-gradient(to right,var(--red-soft) 64%,white 64% 68%,var(--paper) 68%)
+}
+[data-choice=store] .design-sample b{font-family:"Onest",sans-serif}
+[data-choice=store] .design-sample span{width:24%}
+:root[data-edition=store]{
+  --display:"Onest",var(--body);
+  --display-weight:800
+}
 .design-grid button[aria-pressed=true]{border-color:var(--red);color:var(--red-dark)}
 .design-grid button[aria-pressed=true]::after{
   content:"✓";position:absolute;top:4px;right:4px;
@@ -363,7 +372,7 @@ header .brand-mark:not([style*="background-image"]){
 }
 
 /* Kyrgyz needs a full matching alphabet, including Ң, Ө and Ү. */
-:root:lang(ky):not([data-edition=press],[data-edition=marine]){
+:root:lang(ky):not([data-edition=press],[data-edition=marine],[data-edition=store]){
   --body:"Inter",system-ui,sans-serif;
   --display:var(--body);
   --display-weight:650;

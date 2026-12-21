@@ -1,4 +1,4 @@
-/* Optional storefront. Only loaded for the Chitaj Gorod preview. */
+/* Shared storefront navigation, catalog search and mobile shortcuts. */
 :root{
   --radius:22px;--radius-sm:9px;--radius-xs:7px;--header-h:134px;
   --title:clamp(2rem,3.2vw,3rem);--section-title:clamp(1.5rem,2.35vw,2.125rem);
@@ -169,4 +169,91 @@ main:has(.gbtn) .card{background:white;border-radius:var(--radius);padding:clamp
   .store-aside strong{font-size:17px}
   .store-aside{grid-template-rows:158px}
   .hero{background:linear-gradient(white calc(100% - 230px),transparent 0)}
+}
+
+/* Витрина */
+[data-edition=store] .site-header .wrap.nav:has(.design-open){column-gap:16px;row-gap:0}
+[data-edition=store] .hero{
+  background:var(--paper);
+  padding-top:24px;
+  gap:16px;
+}
+[data-edition=store] .hero .intro{
+  position:relative;
+  width:100%;
+  height:100%;
+  border-radius:var(--radius);
+  padding:clamp(32px,4vw,64px);
+  background:#f9e5df;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  overflow:hidden;
+}
+[data-edition=store] .hero .actions{justify-content:flex-start}
+[data-edition=store] .hero .intro p{max-width:44ch}
+[data-edition=store] .store-categories{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+[data-edition=store] .store-categories a{
+  height:100%;padding:12px;line-height:1.3;
+  font-size:clamp(14px,1.1vw,17px)
+}
+[data-edition=store] .store-categories svg{flex:none}
+[data-edition=store] .store-categories a:hover{background:var(--red-soft);color:var(--red-dark)}
+[data-edition=store] .store-aside{gap:16px}
+[data-edition=store] .store-aside a:hover span{background:var(--red);color:white}
+[data-edition=store] .prep{padding-block:var(--section);border:0}
+[data-edition=store] .nav-tools svg{stroke:none;fill:currentColor}
+[data-edition=store] .nav .brand{white-space:nowrap}
+[data-edition=store] .store-search input:focus{outline:none}
+@media(min-width:1101px){
+  [data-edition=store] .nav .nav-links{gap:26px}
+  [data-edition=store] .hero .intro{padding-right:31%}
+  [data-edition=store] .hero h1{font-size:clamp(42px,3.85vw,60px)}
+  [data-edition=store] .hero h1 span{display:block}
+  [data-edition=store] .hero .intro::before,
+  [data-edition=store] .hero .intro::after{
+    position:absolute;
+    width:21%;aspect-ratio: .74;
+    right:6%;top:50%;
+    border-radius:4px 12px 12px 4px;
+    box-shadow:inset 1px -5px white,inset 0 -7px #191a1d22,0 14px 20px #6d232025;
+  }
+  [data-edition=store] .hero .intro::before{
+    content:"";background:repeating-linear-gradient(0deg,#252529 0 18px,#39393e 18px 19px);
+    transform:translate(-14%,-54%) rotate(-13deg)
+  }
+  [data-edition=store] .hero .intro::after{
+    content:"%" / "";background:linear-gradient(90deg,#ac191e 6%,#d12628 6%,#ee3836);
+    color:white;display:grid;place-items:center;
+    font:800 clamp(60px,7vw,104px) "Onest",sans-serif;
+    transform:translateY(-45%) rotate(10deg)
+  }
+}
+@media(max-width:1100px){
+  [data-edition=store] .store-categories{grid-template-columns:repeat(2,1fr)}
+  [data-edition=store] .site-header .wrap.nav:has(.design-open){column-gap:8px}
+}
+@media(max-width:900px){
+  [data-edition=store] .store-categories{grid-row:2}
+  [data-edition=store] .store-aside{grid-template-rows:auto}
+  [data-edition=store] .store-aside a{min-height:166px}
+}
+@media(max-width:760px){
+  [data-edition=store] .nav #siteNav:not(.open){gap:0}
+  [data-edition=store] .hero{gap:12px;padding-top:12px}
+  [data-edition=store] .hero .intro{padding:30px 22px}
+  [data-edition=store] .hero h1{font-size:clamp(30px,8vw,44px)}
+  [data-edition=store] .hero .intro p{font-size:16px;line-height:1.5;margin-top:16px}
+  [data-edition=store] .store-categories a{gap:6px;padding:8px;font-size:14px}
+  [data-edition=store] .store-categories svg{width:32px;height:32px;padding:5px}
+  [data-edition=store] .store-aside{gap:10px}
+  [data-edition=store] .store-aside svg{position:static;transform:none;order:-1;width:36px;height:36px}
+  [data-edition=store] .store-aside a{min-height:148px}
+  [data-edition=store] .store-aside span{white-space:normal;text-align:center}
+}
+@media(max-width:360px){
+  [data-edition=store] .nav .brand{font-size:16px}
+  [data-edition=store] .site-header .wrap.nav{padding-inline:6px}
+  [data-edition=store] .store-categories a{font-size:13px;padding:6px;min-height:48px}
+  [data-edition=store] .store-categories svg{width:26px;height:26px}
 }
