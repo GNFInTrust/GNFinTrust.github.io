@@ -212,7 +212,7 @@ header .brand-mark:not([style*="background-image"]){
     grid-area:1/2;width:2px;height:84%;max-height:200px
   }
   [data-edition=cherry] .hero .intro h1{font-size:clamp(2.75rem,5.85vw,6rem)}
-  [data-edition=cherry] .hero .intro h1:lang(ky){font-size:clamp(2.4rem,5vw,5rem)}
+  [data-edition=cherry] .hero .intro h1:lang(ky){font-size:clamp(2.1rem,4.5vw,4.6rem)}
   [data-edition=cherry] .intro p{margin-inline:0}
 }
 [data-edition=cherry] .prep{grid-template-columns:1fr;text-align:center;max-width:780px;gap:24px;border:0}
@@ -371,12 +371,6 @@ header .brand-mark:not([style*="background-image"]){
   [data-edition=marine] .prep ol{padding-left:clamp(52px,15vw - 112px,104px)}
 }
 
-/* Kyrgyz needs a full matching alphabet, including Ң, Ө and Ү. */
-:root:lang(ky):not([data-edition=press],[data-edition=marine],[data-edition=store]){
-  --body:"Inter",system-ui,sans-serif;
-  --display:var(--body);
-  --display-weight:650;
-}
 :lang(ky):is(h1,h2,h3,summary){letter-spacing:-.018em;line-height:1.19}
 main :is(h1,h2,h3,summary){overflow-wrap:anywhere}
 main :is(input:not([type=checkbox],[type=radio]),textarea,select){font-size:max(1rem,var(--label))}

@@ -54,7 +54,7 @@
   .intro .steps-link:is(:hover,:focus-visible){color:var(--red-dark)}
   .intro .steps-link:is(:hover,:focus-visible)::after{transform:translateY(2px) rotate(45deg)}
   .prep{display:grid;grid-template-columns:2fr 3fr;gap:clamp(24px,7vw,112px);padding-block:var(--section);border-bottom:1px solid var(--line-strong)}
-  .prep h2{font-size:var(--section-title);font-family:var(--display);font-weight:var(--display-weight);margin-bottom:20px}
+  .prep h2{scroll-margin-top:calc(var(--header-h) + 32px);font-size:var(--section-title);font-family:var(--display);font-weight:var(--display-weight);margin-bottom:20px}
   .prep ol{list-style:decimal;padding-left:1.75em;text-align:left}
   .prep li{padding-left:.5em}
   .prep .guide-link{display:inline-flex;align-items:center;min-height:44px}
@@ -193,9 +193,9 @@
       </div>
     </div>
   </div>
-  <section class="wrap prep" id="how-it-works" tabindex="-1">
+  <section class="wrap prep" aria-labelledby="how-it-works">
     <div>
-      <h2>Как мы работаем</h2>
+      <h2 id="how-it-works" tabindex="-1">Как мы работаем</h2>
       <a class="guide-link" href="about.html">О компании и обучении</a>
     </div>
     <ol>
