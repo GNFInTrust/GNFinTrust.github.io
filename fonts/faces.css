@@ -8,3 +8,19 @@
   font-weight:800;
   font-display:swap;
 }
+/* Kyrgyz extensions drawn from the bundled families under their respective OFLs. */
+@font-face{
+  font-family:"Unbounded";
+  src:url("display-ky.woff2") format("woff2");
+  font-weight:700;
+  font-display:swap;
+  size-adjust:79%;
+  unicode-range:U+04A2-04A3,U+04AE-04AF,U+04E8-04E9;
+}
+@font-face{
+  font-family:"Manrope";
+  src:url("sans-ky.woff2") format("woff2");
+  font-weight:200 800;
+  font-display:swap;
+  unicode-range:U+04A2-04A3;
+}

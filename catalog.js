@@ -102,6 +102,16 @@ var GN_LANG = "ru"
 try { GN_LANG = localStorage.getItem("gn_lang") || "ru" } catch (e) {}
 
 var KY_DICT = {
+  "Панель админа": "Администратордун панели",
+  "Сменить валюту": "Валютаны алмаштыруу",
+  "Варианты логотипа": "Логотиптин түрлөрү",
+  "Тип материала": "Материалдын түрү",
+  "Сортировка": "Иреттөө",
+  "Статус заявки": "Өтүнмөнүн абалы",
+  "Навигация": "Багыттоо",
+  "Очистить поиск": "Издөөнү тазалоо",
+  "Поиск по каталогу": "Каталогдон издөө",
+  "Разделы GN Tools": "GN Tools бөлүмдөрү",
   "На главную": "Башкы бетке",
   "Готовим первые занятия по налогам и учёту. Напишите нам в WhatsApp, и мы сообщим, когда откроется запись.": "Салык жана эсеп боюнча алгачкы сабактарды даярдап жатабыз. Бизге WhatsApp аркылуу жазыңыз, каттоо башталганда кабарлайбыз.",
   "К содержанию": "Мазмунга өтүү",
@@ -498,9 +508,14 @@ function gnTranslate(root) {
 		if (KY_DICT[key]) n.nodeValue = n.nodeValue.replace(key, KY_DICT[key])
 	})
 	if (root.querySelectorAll) {
-		root.querySelectorAll("input[placeholder],textarea[placeholder]").forEach(function (el) {
-			if (KY_DICT[el.placeholder]) el.placeholder = KY_DICT[el.placeholder]
-		})
+		function translateLabels(el) {
+			for (const attr of ["aria-label", "placeholder", "title"]) {
+				const text = el.getAttribute(attr)
+				if (text && Object.hasOwn(KY_DICT, text)) el.setAttribute(attr, KY_DICT[text])
+			}
+		}
+		if (root.nodeType === 1) translateLabels(root)
+		root.querySelectorAll("[placeholder],[aria-label],[title]").forEach(translateLabels)
 	}
 }
 
