@@ -2,7 +2,7 @@
 ;(() => {
   const root = document.documentElement
   const url = new URL(location.href)
-  const ids = ["signal", "press", "cherry", "marine"]
+  const ids = ["signal", "press", "cherry", "marine", "store"]
   const key = "gn_edition"
   function saved() {
     try { return localStorage.getItem(key) } catch { return null }
@@ -40,8 +40,8 @@
     const title = ky ? "Сайттын дизайны" : "Дизайн сайта"
     const label = "Дизайн"
     const names = ky
-      ? ["Негизги дизайн", "Асимметрия", "Журнал", "Тегерек бурчтар", "Эки тилке"]
-      : ["Основной дизайн", "Асимметрия", "Журнал", "Скругления", "Две колонки"]
+      ? ["Негизги дизайн", "Асимметрия", "Журнал", "Тегерек бурчтар", "Эки тилке", "Витрина"]
+      : ["Основной дизайн", "Асимметрия", "Журнал", "Скругления", "Две колонки", "Витрина"]
     const modal = document.createElement("dialog")
     modal.className = "design-dialog"
     modal.setAttribute("aria-labelledby", "design-title")
@@ -75,13 +75,14 @@
         if (choice === "default") localStorage.removeItem(key)
         else localStorage.setItem(key, choice)
       } catch {}
-      if (document.querySelector(".store-search")) {
+      if (selection !== "store" && document.querySelector(".store-search")) {
         location.replace(current)
         return
       }
       if (current.href !== location.href) history.replaceState(history.state, "", current)
       delete root.dataset.palette
       apply(choice)
+      window.dispatchEvent(new Event("gn-design-change"))
       modal.close()
     })
     function add(target, iconOnly = false) {
@@ -105,7 +106,7 @@
       else target.append(button)
     }
     const nav = document.getElementById("siteNav")
-    if (nav && !document.querySelector(".store-search")) {
+    if (nav && (selection === "store" || !document.querySelector(".store-search"))) {
       add(document.querySelector(".nav-tools"), true)
       add(nav)
     }
