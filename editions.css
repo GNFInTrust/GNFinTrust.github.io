@@ -222,8 +222,8 @@ header .brand-mark:not([style*="background-image"]){
 }
 [data-edition=marine] :is(header,.hero,.gt-hero,.site-footer){border:0}
 [data-edition=marine] .hero{background:var(--ice)}
-[data-edition=marine] .hero .intro{max-width:1224px;padding:clamp(40px,7vw,96px) 22px;text-align:left}
-[data-edition=marine] .intro>div{margin-top:32px;padding-top:32px;border-top:1px solid var(--line-strong)}
+[data-edition=marine] .hero .intro{--inner:clamp(42px,7vw,60px);max-width:1312px;padding:clamp(40px,7vw,96px) 22px;text-align:left}
+[data-edition=marine] .intro>div{margin-top:var(--inner);padding-top:var(--inner);border-top:1px solid var(--line-strong)}
 [data-edition=marine] .intro h1{font-size:clamp(36px,10.8vw,80px)}
 [data-edition=marine] .intro h1:lang(ky){font-size:clamp(32px,9.5vw,72px)}
 [data-edition=marine] .intro p{font-size:clamp(18px,1rem + .55vw,24px);max-width:45ch;margin:0;text-wrap:pretty}
@@ -243,7 +243,7 @@ header .brand-mark:not([style*="background-image"]){
 @media(min-width:960px){
   [data-edition=marine] .hero .intro{
     display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;
-    --inner:clamp(36px,4vw,60px)
+    --inner:clamp(52px,15vw - 112px,104px)
   }
   [data-edition=marine] .hero .intro h1{padding-right:var(--inner);font-size:clamp(52px,5.7vw,76px)}
   [data-edition=marine] .hero .intro h1:lang(ky){font-size:clamp(46px,5vw,62px)}
