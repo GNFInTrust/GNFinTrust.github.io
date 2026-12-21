@@ -35,11 +35,11 @@
 
   /* Wizard: one step at a time; the next one slides in over the previous */
   .wiz-head{display:flex;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid var(--line)}
-  .wiz-back{flex:none;border:0;background:transparent;font:inherit;font-size:var(--label);font-weight:500;color:var(--ink);padding:8px 10px;border-radius:var(--radius-xs);cursor:pointer}
+  .wiz-back{min-height:44px;flex:none;border:0;background:transparent;font:inherit;font-size:var(--label);font-weight:500;color:var(--ink);padding:8px 10px;border-radius:var(--radius-xs);cursor:pointer}
   .wiz-back:hover{background:var(--paper)}
   .wiz-bar{flex:1;display:flex;gap:6px;list-style:none;min-width:0}
   .wiz-bar li{flex:1;min-width:0}
-  .wiz-bar button{width:100%;display:flex;align-items:center;gap:10px;border:0;background:transparent;font:inherit;text-align:left;padding:6px 10px;border-radius:var(--radius-sm);color:var(--muted);cursor:default}
+  .wiz-bar button{min-height:44px;width:100%;display:flex;align-items:center;gap:10px;border:0;background:transparent;font:inherit;text-align:left;padding:6px 10px;border-radius:var(--radius-sm);color:var(--muted);cursor:default}
   .wiz-bar .n{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;transition:background-color .3s ease,color .3s ease,border-color .3s ease}
   .wiz-bar .t{display:flex;flex-direction:column;min-width:0;line-height:1.25}
   .wiz-bar b{font-size:var(--caption);font-weight:600}
@@ -428,7 +428,7 @@
 		// Не листаем страницу вниз: если карточка ушла вверх за край — возвращаем её начало в кадр
 		var book = document.getElementById("book")
 		var top = book.getBoundingClientRect().top
-		if (top < 0) book.scrollIntoView({ block: "start" })
+		if (top < document.querySelector(".site-header").getBoundingClientRect().bottom) book.scrollIntoView({ block: "start" })
 		var h = document.querySelector('.pane[data-step="' + n + '"] h2')
 		if (h) h.focus({ preventScroll: true })
 	}
@@ -440,7 +440,9 @@
 			li.classList.toggle("is-done", n !== step && n <= reached && ready)
 			// Контакты: можно вернуться вперёд, если всё до них уже выбрано (без галочки — шаг ещё не заполнен)
 			li.classList.toggle("reach", n === 3 && step !== 3 && reached >= 3 && !!(M.kind && M.date && M.time))
-			li.querySelector("button").setAttribute("aria-current", n === step ? "step" : "false")
+			var button = li.querySelector("button")
+			button.disabled = !li.classList.contains("is-done") && !li.classList.contains("reach")
+			button.setAttribute("aria-current", n === step ? "step" : "false")
 		})
 		document.getElementById("selectedKind").textContent = M.kind ? t(KIND_RU[M.kind]) : ""
 		document.getElementById("wv1").textContent = M.kind ? t(KIND_RU[M.kind]) + " · " + t(PLACE_RU[M.place]).toLowerCase() : ""

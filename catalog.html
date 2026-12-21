@@ -43,13 +43,13 @@
   .tab[aria-pressed="true"] .n{color:inherit}
   .search{position:relative;flex:1 1 220px;min-width:180px}
   .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted);pointer-events:none}
-  .search input{width:100%;height:42px;border:1px solid var(--line);border-radius:var(--radius-sm);padding:0 36px 0 36px;font-family:var(--body);font-size:16px;color:var(--ink);background:#fff;transition:border-color .2s ease}
+  .search input{width:100%;height:44px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:0 44px 0 36px;font-family:var(--body);font-size:16px;color:var(--ink);background:#fff;transition:border-color .2s ease}
   .search input:focus{outline:none;border-color:var(--ink)}
   .search input::-webkit-search-cancel-button{display:none}
-  .search .clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;display:none}
+  .search .clear{position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;display:none}
   .search .clear:hover{color:var(--ink);background:rgba(0,0,0,.05)}
   .search.has-q .clear{display:block}
-  .sort{flex:none;height:42px;border:1px solid var(--line);border-radius:var(--radius-sm);padding:0 34px 0 12px;font-family:var(--body);font-size:15px;color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%2386868B' stroke-width='1.6' d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center;-webkit-appearance:none;appearance:none;cursor:pointer}
+  .sort{flex:none;height:44px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:0 34px 0 12px;font-family:var(--body);font-size:15px;color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%2386868B' stroke-width='1.6' d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center;-webkit-appearance:none;appearance:none;cursor:pointer}
   .sort:focus{outline:none;border-color:var(--ink)}
 
   .results{padding:28px 0 112px}
@@ -119,9 +119,10 @@
   }
   @media (max-width:560px){
     .tb{gap:10px}
-    .tabs{width:100%}
-    .tab{flex:1;justify-content:center;padding:7px 8px}
-    .sort{flex:1}
+    .tabs{width:100%;flex-wrap:wrap}
+    .tab{flex:1 1 auto;justify-content:center;padding:7px 5px;min-height:44px;gap:4px;font-size:14px}
+    .toolbar{position:static}
+    .search,.sort{flex:1 1 100%;min-width:0}
     .grid{grid-template-columns:1fr;gap:40px}
     .pbody{padding:24px}
     .soon-actions{justify-content:center}
@@ -192,11 +193,11 @@
         <button class="tab" type="button" data-type="webinar" aria-pressed="false"><span>Вебинары</span> <span class="n" id="n-webinar"></span></button>
         <button class="tab" type="button" data-type="course" aria-pressed="false"><span>Курсы</span> <span class="n" id="n-course"></span></button>
       </div>
-      <label class="search" id="searchWrap">
+      <div class="search" id="searchWrap">
         <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         <input type="search" id="q" placeholder="Поиск по названию и описанию" aria-label="Поиск по каталогу" autocomplete="off">
         <button class="clear" id="qClear" type="button" aria-label="Очистить поиск">×</button>
-      </label>
+      </div>
       <select class="sort" id="sort" aria-label="Сортировка">
         <option value="new">Сначала новые</option>
         <option value="cheap">Сначала дешевле</option>
@@ -427,6 +428,8 @@ function renderCatalog() {
 }
 
 function setFilter(next) {
+	clearTimeout(qTimer)
+	if (!("q" in next)) CAT.q = document.getElementById("q").value.slice(0, 80)
 	Object.keys(next).forEach(function (k) { CAT[k] = next[k] })
 	document.getElementById("q").value = CAT.q
 	document.getElementById("sort").value = CAT.sort
@@ -444,7 +447,11 @@ document.getElementById("q").addEventListener("input", function (e) {
 	qTimer = setTimeout(function () { setFilter({ q: v }) }, 120)
 })
 document.getElementById("q").addEventListener("keydown", function (e) {
-	if (e.key === "Escape" && CAT.q) { e.stopPropagation(); setFilter({ q: "" }) }
+	if (e.key === "Escape" && (e.target.value || CAT.q)) {
+		e.preventDefault()
+		e.stopPropagation()
+		setFilter({ q: "" })
+	}
 })
 document.getElementById("qClear").addEventListener("click", function () {
 	setFilter({ q: "" })

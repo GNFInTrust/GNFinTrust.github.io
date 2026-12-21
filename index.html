@@ -39,10 +39,25 @@
   .intro p{margin:clamp(22px,2.2vw,32px) auto 0;max-width:54ch;font-size:var(--lead);line-height:1.55;color:var(--slate);text-wrap:balance}
   .actions{margin-top:clamp(28px,3vw,40px)}
   .actions a{font-size:clamp(.9375rem,.86rem + .3vw,1.0625rem);padding-inline:clamp(14px,3vw,28px)}
+  .steps-link{display:none}
+  [data-edition] .intro .actions{
+    display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 24px
+  }
+  [data-edition] .actions .steps-link{
+    display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;
+    color:var(--ink);font-weight:550
+  }
+  .steps-link::after{
+    content:"";width:8px;height:8px;border-right:2px solid var(--red);
+    border-bottom:2px solid var(--red);transform:translateY(-2px) rotate(45deg)
+  }
+  .intro .steps-link:is(:hover,:focus-visible){color:var(--red-dark)}
+  .intro .steps-link:is(:hover,:focus-visible)::after{transform:translateY(2px) rotate(45deg)}
   .prep{display:grid;grid-template-columns:2fr 3fr;gap:clamp(24px,7vw,112px);padding-block:var(--section);border-bottom:1px solid var(--line-strong)}
   .prep h2{font-size:var(--section-title);font-family:var(--display);font-weight:var(--display-weight);margin-bottom:20px}
   .prep ol{list-style:decimal;padding-left:1.75em;text-align:left}
   .prep li{padding-left:.5em}
+  .prep .guide-link{display:inline-flex;align-items:center;min-height:44px}
   .prep li::marker{color:var(--red);font-weight:620;font-variant-numeric:tabular-nums}
   .prep li+li{margin-top:clamp(22px,2vw,32px)}
   .prep h3{font-size:var(--subhead);margin-bottom:7px}
@@ -70,6 +85,8 @@
   .questions summary::-webkit-details-marker{display:none}
   .questions summary::after{content:"+";font:400 28px/1 var(--body);color:var(--red-dark)}
   .questions details[open] summary::after{transform:rotate(45deg)}
+  .questions details[open] summary{color:var(--red-dark)}
+  .questions p a{text-decoration:underline;text-underline-offset:3px}
   .questions p{max-width:56ch;padding:0 28px 28px 0;color:var(--slate)}
   @media(max-width:900px){
     .questions .wrap{grid-template-columns:1fr}
@@ -171,11 +188,12 @@
         <p>Поможем разобраться, какие налоги платить и как сдавать отчёты. Встречаемся онлайн и в Бишкеке.</p>
         <div class="actions">
           <a class="btn btn-primary" href="meet.html?kind=consult#book">Записаться на консультацию</a>
+          <a class="steps-link" href="#how-it-works">Как мы работаем</a>
         </div>
       </div>
     </div>
   </div>
-  <section class="wrap prep">
+  <section class="wrap prep" id="how-it-works" tabindex="-1">
     <div>
       <h2>Как мы работаем</h2>
       <a class="guide-link" href="about.html">О компании и обучении</a>
