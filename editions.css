@@ -34,6 +34,7 @@
 [data-choice=cherry] b{font-family:"Unbounded",sans-serif}
 [data-choice=cherry] em{border-radius:10px}
 [data-choice=marine] .design-sample{justify-content:space-between;flex-direction:row;align-items:center}
+[data-choice=marine] b{font-family:"Onest",sans-serif;font-weight:800}
 [data-choice=marine] i::before{margin-left:auto}
 [data-choice=signal] b{font-family:"Unbounded",sans-serif}
 
@@ -216,7 +217,7 @@ header .brand-mark:not([style*="background-image"]){
 
 /* D — Marine: right-aligned navigation and split working surfaces. */
 :root[data-edition=marine]{
-  --display:"Inter",system-ui,sans-serif;--display-weight:700;
+  --display:"Onest",var(--body);--display-weight:800;
   --radius:14px;--radius-sm:8px;--radius-xs:4px;
   --ledger-shadow:0 8px 26px #191a1d10
 }
@@ -276,7 +277,7 @@ header .brand-mark:not([style*="background-image"]){
 }
 
 /* Kyrgyz needs a full matching alphabet, including Ң, Ө and Ү. */
-:root:lang(ky):not([data-edition=press]){
+:root:lang(ky):not([data-edition=press],[data-edition=marine]){
   --body:"Inter",system-ui,sans-serif;
   --display:var(--body);
   --display-weight:650;
