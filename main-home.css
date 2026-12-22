@@ -163,9 +163,65 @@
 [data-main] .prep p,[data-main] .team p{font-size:clamp(16px,1.2vw,18px);line-height:1.55}
 [data-main] #team{background:#f7f6f3;padding-block:var(--space)}
 [data-main] .team{margin-top:40px;gap:clamp(18px,2.5vw,40px)}
-[data-main] .team .photo{border-radius:22px;aspect-ratio:1.14}
+@media(min-width:661px){
+  @supports(grid-template-rows:subgrid){
+    [data-main] .team{row-gap:0}
+    [data-main] .tcard{display:grid;grid-template-rows:subgrid;grid-row:span 4}
+    [data-main] .tinfo{display:contents}
+    [data-main] .team h3{grid-row:2}
+  }
+}
+[data-main] .team .photo{
+  position:relative;
+  isolation:isolate;
+  border-radius:22px;
+  aspect-ratio:1.14;
+}
 [data-main] .team .photo img{object-position:center 22%;filter:none}
+[data-main] .team .photo::before,
+[data-main] .team .photo::after{
+  content:"";position:absolute;pointer-events:none;
+}
+/* Tint the light studio backdrop at the edges, leaving faces clear. */
+[data-main] .team .photo::before{
+  z-index:1;inset:0;
+  background:radial-gradient(ellipse 52% 83% at 50% 43%,transparent 30%,var(--backdrop) 78%);
+  mix-blend-mode:darken;
+}
+[data-main] .team .photo::after{
+  z-index:2;left:5%;top:12%;width:24%;aspect-ratio:1;
+  background:var(--portrait-art) center/contain no-repeat;
+  filter:drop-shadow(0 6px 5px #5023171f);
+}
+[data-main] .team .photo-talk{--backdrop:#c7c0f8;--portrait-art:url("images/message.webp")}
+[data-main] .team .photo-tax{--backdrop:#ffb9a7;--portrait-art:url("images/calculator.webp")}
+[data-main] .team .photo-study{--backdrop:#ffcf91;--portrait-art:url("images/books.webp")}
+[data-main] .team .photo-tax::after{left:auto;right:5%;top:16%}
+[data-main] .team .photo-study::after{top:10%;left:6%;rotate:-8deg}
 [data-main] .trole{font-size:15px;font-weight:600}
+@media(prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    @keyframes team-mark{
+      from{transform:translateY(42%) rotate(-22deg) scale(.48);opacity:0}
+      to{transform:none;opacity:1}
+    }
+    [data-main] .team .photo{view-timeline:--portrait block}
+    [data-main] .team .photo::after{
+      animation:team-mark cubic-bezier(.2,.72,.35,1) both;
+      animation-timeline:--portrait;
+      animation-range:entry 5% entry 60%;
+    }
+    @media(min-width:661px){
+      [data-main] .team .photo-tax::after{animation-range:entry 14% entry 69%}
+      [data-main] .team .photo-study::after{animation-range:entry 23% entry 78%}
+    }
+  }
+  @media(hover:hover) and (pointer:fine){
+    [data-main] .team .photo::after{transition:translate .45s var(--settle),rotate .45s var(--settle)}
+    [data-main] .tcard:hover .photo::after{translate:0 -12%;rotate:8deg}
+    [data-main] .tcard:hover .photo-tax::after{rotate:-8deg}
+  }
+}
 [data-main] .questions{background:white;padding-block:var(--space)}
 [data-main] .questions .wrap{gap:clamp(28px,7vw,110px)}
 [data-main] .questions details{border-color:var(--line)}
@@ -210,8 +266,11 @@
   [data-main] .prep>div{flex-direction:column;align-items:start;gap:2px}
   [data-main] #main .prep{gap:22px}
   [data-main] #main :is(.prep h2,#team h2,.questions h2){font-size:clamp(29px,7vw,42px)}
-  [data-main] .team{margin-top:28px;gap:32px}
+  [data-main] .team{margin-top:28px;column-gap:18px}
   [data-main] .questions .wrap{gap:18px}
+}
+@media(max-width:660px){
+  [data-main] .team{row-gap:32px}
 }
 @media(max-width:600px){
   [data-main] .main-services a{aspect-ratio:1.35;padding:14px;font-size:clamp(17px,4.8vw,21px)}
