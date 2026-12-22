@@ -188,10 +188,22 @@ textarea{min-height:100px;resize:vertical}
  <label class="opt" id="o-custom"><input type="radio" name="br" value="custom"><span>Другой браузер</span></label>
  <input type="text" id="customPath" style="display:none" placeholder="Путь к chrome.exe">
 
- <div class="muted" style="margin-top:14px">2. Как анализировать диалоги</div>
-      <label class="opt sel" id="mo-46"><input type="radio" name="mdl" value="claude-opus-4-6" checked><span><strong>Экономно</strong> — подходит для обычных диалогов</span><span class="cost">1 токен</span></label>
-      <label class="opt" id="mo-h45"><input type="radio" name="mdl" value="claude-haiku-4-5"><span><strong>Быстро</strong> — меньше ожидания</span><span class="cost">2 токена</span></label>
-      <label class="opt" id="mo-48"><input type="radio" name="mdl" value="claude-opus-4-8"><span><strong>Точно</strong> — для сложных диалогов</span><span class="cost">3 токена</span></label>
+ <label for="chatModel" class="muted" style="display:block;margin-top:14px">2. Модель для анализа диалогов</label>
+ <select id="chatModel" aria-describedby="modelCost modelNote" onchange="updateModel()">
+   <optgroup label="Clodex · FREE" id="museOptions"></optgroup>
+   <optgroup label="Claude">
+     <option value="claude-opus-4-6">Экономно · Opus 4.6</option>
+     <option value="claude-haiku-4-5">Быстро · Haiku 4.5</option>
+     <option value="claude-opus-4-8">Точно · Opus 4.8</option>
+   </optgroup>
+ </select>
+ <div id="modelCost" style="margin-top:8px;font-weight:600" aria-live="polite"></div>
+ <div class="muted" id="modelNote"></div>
+ <details id="museSetup" style="margin-top:8px;font-size:13px">
+   <summary style="cursor:pointer;color:#A31830">Как подключить бесплатные модели Muse</summary>
+   <p>Создайте ключ для группы FREE в <a href="https://clodex.xyz/en/api-keys" target="_blank" rel="noopener">Clodex</a>.
+   В папке GN Tools откройте config.txt и укажите свой ключ в строке <code>CLODEX_API_KEY=</code>. Сохраните файл и перезапустите программу. Не передавайте ключ другим людям.</p>
+ </details>
     </div>
 
  <div id="tgSettings" style="display:none">
@@ -322,6 +334,7 @@ textarea{min-height:100px;resize:vertical}
     <table class="pricing-table">
       <thead><tr><th>Услуга</th><th>Токенов</th></tr></thead>
       <tbody>
+        <tr><td>WhatsApp: Muse через Clodex (1 чат)</td><td><strong>2</strong></td></tr>
         <tr><td>WhatsApp: экономно (1 чат)</td><td><strong>1</strong></td></tr>
         <tr><td>WhatsApp: быстро (1 чат)</td><td><strong>2</strong></td></tr>
         <tr><td>WhatsApp: точно (1 чат)</td><td><strong>3</strong></td></tr>
@@ -398,6 +411,7 @@ function updateLic(){
 
 function selSource(s){
   ACTIVE_SOURCE=s;
+  updateModel();
   ['whatsapp','instagram','telegram'].forEach(function(x){document.getElementById('s-'+x).classList.toggle('sel',s===x)});
   document.getElementById('waSettings').style.display='block';
   document.getElementById('tgSettings').style.display=(s==='telegram')?'block':'none';
@@ -434,11 +448,33 @@ function selOpt(name,ids){
 
 function onBr(){var v=selOpt('br',{chrome:'o-chrome',brave:'o-brave',custom:'o-custom'});document.getElementById('customPath').style.display=v==='custom'?'block':'none'}
 function onMd(){selOpt('md',{all:'o-all','new':'o-new'})}
-function onModel(){selOpt('mdl',{'claude-opus-4-6':'mo-46','claude-opus-4-8':'mo-48','claude-haiku-4-5':'mo-h45'})}
+var modelConfig;
+function populateModels(config){
+  modelConfig=config;
+  var options=document.getElementById('museOptions');
+  for(var [id,name] of Object.entries(config.clodexModels)){
+    options.append(new Option(name + (id===config.clodexDefault?' · Рекомендуется':''),id));
+  }
+  document.getElementById('chatModel').value=config.clodexConfigured?config.clodexDefault:'claude-opus-4-6';
+  updateModel();
+}
+function updateModel(){
+  if(!modelConfig)return;
+  var id=document.getElementById('chatModel').value;
+  var muse=Object.hasOwn(modelConfig.clodexModels,id);
+  var costs=modelConfig.tokenCosts;
+  var cost=ACTIVE_SOURCE==='whatsapp'
+    ? (id==='claude-opus-4-6'?costs.waOpus46:id==='claude-opus-4-8'?costs.waOpus48:costs.waDefault)
+    : costs[ACTIVE_SOURCE];
+  document.getElementById('modelCost').textContent='GN Tools · '+cost+(cost===1?' токен':' токена')+' за диалог'+(muse?'  /  Clodex · 0 ₽':'');
+  document.getElementById('modelNote').textContent=muse
+    ? (modelConfig.clodexConfigured?'':'Добавьте ключ Clodex для запуска. ')+'Текст диалога получит Clodex. Действуют лимиты запросов. Замена модели возможна только в группе FREE.'
+    : 'Для облачного анализа нужен ключ Claude. Без него работает локальный разбор.';
+  document.getElementById('museSetup').open=muse&&!modelConfig.clodexConfigured;
+}
 
 var rads=document.querySelectorAll('input[name=br]');for(var i=0;i<rads.length;i++)rads[i].addEventListener('change',onBr);
 rads=document.querySelectorAll('input[name=md]');for(i=0;i<rads.length;i++)rads[i].addEventListener('change',onMd);
-rads=document.querySelectorAll('input[name=mdl]');for(i=0;i<rads.length;i++)rads[i].addEventListener('change',onModel);
 
 function login(){
   var e=document.getElementById('aEmail').value.trim(),p=document.getElementById('aPass').value;
@@ -461,7 +497,7 @@ function start(){
   var excel=document.getElementById('excel').value.trim();
   var browser=selOpt('br',{chrome:'o-chrome',brave:'o-brave',custom:'o-custom'});
   var customPath=document.getElementById('customPath').value.trim();
-  var model=selOpt('mdl',{'claude-opus-4-6':'mo-46','claude-opus-4-8':'mo-48','claude-haiku-4-5':'mo-h45'});
+  var model=document.getElementById('chatModel').value;
   var mode=selOpt('md',{all:'o-all','new':'o-new'});
   document.getElementById('err').style.display='none';
 
@@ -469,7 +505,7 @@ function start(){
     excel,browser,customPath,model,mode,source:ACTIVE_SOURCE
   })}).then(r=>r.json()).then(function(d){
     if(d.error){
-      var messages={excel_not_found:'Не найден файл Excel.',browser_not_found:'Не найден выбранный браузер.',no_license:'Нет доступных токенов.',already_running:'Сервис уже запущен.'};
+      var messages={clodex_key_missing:'Укажите CLODEX_API_KEY в config.txt и перезапустите GN Tools.',invalid_model:'Выберите модель из списка.',excel_not_found:'Не найден файл Excel.',browser_not_found:'Не найден выбранный браузер.',no_license:'Нет доступных токенов.',already_running:'Сервис уже запущен.'};
       document.getElementById('err').textContent=messages[d.error]||d.error||'Ошибка';
       document.getElementById('err').style.display='block';return
     }
@@ -672,6 +708,7 @@ function convDownload(){
   var baseQ=document.getElementById('baseQ');
   if(baseQ)baseQ.addEventListener('keydown',function(e){if(e.key==='Enter')loadBase()});
   fetch('/config').then(function(r){return r.json()}).then(function(c){
+    populateModels(c);
     var excel=document.getElementById('excel');
     if(c.excel&&excel&&!excel.value)excel.value=c.excel;
     var ch=document.getElementById('chromeInfo');

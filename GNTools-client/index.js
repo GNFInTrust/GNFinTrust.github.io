@@ -9,7 +9,8 @@ const os = require('os');
 const http = require('http');
 const { exec, spawn } = require('child_process');
 const ExcelJS = require('exceljs');
-const { parseMessage, setModel } = require('./parser.js');
+const { parseMessage, setModel, clodexConfigured } = require('./parser.js');
+const clodex = require('./clodex.js');
 const { appendRow, flush: flushExcel, closeWorkbook, listRows, ensureWorkbook } = require('./excel_helper.js');
 const converter = require('./converter.js');
 const license = require('./license.js');
@@ -100,7 +101,7 @@ const MESSAGES = {
 let T = MESSAGES.ru;
 
 // Current model for WhatsApp (set when starting)
-let WA_MODEL = 'claude-opus-4-6';
+let WA_MODEL = clodexConfigured() ? clodex.DEFAULT_MODEL : 'claude-opus-4-6';
 let DOK_MODE = 'basic';
 
 // License — tokens only, no subscription
@@ -239,7 +240,7 @@ async function processChat(chat, force = false, source = 'whatsapp') {
   const cost = waCostForModel(WA_MODEL);
   if (!canSpend(cost)) { log(T.noAccess); return 'blocked'; }
   const transcript = `WhatsApp Profile: ${contactName}\n\n` + messages.slice(-40).map(m => `[${new Date(m.timestamp * 1000).toLocaleString()}] ${m.fromMe ? 'Manager' : 'Client'}: ${m.body}`).join('\n');
-  const parsed = await parseMessage(transcript);
+  const parsed = await parseMessage(transcript, log);
   if (!(await licenseGate(cost))) { log(T.noAccess); return 'blocked'; }
 
   const isCompany = contactName && (contactName.toLowerCase().includes('осоо') || contactName.toLowerCase().includes('llc') || contactName.toLowerCase().includes('ип '));
@@ -290,7 +291,7 @@ async function saveWebChat(chat, source) {
   if (cache[key] === digest) return 'skip';
   const cost = source === 'instagram' ? TOKEN_COST.instagram : TOKEN_COST.telegram;
   if (!canSpend(cost)) { log(T.noAccess); return 'blocked'; }
-  const parsed = await parseMessage(chat.transcript || '');
+  const parsed = await parseMessage(chat.transcript || '', log);
   if (!(await licenseGate(cost))) { log(T.noAccess); return 'blocked'; }
   const now = new Date();
   const colB = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
@@ -537,7 +538,9 @@ const server = http.createServer(async (req, res) => {
     sendJson(res, 200, {
       chrome: findBrowser(CHROME_PATHS), brave: findBrowser(BRAVE_PATHS),
       excel: EXCEL_PATH || findExcel(), status: STATUS, running: RUNNING,
-      source: ACTIVE_SOURCE, tokenCosts: TOKEN_COST
+      source: ACTIVE_SOURCE, tokenCosts: TOKEN_COST,
+      clodexModels: clodex.MODELS, clodexConfigured: clodexConfigured(),
+      clodexDefault: clodex.DEFAULT_MODEL
     });
   } else if (req.method === 'GET' && url === '/base') {
     const q = params.get('q') || '';
@@ -610,9 +613,13 @@ const server = http.createServer(async (req, res) => {
     if (license.configured() && (!LIC || !LIC.active)) { sendJson(res, 400, { error: 'no_license' }); return; }
     const b = await readBody(req);
     const ALLOWED_MODELS = ['claude-haiku-4-5', 'claude-opus-4-5', 'claude-opus-4-6', 'claude-opus-4-7', 'claude-opus-4-8', 'claude-sonnet-4-5', 'claude-sonnet-4-6', 'gpt-5.3', 'gpt-5.4', 'gpt-5.5'];
-    if (b.model && ALLOWED_MODELS.includes(String(b.model))) {
-      setModel(String(b.model));
-      WA_MODEL = String(b.model);
+    const model = b.model === undefined ? WA_MODEL : b.model;
+    const muse = typeof model === 'string' && Object.hasOwn(clodex.MODELS, model);
+    if (!muse && !ALLOWED_MODELS.includes(model)) {
+      sendJson(res, 400, { error: 'invalid_model' }); return;
+    }
+    if (muse && !clodexConfigured()) {
+      sendJson(res, 400, { error: 'clodex_key_missing' }); return;
     }
     if (b.dokMode === 'opus' || b.dokMode === 'basic') DOK_MODE = b.dokMode;
     SCAN_ON_START = b.mode !== 'new';
@@ -626,9 +633,12 @@ const server = http.createServer(async (req, res) => {
     else if (b.browser === 'custom') execPath = String(b.customPath || '').trim().replace(/^"|"$/g, '');
     else execPath = findBrowser(CHROME_PATHS);
     if (!execPath || !fs.existsSync(execPath)) { sendJson(res, 400, { error: 'browser_not_found' }); return; }
+    setModel(model);
+    WA_MODEL = model;
     RUNNING = true; setStatus('starting');
     log(T.usingBrowser(execPath)); log(T.usingExcel(EXCEL_PATH));
-    log(T.waCost(WA_MODEL, waCostForModel(WA_MODEL)));
+    const chatCost = source === 'instagram' ? TOKEN_COST.instagram : source === 'telegram' ? TOKEN_COST.telegram : waCostForModel(model);
+    log(T.waCost(model, chatCost));
     if (source === 'instagram' || source === 'telegram') {
       sendJson(res, 200, { ok: true, source, model: WA_MODEL, waCost: waCostForModel(WA_MODEL) });
       startWebMessenger(source, execPath).catch((e) => {
