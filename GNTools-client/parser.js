@@ -212,6 +212,7 @@ function parseMessageOffline(text) {
 
 const fs = require('fs');
 const path = require('path');
+const clodex = require('./clodex.js');
 
 const SYSTEM_PROMPT = "You are a highly intelligent assistant analyzing a WhatsApp chat history between a Manager (Менеджер) and a Client (Клиент). Extract information strictly following these rules:\n" +
 "CRITICAL GLOBAL RULE: Never invent, guess, or embellish facts. Every value you output must be directly supported by the chat text. If information is absent or you are unsure, return an empty string for that field - an empty field is always better than a wrong one. Never copy example values from these instructions unless those exact words actually appear in the chat.\n" +
@@ -254,7 +255,10 @@ function loadConfig() {
 function applyModel(base) {
   const config = Object.assign({}, base);
   if (MODEL_OVERRIDE) {
-    if (MODEL_OVERRIDE.startsWith('gpt')) { config.PROVIDER = 'openai'; config.OPENAI_MODEL = MODEL_OVERRIDE; }
+    if (Object.hasOwn(clodex.MODELS, MODEL_OVERRIDE)) {
+      config.PROVIDER = 'clodex';
+      config.CLODEX_MODEL = MODEL_OVERRIDE;
+    } else if (MODEL_OVERRIDE.startsWith('gpt')) { config.PROVIDER = 'openai'; config.OPENAI_MODEL = MODEL_OVERRIDE; }
     else { config.PROVIDER = 'claude'; config.CLAUDE_MODEL = MODEL_OVERRIDE; }
   }
   return config;
@@ -263,6 +267,8 @@ function applyModel(base) {
 function readConfigFile() {
   const config = {
     PROVIDER: 'claude',
+    CLODEX_API_KEY: '',
+    CLODEX_MODEL: clodex.DEFAULT_MODEL,
     GEMINI_API_KEY: process.env.GEMINI_API_KEY || '',
     OPENAI_API_KEY: process.env.OPENAI_API_KEY || '',
     CLAUDE_API_KEY: process.env.CLAUDE_API_KEY || '',
@@ -276,7 +282,7 @@ function readConfigFile() {
     const configPath = path.join(process.cwd(), 'config.txt');
     if (fs.existsSync(configPath)) {
       const content = fs.readFileSync(configPath, 'utf8');
-      content.split('\n').forEach(line => {
+      content.split(/\r?\n/).forEach(line => {
         const match = line.match(/^([^#=]+)=(.*)$/);
         if (match) {
           const key = match[1].trim();
@@ -290,7 +296,12 @@ function readConfigFile() {
   } catch(e) {
     console.warn('Could not read config.txt, using defaults');
   }
+  config.CLODEX_API_KEY = (process.env.CLODEX_API_KEY || config.CLODEX_API_KEY).trim();
   return config;
+}
+
+function clodexConfigured() {
+  return Boolean(readConfigFile().CLODEX_API_KEY);
 }
 
 async function parseWithGemini(text, apiKey) {
@@ -347,37 +358,37 @@ async function parseWithGemini(text, apiKey) {
   throw new Error("Max retries Gemini API");
 }
 
+const EXTRACTION_SCHEMA = {
+  type: "json_schema",
+  json_schema: {
+    name: "whatsapp_extraction",
+    schema: {
+      type: "object",
+      properties: {
+        name: { type: "string" },
+        company: { type: "string" },
+        activity: { type: "string" },
+        interest: { type: "string" },
+        language: { type: "string" },
+        status: { type: "string" },
+        unanswered: { type: "string" }
+      },
+      required: ["name", "company", "activity", "interest", "language", "status", "unanswered"],
+      additionalProperties: false
+    },
+    strict: true
+  }
+};
+
 async function parseWithOpenAI(text, apiKey, endpoint, model) {
   const url = endpoint;
-  const schema = {
-    type: "json_schema",
-    json_schema: {
-      name: "whatsapp_extraction",
-      schema: {
-        type: "object",
-        properties: {
-          name: { type: "string" },
-          company: { type: "string" },
-          activity: { type: "string" },
-          interest: { type: "string" },
-          language: { type: "string" },
-          status: { type: "string" },
-          unanswered: { type: "string" }
-        },
-        required: ["name", "company", "activity", "interest", "language", "status", "unanswered"],
-        additionalProperties: false
-      },
-      strict: true
-    }
-  };
-
   const body = {
     model: model,
     messages: [
       { role: "system", content: SYSTEM_PROMPT },
       { role: "user", content: text }
     ],
-    response_format: schema
+    response_format: EXTRACTION_SCHEMA
   };
 
   let retries = 0;
@@ -488,9 +499,13 @@ async function parseWithClaude(text, apiKey, model, endpoint) {
  * @param {string} text - The input message text.
  * @returns {Promise<object>} The parsed fields.
  */
-async function parseMessage(text) {
+async function parseMessage(text, notify = console.warn) {
   const config = loadConfig();
   const provider = (config.PROVIDER || 'gemini').toLowerCase();
+  // Propagate Clodex failures before the client consumes tokens or caches a chat.
+  if (provider === 'clodex') {
+    return clodex.extract(text, config.CLODEX_API_KEY, config.CLODEX_MODEL, SYSTEM_PROMPT, EXTRACTION_SCHEMA, notify);
+  }
   
   try {
     if (provider === 'openai' && config.OPENAI_API_KEY && config.OPENAI_API_KEY !== 'sk-ВашКлючОтChatGPTЗдесь') {
@@ -515,4 +530,4 @@ async function parseMessage(text) {
   }
 }
 
-module.exports = { parseMessage, setModel };
+module.exports = { parseMessage, setModel, clodexConfigured };
