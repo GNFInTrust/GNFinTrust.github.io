@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html data-main lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -40,10 +40,10 @@
   .actions{margin-top:clamp(28px,3vw,40px)}
   .actions a{font-size:clamp(.9375rem,.86rem + .3vw,1.0625rem);padding-inline:clamp(14px,3vw,28px)}
   .steps-link{display:none}
-  [data-edition] .intro .actions{
+  [data-main] .intro .actions{
     display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 24px
   }
-  [data-edition] .actions .steps-link{
+  [data-main] .actions .steps-link{
     display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;
     color:var(--ink);font-weight:550
   }
@@ -117,11 +117,10 @@
 <link rel="prefetch" href="login.html">
 <link rel="prefetch" href="members.html">
 <link rel="prefetch" href="admin.html">
-<script defer src="ui.js"></script>
-<link rel="stylesheet" href="editions.css">
+<link rel="stylesheet" href="main.css">
 <link rel="stylesheet" href="main-home.css">
-<script src="editions.js"></script>
-<script defer src="home-preview.js"></script>
+<link rel="stylesheet" href="gallery.css">
+<script defer src="gallery.js"></script>
 </head>
 <body>
 

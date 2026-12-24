@@ -1,0 +1,109 @@
+/* Preserve the main header and hero. Only the sections below the service links change. */
+[data-gallery] #main{--space:clamp(52px,5vw,84px)}
+[data-gallery] .main-services{margin-bottom:var(--space)}
+[data-gallery] #main .wrap.prep{
+  width:100%;padding-inline:max(5%,(100% - 1280px)/2);align-items:start;
+}
+[data-gallery] #main :is(.prep,#team,.questions,.gallery-booking) h2{
+  font:700 clamp(36px,4.25vw,64px)/1.1 var(--display);letter-spacing:-.038em;
+}
+[data-gallery] #main :is(.prep,#team,.questions) h2:lang(ky){font-size:clamp(32px,3.8vw,58px)}
+[data-gallery] #main .prep li::before{
+  display:block;position:static;width:auto;height:auto;margin:0;background:none;color:inherit;
+  content:counter(steps,decimal-leading-zero);font:700 clamp(40px,4.7vw,72px)/1 var(--display);letter-spacing:-.04em;
+}
+[data-gallery] #main .prep li:not(:last-child)::after{content:none}
+[data-gallery] #main :is(.guide-link,.guide-link::after){color:inherit}
+[data-gallery] #main .guide-link:hover{text-decoration:underline;text-underline-offset:4px}
+[data-gallery] #main :is(.prep,#team,.questions,.gallery-booking) .btn{
+  gap:14px;padding-inline:22px;min-height:54px;font-size:clamp(15px,1.2vw,18px);line-height:1.35;
+}
+[data-gallery] #main .btn svg{flex:none}
+[data-gallery] .gallery-booking{
+  --ink:white;--slate:#fff7f5;--line:#ffffff60;
+  background:var(--red);color:white;
+}
+[data-gallery] #main :is(.prep,#team){
+  --ink:white;--slate:#d0d0d4;--line:#494a4e;--red-dark:#ff8283;
+  background:#191a1d;color:white;
+}
+[data-gallery] #main :is(.prep,#team,.questions,.gallery-booking) :focus-visible{outline-color:var(--ink)}
+[data-gallery] #main .questions .wrap{grid-template-columns:39% 1fr;gap:6%}
+[data-gallery] #main .questions .link-more{color:var(--red-dark)}
+[data-gallery] #main .questions summary{padding-right:9px;font-size:clamp(18px,1.55vw,24px)}
+[data-gallery] #main .questions summary:hover{color:var(--red-dark)}
+[data-gallery] .gallery-booking .btn{background:white;color:#191a1d}
+[data-gallery] .gallery-booking .btn:hover{background:#fff1ef}
+
+[data-gallery] #main .prep{grid-template-columns:39% 1fr;gap:18px 9%}
+[data-gallery] #main .prep>div{display:block;grid-row:span 2}
+[data-gallery] #main .prep ol{display:block}
+[data-gallery] #main .prep ol li{padding:0}
+[data-gallery] #main .prep li::before{font-size:clamp(26px,2.8vw,42px)}
+/* B — an interactive team gallery. */
+[data-gallery] .prep .btn{margin-top:32px}
+[data-gallery] #main .prep li{display:grid;grid-template-columns:clamp(54px,5.5vw,88px) minmax(0,1fr)}
+[data-gallery] #main .prep li+li{margin-top:22px;border-top:1px solid var(--line);padding-top:22px}
+[data-gallery] #main .prep li::before{color:#ff6e70;grid-row:span 2}
+[data-gallery] .prep .guide-link{margin-left:clamp(54px,5.5vw,88px);justify-self:start}
+[data-gallery] #main #team{padding-top:0}
+[data-gallery] #team .wrap{
+  border-top:1px solid var(--line);padding-top:var(--space);display:grid;
+  grid-template-columns:42% minmax(0,1fr);column-gap:8%;align-items:center;
+}
+[data-gallery] .featured-portrait{grid-area:1/1/3/2;aspect-ratio:1;border-radius:22px;overflow:hidden}
+[data-gallery] .featured-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+[data-gallery] #team h2{align-self:end}
+[data-gallery] .team{display:block;align-self:start;margin-top:32px}
+[data-gallery] .team .photo{display:none}
+[data-gallery] .tcard{display:block;border-top:1px solid var(--line);padding:20px 0}
+[data-gallery] .tcard:last-child{border-bottom:1px solid var(--line)}
+[data-gallery] #main .team h3{margin:0}
+[data-gallery] .tcard button{
+  display:flex;align-items:center;justify-content:space-between;width:100%;gap:16px;min-height:38px;
+  cursor:pointer;text-align:left;border:none;background:none;color:white;font:inherit;letter-spacing:inherit;
+}
+[data-gallery] .tcard svg{flex:none;margin-inline:5px;rotate:-45deg;color:#ff7678}
+[data-gallery] .tcard button[aria-expanded=true] svg{rotate:90deg}
+[data-gallery] .tcard button:is(:hover,[aria-expanded=true]){color:#ff8385}
+[data-gallery] .trole{color:var(--slate)}
+[data-gallery] .tcard p{max-width:52ch;color:white}
+[data-gallery] .gallery-booking .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:52px}
+[data-gallery] #main .gallery-booking h2{font-size:clamp(32px,3.7vw,54px)}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes show-portrait{from{opacity:.7;transform:scale(1.035)}}
+  [data-gallery] .featured-portrait img{animation:show-portrait .4s var(--settle)}
+  [data-gallery] .tcard svg{transition:rotate .25s var(--settle)}
+}
+
+/* Keep the whole gallery visible on shorter laptop screens. */
+@media(min-width:1101px) and (max-height:850px){
+  [data-gallery] #main{--space:44px}
+  [data-gallery] .featured-portrait{aspect-ratio:1.17}
+  [data-gallery] .team{margin-top:24px}
+  [data-gallery] .tcard{padding-block:16px}
+  [data-gallery] .tcard p{margin-top:8px}
+}
+@media(max-width:1050px){
+  [data-gallery] #main .questions .wrap{grid-template-columns:1fr;gap:24px}
+  [data-gallery] #team .wrap{grid-template-columns:38% 1fr;column-gap:6%}
+  [data-gallery] .tcard{padding-block:16px}
+  [data-gallery] .gallery-booking .wrap{flex-wrap:wrap}
+  [data-gallery] #main .prep{column-gap:6%}
+}
+@media(max-width:760px){
+  [data-gallery] #main .wrap.prep{padding-inline:18px}
+  [data-gallery] #main :is(.prep,#team,.questions,.gallery-booking) h2,
+  [data-gallery] #main :is(.prep,#team,.questions) h2:lang(ky){font-size:clamp(29px,8vw,42px)}
+  [data-gallery] #main :is(.prep,#team,.questions,.gallery-booking) .btn{font-size:clamp(14px,4vw,16px);padding-inline:12px;gap:8px}
+  [data-gallery] #main .prep{display:block}
+  [data-gallery] .prep .btn{margin:20px 0 34px}
+  [data-gallery] #main .prep li{grid-template-columns:46px 1fr}
+  [data-gallery] .prep .guide-link{margin:16px 0 0}
+  [data-gallery] #team .wrap{display:flex;flex-direction:column;align-items:stretch}
+  [data-gallery] #main #team h2{align-self:start;order:-1;margin-bottom:24px}
+  [data-gallery] .featured-portrait{width:min(100%,470px);aspect-ratio:1.35;align-self:center}
+  [data-gallery] .featured-portrait img{object-position:center 10%}
+  [data-gallery] .team{margin-top:20px;width:100%}
+  [data-gallery] .tcard{padding-block:14px}
+}

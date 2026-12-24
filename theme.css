@@ -285,12 +285,6 @@ body:has(> .site-footer){display:flex;flex-direction:column;min-height:100vh;min
 .section-intro .page-summary{font-size:var(--copy);max-width:66ch}
 
 
-/* Optional color previews for the current tab. */
-:root[data-palette="pine"]{--ink:#102f2b;--slate:#405f59;--ice:#e4f3eb;--paper:#f4f8f6;--red:#08735a;--wine:#045546;--red-soft:#dff4eb;--red-border:#a8d8c5}
-:root[data-palette="cobalt"]{--ink:#14244a;--slate:#455572;--ice:#e9efff;--paper:#f6f8ff;--red:#244fd3;--wine:#18379f;--red-soft:#e4ecff;--red-border:#bacbf9}
-:root[data-palette="plum"]{--ink:#321f36;--slate:#654e62;--ice:#f9edf3;--paper:#fbf7fa;--red:#91335f;--wine:#762448;--red-soft:#fae1eb;--red-border:#e8bbd1}
-[data-palette] .brand-mark{background:var(--red);mask:url(favicon.svg) center/contain no-repeat}
-
 /* GN FinTrust wordmark: Unbounded gives the header a distinct, technical voice. */
 .brand{font-family:"Unbounded",var(--body);font-weight:700;letter-spacing:-.075em;gap:.2em}
 .brand-mark{width:1.18em;height:.68em}
